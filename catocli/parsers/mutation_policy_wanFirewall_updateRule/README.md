@@ -619,6 +619,6 @@ catocli mutation policy wanFirewall updateRule '{
 
 #### Operation Arguments for mutation.policy.wanFirewall.updateRule ####
 
-`accountId` [ID] - (required) N/A
-`wanFirewallPolicyMutationInput` [WanFirewallPolicyMutationInput] - (required) N/A
-`wanFirewallUpdateRuleInput` [WanFirewallUpdateRuleInput] - (required) N/A
+`accountId` [ID] - (required) Identifier of the account whose policy configuration is changed.
+`wanFirewallPolicyMutationInput` [WanFirewallPolicyMutationInput] - (required) Parameters for this policy operation.
+`wanFirewallUpdateRuleInput` [WanFirewallUpdateRuleInput] - (required) Parameters for this policy operation.

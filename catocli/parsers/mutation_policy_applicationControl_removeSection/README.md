@@ -27,6 +27,6 @@ catocli mutation policy applicationControl removeSection '{
 
 #### Operation Arguments for mutation.policy.applicationControl.removeSection ####
 
-`accountId` [ID] - (required) N/A
-`applicationControlPolicyMutationInput` [ApplicationControlPolicyMutationInput] - (required) N/A
-`policyRemoveSectionInput` [PolicyRemoveSectionInput] - (required) N/A
+`accountId` [ID] - (required) Identifier of the account whose policy configuration is changed.
+`applicationControlPolicyMutationInput` [ApplicationControlPolicyMutationInput] - (required) Parameters for this policy operation.
+`policyRemoveSectionInput` [PolicyRemoveSectionInput] - (required) Parameters for this policy operation.

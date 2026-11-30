@@ -45,6 +45,6 @@ catocli mutation policy terminalServer addRule '{
 
 #### Operation Arguments for mutation.policy.terminalServer.addRule ####
 
-`accountId` [ID] - (required) N/A
+`accountId` [ID] - (required) Identifier of the account whose policy configuration is changed.
 `terminalServerAddRuleInput` [TerminalServerAddRuleInput] - (required) Parameters for this policy operation.
 `terminalServerPolicyMutationInput` [TerminalServerPolicyMutationInput] - (required) Parameters for this policy operation.

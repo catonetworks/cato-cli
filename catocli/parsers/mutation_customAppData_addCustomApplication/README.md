@@ -65,5 +65,5 @@ catocli mutation customAppData addCustomApplication '{
 
 #### Operation Arguments for mutation.customAppData.addCustomApplication ####
 
-`accountId` [ID] - (required) N/A
-`addCustomApplicationInput` [AddCustomApplicationInput] - (required) N/A
+`accountId` [ID] - (required) The ID of the account that owns the custom applications.
+`addCustomApplicationInput` [AddCustomApplicationInput] - (required) The properties of the new custom application.

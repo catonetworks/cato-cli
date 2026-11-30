@@ -33,6 +33,6 @@ catocli mutation policy clientConnectivity addSection '{
 
 #### Operation Arguments for mutation.policy.clientConnectivity.addSection ####
 
-`accountId` [ID] - (required) N/A
+`accountId` [ID] - (required) Identifier of the account whose policy configuration is changed.
 `clientConnectivityPolicyMutationInput` [ClientConnectivityPolicyMutationInput] - (required) Parameters for this policy operation.
 `policyAddSectionInput` [PolicyAddSectionInput] - (required) Parameters for this policy operation.

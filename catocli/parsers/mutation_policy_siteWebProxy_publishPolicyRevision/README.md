@@ -28,6 +28,6 @@ catocli mutation policy siteWebProxy publishPolicyRevision '{
 
 #### Operation Arguments for mutation.policy.siteWebProxy.publishPolicyRevision ####
 
-`accountId` [ID] - (required) N/A
+`accountId` [ID] - (required) Identifier of the account whose policy configuration is changed.
 `policyPublishRevisionInput` [PolicyPublishRevisionInput] - (required) N/A
 `siteWebProxyPolicyMutationInput` [SiteWebProxyPolicyMutationInput] - (required) N/A

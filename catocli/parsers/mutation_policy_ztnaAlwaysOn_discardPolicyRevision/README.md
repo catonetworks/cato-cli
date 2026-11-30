@@ -27,6 +27,6 @@ catocli mutation policy ztnaAlwaysOn discardPolicyRevision '{
 
 #### Operation Arguments for mutation.policy.ztnaAlwaysOn.discardPolicyRevision ####
 
-`accountId` [ID] - (required) N/A
+`accountId` [ID] - (required) Identifier of the account whose policy configuration is changed.
 `policyDiscardRevisionInput` [PolicyDiscardRevisionInput] - (required) Parameters for this policy operation.
 `ztnaAlwaysOnPolicyMutationInput` [ZtnaAlwaysOnPolicyMutationInput] - (required) Parameters for this policy operation.

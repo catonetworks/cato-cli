@@ -27,6 +27,6 @@ catocli mutation policy wanFirewall removeRule '{
 
 #### Operation Arguments for mutation.policy.wanFirewall.removeRule ####
 
-`accountId` [ID] - (required) N/A
-`wanFirewallPolicyMutationInput` [WanFirewallPolicyMutationInput] - (required) N/A
-`wanFirewallRemoveRuleInput` [WanFirewallRemoveRuleInput] - (required) N/A
+`accountId` [ID] - (required) Identifier of the account whose policy configuration is changed.
+`wanFirewallPolicyMutationInput` [WanFirewallPolicyMutationInput] - (required) Parameters for this policy operation.
+`wanFirewallRemoveRuleInput` [WanFirewallRemoveRuleInput] - (required) Parameters for this policy operation.

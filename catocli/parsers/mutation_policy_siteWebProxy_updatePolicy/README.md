@@ -27,6 +27,6 @@ catocli mutation policy siteWebProxy updatePolicy '{
 
 #### Operation Arguments for mutation.policy.siteWebProxy.updatePolicy ####
 
-`accountId` [ID] - (required) N/A
+`accountId` [ID] - (required) Identifier of the account whose policy configuration is changed.
 `siteWebProxyPolicyMutationInput` [SiteWebProxyPolicyMutationInput] - (required) N/A
 `siteWebProxyPolicyUpdateInput` [SiteWebProxyPolicyUpdateInput] - (required) N/A

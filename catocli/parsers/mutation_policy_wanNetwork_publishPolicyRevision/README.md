@@ -28,6 +28,6 @@ catocli mutation policy wanNetwork publishPolicyRevision '{
 
 #### Operation Arguments for mutation.policy.wanNetwork.publishPolicyRevision ####
 
-`accountId` [ID] - (required) N/A
+`accountId` [ID] - (required) Identifier of the account whose policy configuration is changed.
 `policyPublishRevisionInput` [PolicyPublishRevisionInput] - (required) N/A
 `wanNetworkPolicyMutationInput` [WanNetworkPolicyMutationInput] - (required) N/A

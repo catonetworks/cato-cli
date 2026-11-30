@@ -25,5 +25,5 @@ catocli query policy clientConnectivity policy '{
 
 #### Operation Arguments for query.policy.clientConnectivity.policy ####
 
-`accountId` [ID] - (required) N/A
+`accountId` [ID] - (required) Identifier of the account whose policy configuration is requested.
 `clientConnectivityPolicyInput` [ClientConnectivityPolicyInput] - (required) Parameters for this policy operation.

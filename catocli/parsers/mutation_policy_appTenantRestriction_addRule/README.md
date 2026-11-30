@@ -141,6 +141,6 @@ catocli mutation policy appTenantRestriction addRule '{
 
 #### Operation Arguments for mutation.policy.appTenantRestriction.addRule ####
 
-`accountId` [ID] - (required) N/A
-`appTenantRestrictionAddRuleInput` [AppTenantRestrictionAddRuleInput] - (required) N/A
-`appTenantRestrictionPolicyMutationInput` [AppTenantRestrictionPolicyMutationInput] - (required) N/A
+`accountId` [ID] - (required) Identifier of the account whose policy configuration is changed.
+`appTenantRestrictionAddRuleInput` [AppTenantRestrictionAddRuleInput] - (required) Parameters for this policy operation.
+`appTenantRestrictionPolicyMutationInput` [AppTenantRestrictionPolicyMutationInput] - (required) Parameters for this policy operation.

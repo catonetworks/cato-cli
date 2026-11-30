@@ -52,6 +52,6 @@ catocli mutation policy siteWebProxy addRule '{
 
 #### Operation Arguments for mutation.policy.siteWebProxy.addRule ####
 
-`accountId` [ID] - (required) N/A
+`accountId` [ID] - (required) Identifier of the account whose policy configuration is changed.
 `siteWebProxyAddRuleInput` [SiteWebProxyAddRuleInput] - (required) N/A
 `siteWebProxyPolicyMutationInput` [SiteWebProxyPolicyMutationInput] - (required) N/A

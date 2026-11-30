@@ -31,6 +31,6 @@ catocli mutation policy sdpStaticIpAllocation moveRule '{
 
 #### Operation Arguments for mutation.policy.sdpStaticIpAllocation.moveRule ####
 
-`accountId` [ID] - (required) N/A
+`accountId` [ID] - (required) Identifier of the account whose policy configuration is changed.
 `policyMoveRuleInput` [PolicyMoveRuleInput] - (required) Parameters for this policy operation.
 `sdpStaticIpAllocationPolicyMutationInput` [SdpStaticIpAllocationPolicyMutationInput] - (required) Parameters for this policy operation.

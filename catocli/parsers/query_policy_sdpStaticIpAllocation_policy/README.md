@@ -25,5 +25,5 @@ catocli query policy sdpStaticIpAllocation policy '{
 
 #### Operation Arguments for query.policy.sdpStaticIpAllocation.policy ####
 
-`accountId` [ID] - (required) N/A
+`accountId` [ID] - (required) Identifier of the account whose policy configuration is requested.
 `sdpStaticIpAllocationPolicyInput` [SdpStaticIpAllocationPolicyInput] - (required) Parameters for this policy operation.

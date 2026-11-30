@@ -77,5 +77,5 @@ catocli query policy socketLan policyList '{
 
 #### Operation Arguments for query.policy.socketLan.policyList ####
 
-`accountId` [ID] - (required) N/A
+`accountId` [ID] - (required) Identifier of the account whose policy configuration is requested.
 `socketLanPolicyListInput` [SocketLanPolicyListInput] - (required) N/A

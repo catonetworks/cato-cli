@@ -27,6 +27,6 @@ catocli mutation policy splitTunnel updatePolicy '{
 
 #### Operation Arguments for mutation.policy.splitTunnel.updatePolicy ####
 
-`accountId` [ID] - (required) N/A
+`accountId` [ID] - (required) Identifier of the account whose policy configuration is changed.
 `splitTunnelPolicyMutationInput` [SplitTunnelPolicyMutationInput] - (required) Parameters for this policy operation.
 `splitTunnelPolicyUpdateInput` [SplitTunnelPolicyUpdateInput] - (required) Parameters for this policy operation.

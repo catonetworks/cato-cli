@@ -27,6 +27,6 @@ catocli mutation policy ztnaAlwaysOn updatePolicy '{
 
 #### Operation Arguments for mutation.policy.ztnaAlwaysOn.updatePolicy ####
 
-`accountId` [ID] - (required) N/A
+`accountId` [ID] - (required) Identifier of the account whose policy configuration is changed.
 `ztnaAlwaysOnPolicyMutationInput` [ZtnaAlwaysOnPolicyMutationInput] - (required) Parameters for this policy operation.
 `ztnaAlwaysOnPolicyUpdateInput` [ZtnaAlwaysOnPolicyUpdateInput] - (required) Parameters for this policy operation.

@@ -27,6 +27,6 @@ catocli mutation policy applicationControl removeRule '{
 
 #### Operation Arguments for mutation.policy.applicationControl.removeRule ####
 
-`accountId` [ID] - (required) N/A
-`applicationControlPolicyMutationInput` [ApplicationControlPolicyMutationInput] - (required) N/A
-`applicationControlRemoveRuleInput` [ApplicationControlRemoveRuleInput] - (required) N/A
+`accountId` [ID] - (required) Identifier of the account whose policy configuration is changed.
+`applicationControlPolicyMutationInput` [ApplicationControlPolicyMutationInput] - (required) Parameters for this policy operation.
+`applicationControlRemoveRuleInput` [ApplicationControlRemoveRuleInput] - (required) Parameters for this policy operation.

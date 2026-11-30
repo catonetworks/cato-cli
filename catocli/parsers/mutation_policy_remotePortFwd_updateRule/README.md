@@ -89,6 +89,6 @@ catocli mutation policy remotePortFwd updateRule '{
 
 #### Operation Arguments for mutation.policy.remotePortFwd.updateRule ####
 
-`accountId` [ID] - (required) N/A
-`remotePortFwdPolicyMutationInput` [RemotePortFwdPolicyMutationInput] - (required) N/A
-`remotePortFwdUpdateRuleInput` [RemotePortFwdUpdateRuleInput] - (required) N/A
+`accountId` [ID] - (required) Identifier of the account whose policy configuration is changed.
+`remotePortFwdPolicyMutationInput` [RemotePortFwdPolicyMutationInput] - (required) Parameters for this policy operation.
+`remotePortFwdUpdateRuleInput` [RemotePortFwdUpdateRuleInput] - (required) Parameters for this policy operation.

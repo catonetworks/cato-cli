@@ -86,5 +86,5 @@ catocli query customAppData customApplicationList '{
 
 #### Operation Arguments for query.customAppData.customApplicationList ####
 
-`accountId` [ID] - (required) N/A
-`customApplicationListInput` [CustomApplicationListInput] - (required) N/A
+`accountId` [ID] - (required) The ID of the account that owns the custom applications.
+`customApplicationListInput` [CustomApplicationListInput] - (required) Filter, sort, and paging options for the list.

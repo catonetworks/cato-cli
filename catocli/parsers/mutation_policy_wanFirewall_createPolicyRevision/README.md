@@ -28,6 +28,6 @@ catocli mutation policy wanFirewall createPolicyRevision '{
 
 #### Operation Arguments for mutation.policy.wanFirewall.createPolicyRevision ####
 
-`accountId` [ID] - (required) N/A
-`policyCreateRevisionInput` [PolicyCreateRevisionInput] - (required) N/A
-`wanFirewallPolicyMutationInput` [WanFirewallPolicyMutationInput] - (required) N/A
+`accountId` [ID] - (required) Identifier of the account whose policy configuration is changed.
+`policyCreateRevisionInput` [PolicyCreateRevisionInput] - (required) Parameters for this policy operation.
+`wanFirewallPolicyMutationInput` [WanFirewallPolicyMutationInput] - (required) Parameters for this policy operation.

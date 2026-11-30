@@ -27,6 +27,6 @@ catocli mutation policy terminalServer removeRule '{
 
 #### Operation Arguments for mutation.policy.terminalServer.removeRule ####
 
-`accountId` [ID] - (required) N/A
+`accountId` [ID] - (required) Identifier of the account whose policy configuration is changed.
 `terminalServerPolicyMutationInput` [TerminalServerPolicyMutationInput] - (required) Parameters for this policy operation.
 `terminalServerRemoveRuleInput` [TerminalServerRemoveRuleInput] - (required) Parameters for this policy operation.

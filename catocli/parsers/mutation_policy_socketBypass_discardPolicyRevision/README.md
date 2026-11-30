@@ -27,6 +27,6 @@ catocli mutation policy socketBypass discardPolicyRevision '{
 
 #### Operation Arguments for mutation.policy.socketBypass.discardPolicyRevision ####
 
-`accountId` [ID] - (required) N/A
+`accountId` [ID] - (required) Identifier of the account whose policy configuration is changed.
 `policyDiscardRevisionInput` [PolicyDiscardRevisionInput] - (required) N/A
 `socketBypassPolicyMutationInput` [SocketBypassPolicyMutationInput] - (required) N/A

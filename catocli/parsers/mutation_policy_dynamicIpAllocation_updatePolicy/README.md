@@ -27,6 +27,6 @@ catocli mutation policy dynamicIpAllocation updatePolicy '{
 
 #### Operation Arguments for mutation.policy.dynamicIpAllocation.updatePolicy ####
 
-`accountId` [ID] - (required) N/A
+`accountId` [ID] - (required) Identifier of the account whose policy configuration is changed.
 `dynamicIpAllocationPolicyMutationInput` [DynamicIpAllocationPolicyMutationInput] - (required) Parameters for this policy operation.
 `dynamicIpAllocationPolicyUpdateInput` [DynamicIpAllocationPolicyUpdateInput] - (required) Parameters for this policy operation.

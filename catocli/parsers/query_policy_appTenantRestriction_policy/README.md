@@ -45,5 +45,5 @@ catocli query policy appTenantRestriction policy | jq -r '.data.policy.appTenant
 
 #### Operation Arguments for query.policy.appTenantRestriction.policy ####
 
-`accountId` [ID] - (required) N/A
-`appTenantRestrictionPolicyInput` [AppTenantRestrictionPolicyInput] - (required) N/A
+`accountId` [ID] - (required) Identifier of the account whose policy configuration is requested.
+`appTenantRestrictionPolicyInput` [AppTenantRestrictionPolicyInput] - (required) Parameters for this policy operation.

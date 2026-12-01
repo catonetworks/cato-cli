@@ -27,6 +27,6 @@ catocli mutation policy clientConnectivity removeSection '{
 
 #### Operation Arguments for mutation.policy.clientConnectivity.removeSection ####
 
-`accountId` [ID] - (required) N/A
+`accountId` [ID] - (required) Identifier of the account whose policy configuration is changed.
 `clientConnectivityPolicyMutationInput` [ClientConnectivityPolicyMutationInput] - (required) Parameters for this policy operation.
 `policyRemoveSectionInput` [PolicyRemoveSectionInput] - (required) Parameters for this policy operation.

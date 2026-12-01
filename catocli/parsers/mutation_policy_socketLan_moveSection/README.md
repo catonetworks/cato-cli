@@ -31,6 +31,6 @@ catocli mutation policy socketLan moveSection '{
 
 #### Operation Arguments for mutation.policy.socketLan.moveSection ####
 
-`accountId` [ID] - (required) N/A
+`accountId` [ID] - (required) Identifier of the account whose policy configuration is changed.
 `policyMoveSectionInput` [PolicyMoveSectionInput] - (required) N/A
 `socketLanPolicyMutationInput` [SocketLanPolicyMutationInput] - (required) N/A

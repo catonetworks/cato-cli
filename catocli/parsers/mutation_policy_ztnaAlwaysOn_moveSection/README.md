@@ -31,6 +31,6 @@ catocli mutation policy ztnaAlwaysOn moveSection '{
 
 #### Operation Arguments for mutation.policy.ztnaAlwaysOn.moveSection ####
 
-`accountId` [ID] - (required) N/A
+`accountId` [ID] - (required) Identifier of the account whose policy configuration is changed.
 `policyMoveSectionInput` [PolicyMoveSectionInput] - (required) Parameters for this policy operation.
 `ztnaAlwaysOnPolicyMutationInput` [ZtnaAlwaysOnPolicyMutationInput] - (required) Parameters for this policy operation.

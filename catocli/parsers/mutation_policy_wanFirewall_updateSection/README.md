@@ -30,6 +30,6 @@ catocli mutation policy wanFirewall updateSection '{
 
 #### Operation Arguments for mutation.policy.wanFirewall.updateSection ####
 
-`accountId` [ID] - (required) N/A
-`policyUpdateSectionInput` [PolicyUpdateSectionInput] - (required) N/A
-`wanFirewallPolicyMutationInput` [WanFirewallPolicyMutationInput] - (required) N/A
+`accountId` [ID] - (required) Identifier of the account whose policy configuration is changed.
+`policyUpdateSectionInput` [PolicyUpdateSectionInput] - (required) Parameters for this policy operation.
+`wanFirewallPolicyMutationInput` [WanFirewallPolicyMutationInput] - (required) Parameters for this policy operation.

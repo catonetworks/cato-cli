@@ -28,6 +28,6 @@ catocli mutation policy clientConnectivity createPolicyRevision '{
 
 #### Operation Arguments for mutation.policy.clientConnectivity.createPolicyRevision ####
 
-`accountId` [ID] - (required) N/A
+`accountId` [ID] - (required) Identifier of the account whose policy configuration is changed.
 `clientConnectivityPolicyMutationInput` [ClientConnectivityPolicyMutationInput] - (required) Parameters for this policy operation.
 `policyCreateRevisionInput` [PolicyCreateRevisionInput] - (required) Parameters for this policy operation.

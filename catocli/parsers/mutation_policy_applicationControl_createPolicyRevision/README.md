@@ -28,6 +28,6 @@ catocli mutation policy applicationControl createPolicyRevision '{
 
 #### Operation Arguments for mutation.policy.applicationControl.createPolicyRevision ####
 
-`accountId` [ID] - (required) N/A
-`applicationControlPolicyMutationInput` [ApplicationControlPolicyMutationInput] - (required) N/A
-`policyCreateRevisionInput` [PolicyCreateRevisionInput] - (required) N/A
+`accountId` [ID] - (required) Identifier of the account whose policy configuration is changed.
+`applicationControlPolicyMutationInput` [ApplicationControlPolicyMutationInput] - (required) Parameters for this policy operation.
+`policyCreateRevisionInput` [PolicyCreateRevisionInput] - (required) Parameters for this policy operation.

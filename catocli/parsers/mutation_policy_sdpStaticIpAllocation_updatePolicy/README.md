@@ -27,6 +27,6 @@ catocli mutation policy sdpStaticIpAllocation updatePolicy '{
 
 #### Operation Arguments for mutation.policy.sdpStaticIpAllocation.updatePolicy ####
 
-`accountId` [ID] - (required) N/A
+`accountId` [ID] - (required) Identifier of the account whose policy configuration is changed.
 `sdpStaticIpAllocationPolicyMutationInput` [SdpStaticIpAllocationPolicyMutationInput] - (required) Parameters for this policy operation.
 `sdpStaticIpAllocationPolicyUpdateInput` [SdpStaticIpAllocationPolicyUpdateInput] - (required) Parameters for this policy operation.

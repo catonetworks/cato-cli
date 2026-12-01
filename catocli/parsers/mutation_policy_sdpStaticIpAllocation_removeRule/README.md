@@ -27,6 +27,6 @@ catocli mutation policy sdpStaticIpAllocation removeRule '{
 
 #### Operation Arguments for mutation.policy.sdpStaticIpAllocation.removeRule ####
 
-`accountId` [ID] - (required) N/A
+`accountId` [ID] - (required) Identifier of the account whose policy configuration is changed.
 `sdpStaticIpAllocationPolicyMutationInput` [SdpStaticIpAllocationPolicyMutationInput] - (required) Parameters for this policy operation.
 `sdpStaticIpAllocationRemoveRuleInput` [SdpStaticIpAllocationRemoveRuleInput] - (required) Parameters for this policy operation.

@@ -45,5 +45,5 @@ catocli query policy socketLan policy | jq -r '.data.policy.socketLan.policy.rul
 
 #### Operation Arguments for query.policy.socketLan.policy ####
 
-`accountId` [ID] - (required) N/A
+`accountId` [ID] - (required) Identifier of the account whose policy configuration is requested.
 `socketLanPolicyInput` [SocketLanPolicyInput] - (required) N/A

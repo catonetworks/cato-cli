@@ -1,0 +1,24 @@
+query policyWanFirewallRevisions ( $accountId:ID! $policyRevisionsInput:PolicyRevisionsInput!) {
+	policy ( accountId:$accountId ) {
+		wanFirewall {
+			revisions ( input:$policyRevisionsInput   ) {
+				revision {
+					id
+					name
+					description
+					changes
+					createdTime
+					updatedTime
+					state
+					audit {
+						publishedTime
+						publishedBy
+					}
+				}
+				paging {
+					total
+				}
+			}
+		}
+	}	
+}

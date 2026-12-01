@@ -27,6 +27,6 @@ catocli mutation policy socketBypass removeSection '{
 
 #### Operation Arguments for mutation.policy.socketBypass.removeSection ####
 
-`accountId` [ID] - (required) N/A
+`accountId` [ID] - (required) Identifier of the account whose policy configuration is changed.
 `policyRemoveSectionInput` [PolicyRemoveSectionInput] - (required) N/A
 `socketBypassPolicyMutationInput` [SocketBypassPolicyMutationInput] - (required) N/A

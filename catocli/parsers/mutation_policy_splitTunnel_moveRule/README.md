@@ -31,6 +31,6 @@ catocli mutation policy splitTunnel moveRule '{
 
 #### Operation Arguments for mutation.policy.splitTunnel.moveRule ####
 
-`accountId` [ID] - (required) N/A
+`accountId` [ID] - (required) Identifier of the account whose policy configuration is changed.
 `policyMoveRuleInput` [PolicyMoveRuleInput] - (required) Parameters for this policy operation.
 `splitTunnelPolicyMutationInput` [SplitTunnelPolicyMutationInput] - (required) Parameters for this policy operation.

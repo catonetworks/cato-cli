@@ -1,0 +1,38 @@
+mutation externalAccessUpdatePartnerAccessRequest ( $accountId:ID! $externalAccessUpdatePartnerAccessRequestInput:ExternalAccessUpdatePartnerAccessRequestInput!) {
+	externalAccess ( accountId:$accountId ) {
+		updatePartnerAccessRequest ( input:$externalAccessUpdatePartnerAccessRequestInput  )  {
+			invitation {
+				id
+				partner {
+					id
+					name
+				}
+				requestedDate
+				expirationDate
+				activeDate
+				status
+				reason
+				partnerNote
+				account {
+					id
+					name
+				}
+				admins {
+					id
+					name
+				}
+				roles {
+					id
+					name
+					description
+					isPredefined
+				}
+				groups {
+					id
+					name
+				}
+				isAppliedOnAllFullyManagedAccounts
+			}
+		}
+	}	
+}

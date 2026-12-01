@@ -27,6 +27,6 @@ catocli mutation policy siteWebProxy removeRule '{
 
 #### Operation Arguments for mutation.policy.siteWebProxy.removeRule ####
 
-`accountId` [ID] - (required) N/A
+`accountId` [ID] - (required) Identifier of the account whose policy configuration is changed.
 `siteWebProxyPolicyMutationInput` [SiteWebProxyPolicyMutationInput] - (required) N/A
 `siteWebProxyRemoveRuleInput` [SiteWebProxyRemoveRuleInput] - (required) N/A

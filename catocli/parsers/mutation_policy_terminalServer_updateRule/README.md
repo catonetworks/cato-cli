@@ -42,6 +42,6 @@ catocli mutation policy terminalServer updateRule '{
 
 #### Operation Arguments for mutation.policy.terminalServer.updateRule ####
 
-`accountId` [ID] - (required) N/A
+`accountId` [ID] - (required) Identifier of the account whose policy configuration is changed.
 `terminalServerPolicyMutationInput` [TerminalServerPolicyMutationInput] - (required) Parameters for this policy operation.
 `terminalServerUpdateRuleInput` [TerminalServerUpdateRuleInput] - (required) Parameters for this policy operation.

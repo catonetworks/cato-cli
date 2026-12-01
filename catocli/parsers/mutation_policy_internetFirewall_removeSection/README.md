@@ -27,6 +27,6 @@ catocli mutation policy internetFirewall removeSection '{
 
 #### Operation Arguments for mutation.policy.internetFirewall.removeSection ####
 
-`accountId` [ID] - (required) N/A
-`internetFirewallPolicyMutationInput` [InternetFirewallPolicyMutationInput] - (required) N/A
-`policyRemoveSectionInput` [PolicyRemoveSectionInput] - (required) N/A
+`accountId` [ID] - (required) Identifier of the account whose policy configuration is changed.
+`internetFirewallPolicyMutationInput` [InternetFirewallPolicyMutationInput] - (required) Parameters for this policy operation.
+`policyRemoveSectionInput` [PolicyRemoveSectionInput] - (required) Parameters for this policy operation.

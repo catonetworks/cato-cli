@@ -30,6 +30,6 @@ catocli mutation policy internetFirewall removeSubPolicy '{
 
 #### Operation Arguments for mutation.policy.internetFirewall.removeSubPolicy ####
 
-`accountId` [ID] - (required) N/A
-`internetFirewallPolicyMutationInput` [InternetFirewallPolicyMutationInput] - (required) N/A
-`internetFirewallRemoveSubPolicyInput` [InternetFirewallRemoveSubPolicyInput] - (required) N/A
+`accountId` [ID] - (required) Identifier of the account whose policy configuration is changed.
+`internetFirewallPolicyMutationInput` [InternetFirewallPolicyMutationInput] - (required) Parameters for this policy operation.
+`internetFirewallRemoveSubPolicyInput` [InternetFirewallRemoveSubPolicyInput] - (required) Parameters for this policy operation.

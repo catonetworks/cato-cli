@@ -31,6 +31,6 @@ catocli mutation policy wanNetwork moveSection '{
 
 #### Operation Arguments for mutation.policy.wanNetwork.moveSection ####
 
-`accountId` [ID] - (required) N/A
+`accountId` [ID] - (required) Identifier of the account whose policy configuration is changed.
 `policyMoveSectionInput` [PolicyMoveSectionInput] - (required) N/A
 `wanNetworkPolicyMutationInput` [WanNetworkPolicyMutationInput] - (required) N/A

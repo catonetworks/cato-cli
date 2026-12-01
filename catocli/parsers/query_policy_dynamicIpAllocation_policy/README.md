@@ -45,5 +45,5 @@ catocli query policy dynamicIpAllocation policy | jq -r '.data.policy.dynamicIpA
 
 #### Operation Arguments for query.policy.dynamicIpAllocation.policy ####
 
-`accountId` [ID] - (required) N/A
+`accountId` [ID] - (required) Identifier of the account whose policy configuration is requested.
 `dynamicIpAllocationPolicyInput` [DynamicIpAllocationPolicyInput] - (required) Parameters for this policy operation.

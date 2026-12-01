@@ -33,6 +33,6 @@ catocli mutation policy sdpStaticIpAllocation addSection '{
 
 #### Operation Arguments for mutation.policy.sdpStaticIpAllocation.addSection ####
 
-`accountId` [ID] - (required) N/A
+`accountId` [ID] - (required) Identifier of the account whose policy configuration is changed.
 `policyAddSectionInput` [PolicyAddSectionInput] - (required) Parameters for this policy operation.
 `sdpStaticIpAllocationPolicyMutationInput` [SdpStaticIpAllocationPolicyMutationInput] - (required) Parameters for this policy operation.

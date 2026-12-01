@@ -33,6 +33,6 @@ catocli mutation policy applicationControl addSection '{
 
 #### Operation Arguments for mutation.policy.applicationControl.addSection ####
 
-`accountId` [ID] - (required) N/A
-`applicationControlPolicyMutationInput` [ApplicationControlPolicyMutationInput] - (required) N/A
-`policyAddSectionInput` [PolicyAddSectionInput] - (required) N/A
+`accountId` [ID] - (required) Identifier of the account whose policy configuration is changed.
+`applicationControlPolicyMutationInput` [ApplicationControlPolicyMutationInput] - (required) Parameters for this policy operation.
+`policyAddSectionInput` [PolicyAddSectionInput] - (required) Parameters for this policy operation.

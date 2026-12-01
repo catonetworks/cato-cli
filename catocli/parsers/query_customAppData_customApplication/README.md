@@ -23,5 +23,5 @@ catocli query customAppData customApplication '{
 
 #### Operation Arguments for query.customAppData.customApplication ####
 
-`accountId` [ID] - (required) N/A
-`customApplicationRefInput` [CustomApplicationRefInput] - (required) N/A
+`accountId` [ID] - (required) The ID of the account that owns the custom applications.
+`customApplicationRefInput` [CustomApplicationRefInput] - (required) Reference to the custom application, by ID or by name.

@@ -45,5 +45,5 @@ catocli query policy wanFirewall policy | jq -r '.data.policy.wanFirewall.policy
 
 #### Operation Arguments for query.policy.wanFirewall.policy ####
 
-`accountId` [ID] - (required) N/A
-`wanFirewallPolicyInput` [WanFirewallPolicyInput] - (required) N/A
+`accountId` [ID] - (required) Identifier of the account whose policy configuration is requested.
+`wanFirewallPolicyInput` [WanFirewallPolicyInput] - (required) Parameters for this policy operation.

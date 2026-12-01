@@ -27,6 +27,6 @@ catocli mutation policy socketLan removeRule '{
 
 #### Operation Arguments for mutation.policy.socketLan.removeRule ####
 
-`accountId` [ID] - (required) N/A
+`accountId` [ID] - (required) Identifier of the account whose policy configuration is changed.
 `socketLanPolicyMutationInput` [SocketLanPolicyMutationInput] - (required) N/A
 `socketLanRemoveRuleInput` [SocketLanRemoveRuleInput] - (required) N/A

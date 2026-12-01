@@ -31,6 +31,6 @@ catocli mutation policy ztnaAlwaysOn moveRule '{
 
 #### Operation Arguments for mutation.policy.ztnaAlwaysOn.moveRule ####
 
-`accountId` [ID] - (required) N/A
+`accountId` [ID] - (required) Identifier of the account whose policy configuration is changed.
 `policyMoveRuleInput` [PolicyMoveRuleInput] - (required) Parameters for this policy operation.
 `ztnaAlwaysOnPolicyMutationInput` [ZtnaAlwaysOnPolicyMutationInput] - (required) Parameters for this policy operation.

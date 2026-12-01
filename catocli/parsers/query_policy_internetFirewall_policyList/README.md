@@ -77,5 +77,5 @@ catocli query policy internetFirewall policyList '{
 
 #### Operation Arguments for query.policy.internetFirewall.policyList ####
 
-`accountId` [ID] - (required) N/A
+`accountId` [ID] - (required) Identifier of the account whose policy configuration is requested.
 `internetFirewallPolicyListInput` [InternetFirewallPolicyListInput] - (required) N/A

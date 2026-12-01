@@ -45,5 +45,5 @@ catocli query policy applicationControl policy | jq -r '.data.policy.application
 
 #### Operation Arguments for query.policy.applicationControl.policy ####
 
-`accountId` [ID] - (required) N/A
-`applicationControlPolicyInput` [ApplicationControlPolicyInput] - (required) N/A
+`accountId` [ID] - (required) Identifier of the account whose policy configuration is requested.
+`applicationControlPolicyInput` [ApplicationControlPolicyInput] - (required) Parameters for this policy operation.

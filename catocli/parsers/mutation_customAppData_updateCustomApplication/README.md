@@ -66,5 +66,5 @@ catocli mutation customAppData updateCustomApplication '{
 
 #### Operation Arguments for mutation.customAppData.updateCustomApplication ####
 
-`accountId` [ID] - (required) N/A
-`updateCustomApplicationInput` [UpdateCustomApplicationInput] - (required) N/A
+`accountId` [ID] - (required) The ID of the account that owns the custom applications.
+`updateCustomApplicationInput` [UpdateCustomApplicationInput] - (required) The ID of the custom application and the fields to change.

@@ -626,6 +626,6 @@ catocli mutation policy wanFirewall addSubPolicy '{
 
 #### Operation Arguments for mutation.policy.wanFirewall.addSubPolicy ####
 
-`accountId` [ID] - (required) N/A
-`wanFirewallAddSubPolicyInput` [WanFirewallAddSubPolicyInput] - (required) N/A
-`wanFirewallPolicyMutationInput` [WanFirewallPolicyMutationInput] - (required) N/A
+`accountId` [ID] - (required) Identifier of the account whose policy configuration is changed.
+`wanFirewallAddSubPolicyInput` [WanFirewallAddSubPolicyInput] - (required) Parameters for this policy operation.
+`wanFirewallPolicyMutationInput` [WanFirewallPolicyMutationInput] - (required) Parameters for this policy operation.

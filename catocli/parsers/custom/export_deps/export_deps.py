@@ -246,6 +246,13 @@ WEBHOOK_LIST_QUERY = (
     "{ items { id name enabled url requestMethod relatedWebhookId } paging { total } } } } }"
 )
 
+# Synthetic placeholder body injected into exported webhooks when the API
+# response carries no body (it never does today - see WEBHOOK_LIST_QUERY, which
+# deliberately omits body so secrets embedded in bodies are never exported).
+# createWebhookInput on the import side requires a body, so this gives the
+# operator an import-ready template to edit.
+WEBHOOK_SYNTHETIC_BODY = '{"text":"CHANGE_ME"}'
+
 CONTAINER_LIST_QUERY = (
     "query containerList ( $accountId:ID! $input:ContainerSearchInput! ) "
     "{ container ( accountId:$accountId ) { list ( input:$input ) { containers "
@@ -725,8 +732,8 @@ def export_dhcp_relay_groups_to_json(args, configuration):
 def export_webhooks_to_json(args, configuration):
     """Export Webhooks to the bulk-module JSON shape.
 
-    Flat array of {id, name, enabled, url, requestMethod, relatedWebhookId},
-    sorted by name (case-insensitive). Account-wide, single-call
+    Flat array of {id, name, enabled, url, requestMethod, relatedWebhookId,
+    body}, sorted by name (case-insensitive). Account-wide, single-call
     (notification.integration.webhookList is not paginated - same shape as
     mailing_lists/subscription_groups above). This is the standalone webhook
     list (IntegrationQueries.webhookList, per schema/introspection.json) -
@@ -736,10 +743,14 @@ def export_webhooks_to_json(args, configuration):
     reference.
 
     Deliberately omits "auth" (the webhook's configured
-    authentication/credentials), "header", "body", and "responseMapping" -
-    none of those are requested from the API at all (see
-    WEBHOOK_LIST_QUERY), so no exported file can ever capture live webhook
-    credentials. With --strip-ids, the top-level id is omitted;
+    authentication/credentials), "header", and "responseMapping" - none of
+    those are requested from the API at all (see WEBHOOK_LIST_QUERY), so no
+    exported file can ever capture live webhook credentials. The real "body"
+    is likewise never requested (bodies can embed secrets); instead each
+    exported webhook gets a synthetic WEBHOOK_SYNTHETIC_BODY placeholder when
+    the response carries no body, so the output is import-ready
+    (createWebhookInput requires a body) without leaking anything.
+    With --strip-ids, the top-level id is omitted;
     relatedWebhookId is NOT stripped (it is an id-only cross-reference to
     another webhook with no name-sibling fallback in the schema - see
     strip_webhooks_ids)."""
@@ -769,6 +780,13 @@ def export_webhooks_to_json(args, configuration):
                 "url": item.get('url'),
                 "requestMethod": item.get('requestMethod'),
                 "relatedWebhookId": item.get('relatedWebhookId'),
+                # "body" is not requested from the API (see WEBHOOK_LIST_QUERY -
+                # bodies can embed secrets, so they are never exported). The
+                # import spec (createWebhookInput) still needs a body, so when
+                # the response carries none we emit a synthetic placeholder for
+                # the operator to fill in. item.get('body') preserves a real
+                # body if a future query ever includes the field.
+                "body": item.get('body') or WEBHOOK_SYNTHETIC_BODY,
             }
             output_webhooks.append(webhook_out)
 

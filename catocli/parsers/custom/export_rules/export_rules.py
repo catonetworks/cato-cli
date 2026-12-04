@@ -44,6 +44,17 @@ KEEP_ID_AND_NAME_KEYS = {
 }
 
 
+def _should_exclude_predefined(args, rule_wrapper):
+    """True when --exclude-predefined is set and the rule's name contains
+    'predefined' (case-insensitive). rule_wrapper is the {audit, rule,
+    properties} dict (or a nested child wrapper of the same shape). Used
+    alongside the existing SYSTEM/LOCKED filtering in every rule handler."""
+    if not getattr(args, 'exclude_predefined', False):
+        return False
+    name = (rule_wrapper.get('rule') or {}).get('name') or ''
+    return 'predefined' in name.lower()
+
+
 def strip_ids_recursive(data, parent_key=None):
     """Recursively strip id attributes from data structure, but only from objects that contain only 'id' and 'name' keys.
     If a name contains a backslash character, keep the id and remove the name instead.
@@ -379,6 +390,9 @@ def export_if_rules_to_json(args, configuration):
             if rule_properties and rule_properties[0] == "SYSTEM":
                 if hasattr(args, 'verbose') and args.verbose:
                     print(f"Excluding SYSTEM rule: {rule_data['rule']['name']}")
+            elif _should_exclude_predefined(args, rule_data):
+                if hasattr(args, 'verbose') and args.verbose:
+                    print(f"Excluding predefined rule: {rule_data['rule'].get('name')}")
             else:
                 filtered_rules.append(rule_data)
 
@@ -758,6 +772,9 @@ def export_wf_rules_to_json(args, configuration):
             if rule_properties and rule_properties[0] == "SYSTEM":
                 if hasattr(args, 'verbose') and args.verbose:
                     print(f"Excluding SYSTEM rule: {rule_data['rule']['name']}")
+            elif _should_exclude_predefined(args, rule_data):
+                if hasattr(args, 'verbose') and args.verbose:
+                    print(f"Excluding predefined rule: {rule_data['rule'].get('name')}")
             else:
                 filtered_rules.append(rule_data)
 
@@ -1132,9 +1149,12 @@ def export_wnw_rules_to_json(args, configuration):
             if rule_properties and rule_properties[0] == "SYSTEM":
                 if hasattr(args, 'verbose') and args.verbose:
                     print(f"Excluding SYSTEM rule: {rule_data['rule']['name']}")
+            elif _should_exclude_predefined(args, rule_data):
+                if hasattr(args, 'verbose') and args.verbose:
+                    print(f"Excluding predefined rule: {rule_data['rule'].get('name')}")
             else:
                 filtered_rules.append(rule_data)
-        
+
         processed_data['data']['policy']['wanNetwork']['policy']['rules'] = filtered_rules
         
         # Add index_in_section to each rule
@@ -1264,6 +1284,10 @@ def export_apc_rules_to_json(args, configuration):
                 if hasattr(args, 'verbose') and args.verbose:
                     print(f"Excluding {properties} rule: {rule_data['rule'].get('name')}")
                 continue
+            if _should_exclude_predefined(args, rule_data):
+                if hasattr(args, 'verbose') and args.verbose:
+                    print(f"Excluding predefined rule: {rule_data['rule'].get('name')}")
+                continue
             rule_data.pop('metadata', None)
             filtered_rules.append(rule_data)
 
@@ -1378,6 +1402,10 @@ def export_atr_rules_to_json(args, configuration):
                 if hasattr(args, 'verbose') and args.verbose:
                     print(f"Excluding {properties} rule: {rule_data['rule'].get('name')}")
                 continue
+            if _should_exclude_predefined(args, rule_data):
+                if hasattr(args, 'verbose') and args.verbose:
+                    print(f"Excluding predefined rule: {rule_data['rule'].get('name')}")
+                continue
             rule_data.pop('metadata', None)
             filtered_rules.append(rule_data)
 
@@ -1474,6 +1502,10 @@ def export_pa_rules_to_json(args, configuration):
                 if hasattr(args, 'verbose') and args.verbose:
                     print(f"Excluding SYSTEM rule: {rule_data['rule'].get('name')}")
                 continue
+            if _should_exclude_predefined(args, rule_data):
+                if hasattr(args, 'verbose') and args.verbose:
+                    print(f"Excluding predefined rule: {rule_data['rule'].get('name')}")
+                continue
             rule_data.pop('metadata', None)
             filtered_rules.append(rule_data)
 
@@ -1566,6 +1598,10 @@ def export_ao_rules_to_json(args, configuration):
             if properties and properties[0] == "SYSTEM":
                 if hasattr(args, 'verbose') and args.verbose:
                     print(f"Excluding SYSTEM rule: {rule_data['rule'].get('name')}")
+                continue
+            if _should_exclude_predefined(args, rule_data):
+                if hasattr(args, 'verbose') and args.verbose:
+                    print(f"Excluding predefined rule: {rule_data['rule'].get('name')}")
                 continue
             filtered_rules.append(rule_data)
 
@@ -1705,6 +1741,10 @@ def export_lan_fw_rules_to_json(args, configuration):
                 if hasattr(args, 'verbose') and args.verbose:
                     print(f"Excluding SYSTEM network rule: {rule_info.get('name')}")
                 continue
+            if _should_exclude_predefined(args, rule_data):
+                if hasattr(args, 'verbose') and args.verbose:
+                    print(f"Excluding predefined network rule: {rule_info.get('name')}")
+                continue
             rule_type = rule_data.pop('ruleType', 'POLICY_RULE')
             sub_policy_ref = rule_data.pop('subPolicy', None)
             section_name = (rule_info.get('section') or {}).get('name') or ''
@@ -1763,6 +1803,10 @@ def export_lan_fw_rules_to_json(args, configuration):
                 if child_props and child_props[0] == "SYSTEM":
                     if hasattr(args, 'verbose') and args.verbose:
                         print(f"Excluding SYSTEM firewall rule: {child_rule.get('name')}")
+                    continue
+                if _should_exclude_predefined(args, child):
+                    if hasattr(args, 'verbose') and args.verbose:
+                        print(f"Excluding predefined firewall rule: {child_rule.get('name')}")
                     continue
                 child.pop('ruleType', None)
                 child.pop('subPolicy', None)
@@ -1851,9 +1895,12 @@ def export_tls_rules_to_json(args, configuration):
             if rule_properties and rule_properties[0] == "SYSTEM":
                 if hasattr(args, 'verbose') and args.verbose:
                     print(f"Excluding SYSTEM rule: {rule_data['rule']['name']}")
+            elif _should_exclude_predefined(args, rule_data):
+                if hasattr(args, 'verbose') and args.verbose:
+                    print(f"Excluding predefined rule: {rule_data['rule'].get('name')}")
             else:
                 filtered_rules.append(rule_data)
-        
+
         processed_data['data']['policy']['tlsInspect']['policy']['rules'] = filtered_rules
         
         # Add index_in_section to each rule
@@ -1971,6 +2018,10 @@ def _export_flat_policy_to_json(args, configuration, policy_key, policy_query_st
             if any(p in ("SYSTEM", "LOCKED") for p in properties):
                 if hasattr(args, 'verbose') and args.verbose:
                     print(f"Excluding {properties} rule: {rule_data['rule'].get('name')}")
+                continue
+            if _should_exclude_predefined(args, rule_data):
+                if hasattr(args, 'verbose') and args.verbose:
+                    print(f"Excluding predefined rule: {rule_data['rule'].get('name')}")
                 continue
             rule_data.pop('metadata', None)
             filtered_rules.append(rule_data)
@@ -2377,6 +2428,11 @@ def export_all_to_json(args, configuration):
             sub_args.output_directory = getattr(args, 'output_directory', None)
         if hasattr(sub_args, 'verbose'):
             sub_args.verbose = verbose
+        # Propagate --exclude-predefined down to each type's handler. Unlike
+        # --strip-ids (post-processed), name filtering is cleanest done in-handler
+        # before write. Safe to set unconditionally - handlers read it via
+        # getattr() and non-rule types (sites/deps) simply never look at it.
+        sub_args.exclude_predefined = getattr(args, 'exclude_predefined', False)
 
         print(f"{prefix}: exporting...")
         try:

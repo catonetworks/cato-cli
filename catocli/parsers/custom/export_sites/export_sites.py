@@ -382,6 +382,15 @@ def export_socket_site_to_json(args, configuration, bucket=None):
                     # name/description) + destination_type from the snapshot, so
                     # cato_ipsec_site can satisfy the IPv4 publicCatoIp requirement.
                     cur_site['ipsec'] = buildIpsecEndpoints(snapshot_site, ipsec_allocated_ip_map)
+                if bucket == 'interconnect_sites':
+                    # Cloud Interconnect sites carry one physical connection per
+                    # HA role (PRIMARY/SECONDARY) that the site config / snapshot
+                    # does not expose - fetch each role's connection id, then its
+                    # full config, so the export is faithful/re-importable and a
+                    # purge can delete connections before the site (removeSite
+                    # otherwise fails with "You must delete the connections
+                    # before deleting the site.").
+                    cur_site['connections'] = getCloudInterconnectConnections(args, configuration, account_id, site_id)
                 cur_site['license_id'] = None
                 cur_site['license_bw'] = None
                 cur_site['wifi_ssids'] = getWifiSsidList(args, configuration, account_id, site_id)
@@ -2009,6 +2018,89 @@ def buildIpsecEndpoints(snapshot_site, allocated_ip_map):
             "public_cato_ip_description": alloc.get("description") if alloc else None,
         }
     return ipsec
+
+
+def getCloudInterconnectConnectionId(args, configuration, account_id, site_id, ha_role):
+    """Resolve the physical-connection id for one (site, HA role) pair. A
+    Cloud Interconnect site has at most one connection per HA role
+    (PRIMARY/SECONDARY) - a site with no secondary connection makes the API
+    return a GraphQL "connection not found" error for that role, which is a
+    normal "this role has nothing" outcome here, not a failure, so it's
+    swallowed and None is returned instead of propagating makeCall's
+    exception."""
+    query = {
+        "query": (
+            "query site ($cloudInterconnectPhysicalConnectionIdInput:"
+            "CloudInterconnectPhysicalConnectionIdInput! $accountId:ID!) "
+            "{ site(accountId:$accountId){ cloudInterconnectPhysicalConnectionId"
+            "(input:$cloudInterconnectPhysicalConnectionIdInput){ id } } }"
+        ),
+        "variables": {
+            "accountId": account_id,
+            "cloudInterconnectPhysicalConnectionIdInput": {
+                "haRole": ha_role,
+                "site": {"by": "ID", "input": str(site_id)},
+            },
+        },
+        "operationName": "site",
+    }
+    try:
+        response = makeCall(args, configuration, query)
+    except Exception as e:
+        if "connection not found" in str(e).lower():
+            return None
+        raise
+    conn = (((response or {}).get('data') or {}).get('site') or {}).get(
+        'cloudInterconnectPhysicalConnectionId') or {}
+    return conn.get('id')
+
+
+def getCloudInterconnectPhysicalConnection(args, configuration, account_id, connection_id):
+    """Fetch the full config (+ child fields) of one physical connection by
+    id - the complete field set exposed by query.site.cloudInterconnectPhysicalConnection
+    (see models/query.site.cloudInterconnectPhysicalConnection.json): identity
+    (id, haRole, site, popLocation), encapsulation (encapsulationMethod, vlan,
+    cVlan, sVlan), bandwidth (upstreamBwLimit, downstreamBwLimit), and BGP
+    routing (subnet, privateCatoIp, privateSiteIp, serviceProviderName)."""
+    query = {
+        "query": (
+            "query site ($cloudInterconnectPhysicalConnectionInput:"
+            "CloudInterconnectPhysicalConnectionInput! $accountId:ID!) "
+            "{ site(accountId:$accountId){ cloudInterconnectPhysicalConnection"
+            "(input:$cloudInterconnectPhysicalConnectionInput){ id haRole "
+            "popLocation{ id name } site{ id name } encapsulationMethod "
+            "downstreamBwLimit upstreamBwLimit subnet privateCatoIp "
+            "privateSiteIp serviceProviderName vlan cVlan sVlan } } }"
+        ),
+        "variables": {
+            "accountId": account_id,
+            "cloudInterconnectPhysicalConnectionInput": {"id": connection_id},
+        },
+        "operationName": "site",
+    }
+    response = makeCall(args, configuration, query)
+    conn = (((response or {}).get('data') or {}).get('site') or {}).get(
+        'cloudInterconnectPhysicalConnection') or {}
+    return conn
+
+
+def getCloudInterconnectConnections(args, configuration, account_id, site_id):
+    """Build the `connections` list for one Cloud Interconnect site: resolve
+    the PRIMARY and SECONDARY physical-connection ids, fetch each one's full
+    config for the ones that exist, and return them tagged with ha_role.
+    Only HA roles that actually have a connection are included."""
+    connections = []
+    for ha_role in ("PRIMARY", "SECONDARY"):
+        connection_id = getCloudInterconnectConnectionId(args, configuration, account_id, site_id, ha_role)
+        if not connection_id:
+            continue
+        conn = getCloudInterconnectPhysicalConnection(args, configuration, account_id, connection_id)
+        if not conn:
+            continue
+        conn = dict(conn)
+        conn['ha_role'] = ha_role
+        connections.append(conn)
+    return connections
 
 
 WBR_INDEX_PATTERN = re.compile(r'^WBR\d+$')

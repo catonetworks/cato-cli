@@ -1,4 +1,5 @@
 import os
+import sys
 import json
 import subprocess
 import glob
@@ -271,6 +272,16 @@ def writeDataToFile(data, args, account_id=None, default_filename_template="data
     Raises:
         Exception: If file writing fails
     """
+    # --stdout: write the exported JSON to stdout instead of a file (alternative
+    # to --output-directory). The driver redirects sys.stdout -> stderr for the
+    # duration of the export so progress/status prints don't pollute the data, so
+    # we write the JSON to the ORIGINAL stdout (sys.__stdout__). The run summary
+    # is sent to stderr by the driver. Returns "-" as the "path".
+    if getattr(args, 'stdout', False):
+        json.dump(data, sys.__stdout__, indent=4, ensure_ascii=False)
+        sys.__stdout__.write("\n")
+        return "-"
+
     # Set up output file path
     if hasattr(args, 'output_file_path') and args.output_file_path:
         output_file = args.output_file_path

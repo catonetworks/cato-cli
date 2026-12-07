@@ -29,4 +29,4 @@ catocli mutation policy appTenantRestriction updatePolicy '{
 
 `accountId` [ID] - (required) Identifier of the account whose policy configuration is changed.
 `appTenantRestrictionPolicyMutationInput` [AppTenantRestrictionPolicyMutationInput] - (required) Parameters for this policy operation.
-`appTenantRestrictionPolicyUpdateInput` [AppTenantRestrictionPolicyUpdateInput] - (required) Parameters for this policy operation.
+`appTenantRestrictionPolicyUpdateInput` [AppTenantRestrictionPolicyUpdateInput] - (required) Supplies the account-level App Tenant Restriction policy settings to change.

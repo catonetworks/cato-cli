@@ -32,5 +32,5 @@ catocli mutation policy tlsInspect moveSection '{
 #### Operation Arguments for mutation.policy.tlsInspect.moveSection ####
 
 `accountId` [ID] - (required) Identifier of the account whose policy configuration is changed.
-`policyMoveSectionInput` [PolicyMoveSectionInput] - (required) Parameters for this policy operation.
+`policyMoveSectionInput` [PolicyMoveSectionInput] - (required) Identifies the section and its destination in the policy ordering.
 `tlsInspectPolicyMutationInput` [TlsInspectPolicyMutationInput] - (required) Parameters for this policy operation.

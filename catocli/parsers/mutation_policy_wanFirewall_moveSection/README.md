@@ -32,5 +32,5 @@ catocli mutation policy wanFirewall moveSection '{
 #### Operation Arguments for mutation.policy.wanFirewall.moveSection ####
 
 `accountId` [ID] - (required) Identifier of the account whose policy configuration is changed.
-`policyMoveSectionInput` [PolicyMoveSectionInput] - (required) Parameters for this policy operation.
+`policyMoveSectionInput` [PolicyMoveSectionInput] - (required) Configuration supplied when working with policy move section.
 `wanFirewallPolicyMutationInput` [WanFirewallPolicyMutationInput] - (required) Parameters for this policy operation.

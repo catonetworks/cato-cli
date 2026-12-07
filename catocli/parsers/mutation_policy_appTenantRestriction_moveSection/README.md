@@ -33,4 +33,4 @@ catocli mutation policy appTenantRestriction moveSection '{
 
 `accountId` [ID] - (required) Identifier of the account whose policy configuration is changed.
 `appTenantRestrictionPolicyMutationInput` [AppTenantRestrictionPolicyMutationInput] - (required) Parameters for this policy operation.
-`policyMoveSectionInput` [PolicyMoveSectionInput] - (required) Parameters for this policy operation.
+`policyMoveSectionInput` [PolicyMoveSectionInput] - (required) Identifies the section and its destination in the policy ordering.

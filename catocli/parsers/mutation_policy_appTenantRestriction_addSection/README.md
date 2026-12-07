@@ -35,4 +35,4 @@ catocli mutation policy appTenantRestriction addSection '{
 
 `accountId` [ID] - (required) Identifier of the account whose policy configuration is changed.
 `appTenantRestrictionPolicyMutationInput` [AppTenantRestrictionPolicyMutationInput] - (required) Parameters for this policy operation.
-`policyAddSectionInput` [PolicyAddSectionInput] - (required) Parameters for this policy operation.
+`policyAddSectionInput` [PolicyAddSectionInput] - (required) Defines the policy section and its placement.

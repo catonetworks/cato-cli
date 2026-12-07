@@ -33,4 +33,4 @@ catocli mutation policy tlsInspect updatePolicy '{
 
 `accountId` [ID] - (required) Identifier of the account whose policy configuration is changed.
 `tlsInspectPolicyMutationInput` [TlsInspectPolicyMutationInput] - (required) Parameters for this policy operation.
-`tlsInspectPolicyUpdateInput` [TlsInspectPolicyUpdateInput] - (required) Parameters for this policy operation.
+`tlsInspectPolicyUpdateInput` [TlsInspectPolicyUpdateInput] - (required) Supplies the account-level TLS Inspection policy settings to change.

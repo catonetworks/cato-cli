@@ -29,4 +29,4 @@ catocli mutation policy appTenantRestriction removeSection '{
 
 `accountId` [ID] - (required) Identifier of the account whose policy configuration is changed.
 `appTenantRestrictionPolicyMutationInput` [AppTenantRestrictionPolicyMutationInput] - (required) Parameters for this policy operation.
-`policyRemoveSectionInput` [PolicyRemoveSectionInput] - (required) Parameters for this policy operation.
+`policyRemoveSectionInput` [PolicyRemoveSectionInput] - (required) Identifies the policy section to remove.

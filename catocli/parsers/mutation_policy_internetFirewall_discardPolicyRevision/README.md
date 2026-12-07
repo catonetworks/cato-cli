@@ -29,4 +29,4 @@ catocli mutation policy internetFirewall discardPolicyRevision '{
 
 `accountId` [ID] - (required) Identifier of the account whose policy configuration is changed.
 `internetFirewallPolicyMutationInput` [InternetFirewallPolicyMutationInput] - (required) Parameters for this policy operation.
-`policyDiscardRevisionInput` [PolicyDiscardRevisionInput] - (required) Parameters for this policy operation.
+`policyDiscardRevisionInput` [PolicyDiscardRevisionInput] - (required) Configuration supplied when working with policy discard revision.

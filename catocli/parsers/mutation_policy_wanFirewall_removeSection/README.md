@@ -28,5 +28,5 @@ catocli mutation policy wanFirewall removeSection '{
 #### Operation Arguments for mutation.policy.wanFirewall.removeSection ####
 
 `accountId` [ID] - (required) Identifier of the account whose policy configuration is changed.
-`policyRemoveSectionInput` [PolicyRemoveSectionInput] - (required) Parameters for this policy operation.
+`policyRemoveSectionInput` [PolicyRemoveSectionInput] - (required) Configuration supplied when working with policy remove section.
 `wanFirewallPolicyMutationInput` [WanFirewallPolicyMutationInput] - (required) Parameters for this policy operation.

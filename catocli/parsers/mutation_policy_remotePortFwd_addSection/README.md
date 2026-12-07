@@ -34,5 +34,5 @@ catocli mutation policy remotePortFwd addSection '{
 #### Operation Arguments for mutation.policy.remotePortFwd.addSection ####
 
 `accountId` [ID] - (required) Identifier of the account whose policy configuration is changed.
-`policyAddSectionInput` [PolicyAddSectionInput] - (required) Parameters for this policy operation.
+`policyAddSectionInput` [PolicyAddSectionInput] - (required) Configuration supplied when working with policy add section.
 `remotePortFwdPolicyMutationInput` [RemotePortFwdPolicyMutationInput] - (required) Parameters for this policy operation.

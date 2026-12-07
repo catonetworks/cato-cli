@@ -1,0 +1,137 @@
+{
+    "operationName": "networkConfigSocketWebUiUpdateLanAccess",
+    "query": "mutation networkConfigSocketWebUiUpdateLanAccess ( $accountId:ID! $networkConfigSocketWebUiUpdateLanAccessInput:NetworkConfigSocketWebUiUpdateLanAccessInput! $networkConfigSocketWebUiLanAccessSiteOverrideListInput:NetworkConfigSocketWebUiLanAccessSiteOverrideListInput!) {\n\tnetworkConfig ( accountId:$accountId ) {\n\t\tsocketWebUi {\n\t\t\tupdateLanAccess ( input:$networkConfigSocketWebUiUpdateLanAccessInput   ) {\n\t\t\t\tlanAccess {\n\t\t\t\t\tblockAccess\n\t\t\t\t\tsiteOverrideList ( input:$networkConfigSocketWebUiLanAccessSiteOverrideListInput   ) {\n\t\t\t\t\t\titems {\n\t\t\t\t\t\t\tsite {\n\t\t\t\t\t\t\t\tid\n\t\t\t\t\t\t\t\tname\n\t\t\t\t\t\t\t}\n\t\t\t\t\t\t\tblockAccess\n\t\t\t\t\t\t\tallowedSources {\n\t\t\t\t\t\t\t\tip {\n\t\t\t\t\t\t\t\t\tvalue\n\t\t\t\t\t\t\t\t\tdescription\n\t\t\t\t\t\t\t\t}\n\t\t\t\t\t\t\t\tcidr {\n\t\t\t\t\t\t\t\t\tvalue\n\t\t\t\t\t\t\t\t\tdescription\n\t\t\t\t\t\t\t\t}\n\t\t\t\t\t\t\t\tipRange {\n\t\t\t\t\t\t\t\t\tvalue {\n\t\t\t\t\t\t\t\t\t\tfrom\n\t\t\t\t\t\t\t\t\t\tto\n\t\t\t\t\t\t\t\t\t}\n\t\t\t\t\t\t\t\t\tdescription\n\t\t\t\t\t\t\t\t}\n\t\t\t\t\t\t\t}\n\t\t\t\t\t\t}\n\t\t\t\t\t\tpaging {\n\t\t\t\t\t\t\ttotal\n\t\t\t\t\t\t}\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t}\t\n}",
+    "variables": {
+        "networkConfigSocketWebUiLanAccessSiteOverrideListInput": {
+            "filter": {
+                "blockAccess": {
+                    "eq": true,
+                    "neq": true
+                },
+                "site": [
+                    {
+                        "by": "ID",
+                        "input": "string"
+                    }
+                ]
+            },
+            "paging": {
+                "from": 1,
+                "limit": 1
+            },
+            "sort": {
+                "siteName": {
+                    "direction": "ASC",
+                    "priority": 1
+                }
+            }
+        },
+        "networkConfigSocketWebUiUpdateLanAccessInput": {
+            "blockAccess": true,
+            "siteOverrides": {
+                "add": [
+                    {
+                        "allowedSources": {
+                            "cidr": [
+                                {
+                                    "description": "string",
+                                    "value": "192.0.2.0/24"
+                                }
+                            ],
+                            "ip": [
+                                {
+                                    "description": "string",
+                                    "value": "192.0.2.1"
+                                }
+                            ],
+                            "ipRange": [
+                                {
+                                    "description": "string",
+                                    "value": {
+                                        "from": "192.0.2.1",
+                                        "to": "192.0.2.1"
+                                    }
+                                }
+                            ]
+                        },
+                        "blockAccess": true,
+                        "site": {
+                            "by": "ID",
+                            "input": "string"
+                        }
+                    }
+                ],
+                "remove": [
+                    {
+                        "by": "ID",
+                        "input": "string"
+                    }
+                ],
+                "set": [
+                    {
+                        "allowedSources": {
+                            "cidr": [
+                                {
+                                    "description": "string",
+                                    "value": "192.0.2.0/24"
+                                }
+                            ],
+                            "ip": [
+                                {
+                                    "description": "string",
+                                    "value": "192.0.2.1"
+                                }
+                            ],
+                            "ipRange": [
+                                {
+                                    "description": "string",
+                                    "value": {
+                                        "from": "192.0.2.1",
+                                        "to": "192.0.2.1"
+                                    }
+                                }
+                            ]
+                        },
+                        "blockAccess": true,
+                        "site": {
+                            "by": "ID",
+                            "input": "string"
+                        }
+                    }
+                ],
+                "update": [
+                    {
+                        "allowedSources": {
+                            "cidr": [
+                                {
+                                    "description": "string",
+                                    "value": "192.0.2.0/24"
+                                }
+                            ],
+                            "ip": [
+                                {
+                                    "description": "string",
+                                    "value": "192.0.2.1"
+                                }
+                            ],
+                            "ipRange": [
+                                {
+                                    "description": "string",
+                                    "value": {
+                                        "from": "192.0.2.1",
+                                        "to": "192.0.2.1"
+                                    }
+                                }
+                            ]
+                        },
+                        "blockAccess": true,
+                        "site": {
+                            "by": "ID",
+                            "input": "string"
+                        }
+                    }
+                ]
+            }
+        }
+    }
+}

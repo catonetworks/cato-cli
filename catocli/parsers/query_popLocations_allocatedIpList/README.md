@@ -118,5 +118,5 @@ catocli query popLocations allocatedIpList '{
 
 #### Operation Arguments for query.popLocations.allocatedIpList ####
 
-`accountId` [ID] - (required) N/A
-`popLocationAllocatedIpInput` [PopLocationAllocatedIpInput] - (required) N/A
+`accountId` [ID] - (required) ID of the account to query PoP locations, allocated IPs and BGP profiles for.
+`popLocationAllocatedIpInput` [PopLocationAllocatedIpInput] - (required) Optional filter criteria for the returned allocated IP addresses.

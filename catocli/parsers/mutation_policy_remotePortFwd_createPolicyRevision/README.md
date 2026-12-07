@@ -29,5 +29,5 @@ catocli mutation policy remotePortFwd createPolicyRevision '{
 #### Operation Arguments for mutation.policy.remotePortFwd.createPolicyRevision ####
 
 `accountId` [ID] - (required) Identifier of the account whose policy configuration is changed.
-`policyCreateRevisionInput` [PolicyCreateRevisionInput] - (required) Parameters for this policy operation.
+`policyCreateRevisionInput` [PolicyCreateRevisionInput] - (required) Configuration supplied when working with policy create revision.
 `remotePortFwdPolicyMutationInput` [RemotePortFwdPolicyMutationInput] - (required) Parameters for this policy operation.

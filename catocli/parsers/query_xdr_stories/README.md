@@ -226,5 +226,5 @@ catocli query xdr stories '{
 
 #### Operation Arguments for query.xdr.stories ####
 
-`accountID` [ID] - (required) N/A
-`storyInput` [StoryInput] - (required) N/A
+`accountID` [ID] - (required) ID of the account whose stories to query.
+`storyInput` [StoryInput] - (required) Paging, sorting, and filters for the story query.

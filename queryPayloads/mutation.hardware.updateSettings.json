@@ -1,14 +1,16 @@
 {
     "operationName": "hardwareUpdateSettings",
-    "query": "mutation hardwareUpdateSettings ( $accountId:ID! $hardwareShippingSettingsUpdateSettingsInput:HardwareShippingSettingsUpdateSettingsInput!) {\n\thardware ( accountId:$accountId ) {\n\t\tupdateSettings ( input:$hardwareShippingSettingsUpdateSettingsInput  )  {\n\t\t\tsettings {\n\t\t\t\tparentRestrictedIncoterm\n\t\t\t\trestrictedIncoterm\n\t\t\t\tincotermRestrictionIncludeSelf\n\t\t\t\tshippingCostVisibility\n\t\t\t\tallowEditing\n\t\t\t}\n\t\t}\n\t}\t\n}",
+    "query": "mutation hardwareUpdateSettings ( $accountId:ID! $hardwareShippingSettingsUpdateSettingsInput:HardwareShippingSettingsUpdateSettingsInput!) {\n\thardware ( accountId:$accountId ) {\n\t\tupdateSettings ( input:$hardwareShippingSettingsUpdateSettingsInput  )  {\n\t\t\tsettings {\n\t\t\t\tparentRestrictedIncoterm\n\t\t\t\trestrictedIncoterm\n\t\t\t\tincotermRestrictionIncludeSelf\n\t\t\t\tshippingCostVisibility\n\t\t\t\tallowEditing\n\t\t\t\tshippingCostVisibilityAudience\n\t\t\t\tallowEditingAudience\n\t\t\t}\n\t\t}\n\t}\t\n}",
     "variables": {
         "hardwareShippingSettingsUpdateSettingsInput": {
-            "allowEditing": "INHERIT",
+            "allowEditing": true,
+            "allowEditingAudience": "ALL",
             "incotermRestrictionIncludeSelf": true,
             "restrictedIncoterm": [
                 "EXW"
             ],
-            "shippingCostVisibility": "INHERIT"
+            "shippingCostVisibility": true,
+            "shippingCostVisibilityAudience": "ALL"
         }
     }
 }

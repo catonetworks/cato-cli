@@ -23,5 +23,5 @@ catocli mutation xdr deleteStoryComment '{
 
 #### Operation Arguments for mutation.xdr.deleteStoryComment ####
 
-`accountId` [ID] - (required) N/A
-`deleteStoryCommentInput` [DeleteStoryCommentInput] - (required) N/A
+`accountId` [ID] - (required) ID of the account whose stories to update.
+`deleteStoryCommentInput` [DeleteStoryCommentInput] - (required) The story ID and ID of the comment to delete.

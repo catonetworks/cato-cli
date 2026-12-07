@@ -29,5 +29,5 @@ catocli mutation policy tlsInspect createPolicyRevision '{
 #### Operation Arguments for mutation.policy.tlsInspect.createPolicyRevision ####
 
 `accountId` [ID] - (required) Identifier of the account whose policy configuration is changed.
-`policyCreateRevisionInput` [PolicyCreateRevisionInput] - (required) Parameters for this policy operation.
+`policyCreateRevisionInput` [PolicyCreateRevisionInput] - (required) Supplies the revision metadata used to create a private working copy.
 `tlsInspectPolicyMutationInput` [TlsInspectPolicyMutationInput] - (required) Parameters for this policy operation.

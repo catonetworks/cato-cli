@@ -27,5 +27,5 @@ catocli mutation popLocationMutations allocateIp '{
 
 #### Operation Arguments for mutation.popLocationMutations.allocateIp ####
 
-`accountId` [ID] - (required) N/A
-`popLocationAllocateIpInput` [PopLocationAllocateIpInput] - (required) N/A
+`accountId` [ID] - (required) ID of the account whose allocated IPs and BGP profiles are changed.
+`popLocationAllocateIpInput` [PopLocationAllocateIpInput] - (required) Details of the IP address to allocate.

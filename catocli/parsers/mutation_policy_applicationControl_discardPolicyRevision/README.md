@@ -29,4 +29,4 @@ catocli mutation policy applicationControl discardPolicyRevision '{
 
 `accountId` [ID] - (required) Identifier of the account whose policy configuration is changed.
 `applicationControlPolicyMutationInput` [ApplicationControlPolicyMutationInput] - (required) Parameters for this policy operation.
-`policyDiscardRevisionInput` [PolicyDiscardRevisionInput] - (required) Parameters for this policy operation.
+`policyDiscardRevisionInput` [PolicyDiscardRevisionInput] - (required) Selects the working revision to discard.

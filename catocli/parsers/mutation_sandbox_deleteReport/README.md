@@ -22,5 +22,5 @@ catocli mutation sandbox deleteReport '{
 
 #### Operation Arguments for mutation.sandbox.deleteReport ####
 
-`accountId` [ID] - (required) N/A
-`deleteReportInput` [DeleteReportInput] - (required) N/A
+`accountId` [ID] - (required) Account whose sandbox reports are accessed.
+`deleteReportInput` [DeleteReportInput] - (required) SHA-256 hash identifying the report to delete in this account.

@@ -25,5 +25,5 @@ catocli mutation xdr addStoryComment '{
 
 #### Operation Arguments for mutation.xdr.addStoryComment ####
 
-`accountId` [ID] - (required) N/A
-`addStoryCommentInput` [AddStoryCommentInput] - (required) N/A
+`accountId` [ID] - (required) ID of the account whose stories to update.
+`addStoryCommentInput` [AddStoryCommentInput] - (required) The story ID, comment text, and comment type.

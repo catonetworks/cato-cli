@@ -29,4 +29,4 @@ catocli mutation policy wanFirewall updatePolicy '{
 
 `accountId` [ID] - (required) Identifier of the account whose policy configuration is changed.
 `wanFirewallPolicyMutationInput` [WanFirewallPolicyMutationInput] - (required) Parameters for this policy operation.
-`wanFirewallPolicyUpdateInput` [WanFirewallPolicyUpdateInput] - (required) Parameters for this policy operation.
+`wanFirewallPolicyUpdateInput` [WanFirewallPolicyUpdateInput] - (required) Configuration supplied when working with wan firewall policy update.

@@ -45,6 +45,188 @@
             },
             "varName": "accountId"
         },
+        "hardwareEstimateShippingCostInput": {
+            "defaultValue": null,
+            "description": null,
+            "id_str": "estimateShippingCost___input",
+            "name": "input",
+            "path": "estimateShippingCost.input",
+            "requestStr": "$hardwareEstimateShippingCostInput:HardwareEstimateShippingCostInput! ",
+            "required": true,
+            "responseStr": "input:$hardwareEstimateShippingCostInput ",
+            "type": {
+                "definition": {
+                    "description": "The shipments to include in a shipping cost estimate.",
+                    "enumValues": null,
+                    "fields": null,
+                    "inputFields": {
+                        "shipments": {
+                            "defaultValue": null,
+                            "description": "One or more shipment lines. Each line is priced separately.",
+                            "id_str": "estimateShippingCost___input___shipments",
+                            "name": "shipments",
+                            "path": "estimateShippingCost.input.shipments",
+                            "requestStr": "$hardwareShipmentInput:[HardwareShipmentInput!]! ",
+                            "required": true,
+                            "responseStr": "shipments:$hardwareShipmentInput ",
+                            "type": {
+                                "definition": {
+                                    "description": "One shipment of a single hardware model to a destination country.",
+                                    "enumValues": null,
+                                    "fields": null,
+                                    "inputFields": {
+                                        "country": {
+                                            "defaultValue": null,
+                                            "description": "Full destination country name from the supported country list, such as United States.",
+                                            "id_str": "estimateShippingCost___input___shipments___country",
+                                            "name": "country",
+                                            "path": "estimateShippingCost.input.shipments.country",
+                                            "requestStr": "$country:String! ",
+                                            "required": true,
+                                            "responseStr": "country:$country ",
+                                            "type": {
+                                                "kind": [
+                                                    "NON_NULL",
+                                                    "SCALAR"
+                                                ],
+                                                "name": "String",
+                                                "non_null": false
+                                            },
+                                            "varName": "country"
+                                        },
+                                        "incoterm": {
+                                            "defaultValue": null,
+                                            "description": "Shipping method used to price this shipment.",
+                                            "id_str": "estimateShippingCost___input___shipments___incoterm",
+                                            "name": "incoterm",
+                                            "path": "estimateShippingCost.input.shipments.incoterm",
+                                            "requestStr": "$incoterm:Incoterms! ",
+                                            "required": true,
+                                            "responseStr": "incoterm:$incoterm ",
+                                            "type": {
+                                                "definition": {
+                                                    "description": null,
+                                                    "enumValues": [
+                                                        {
+                                                            "deprecationReason": null,
+                                                            "description": "Self pickup (Ex Works).",
+                                                            "isDeprecated": false,
+                                                            "name": "EXW"
+                                                        },
+                                                        {
+                                                            "deprecationReason": null,
+                                                            "description": "Economy shipping; the customer pays import duties and taxes.",
+                                                            "isDeprecated": false,
+                                                            "name": "DDU_ECONOMY"
+                                                        },
+                                                        {
+                                                            "deprecationReason": null,
+                                                            "description": "Express shipping; the customer pays import duties and taxes.",
+                                                            "isDeprecated": false,
+                                                            "name": "DDU_EXPRESS"
+                                                        },
+                                                        {
+                                                            "deprecationReason": null,
+                                                            "description": "Economy shipping with duties and taxes paid.",
+                                                            "isDeprecated": false,
+                                                            "name": "DDP_ECONOMY"
+                                                        },
+                                                        {
+                                                            "deprecationReason": null,
+                                                            "description": "Express shipping with duties and taxes paid.",
+                                                            "isDeprecated": false,
+                                                            "name": "DDP_EXPRESS"
+                                                        }
+                                                    ],
+                                                    "fields": null,
+                                                    "inputFields": null,
+                                                    "interfaces": null,
+                                                    "kind": "ENUM",
+                                                    "name": "Incoterms",
+                                                    "possibleTypes": null
+                                                },
+                                                "indexType": "enum",
+                                                "kind": [
+                                                    "NON_NULL",
+                                                    "ENUM"
+                                                ],
+                                                "name": "Incoterms",
+                                                "non_null": false
+                                            },
+                                            "varName": "incoterm"
+                                        },
+                                        "productName": {
+                                            "defaultValue": null,
+                                            "description": "Hardware model name, such as Cato Socket X1500.",
+                                            "id_str": "estimateShippingCost___input___shipments___productName",
+                                            "name": "productName",
+                                            "path": "estimateShippingCost.input.shipments.productName",
+                                            "requestStr": "$productName:String! ",
+                                            "required": true,
+                                            "responseStr": "productName:$productName ",
+                                            "type": {
+                                                "kind": [
+                                                    "NON_NULL",
+                                                    "SCALAR"
+                                                ],
+                                                "name": "String",
+                                                "non_null": false
+                                            },
+                                            "varName": "productName"
+                                        },
+                                        "quantity": {
+                                            "defaultValue": null,
+                                            "description": "Number of units in this shipment. Must be greater than zero.",
+                                            "id_str": "estimateShippingCost___input___shipments___quantity",
+                                            "name": "quantity",
+                                            "path": "estimateShippingCost.input.shipments.quantity",
+                                            "requestStr": "$quantity:Int! ",
+                                            "required": true,
+                                            "responseStr": "quantity:$quantity ",
+                                            "type": {
+                                                "kind": [
+                                                    "NON_NULL",
+                                                    "SCALAR"
+                                                ],
+                                                "name": "Int",
+                                                "non_null": false
+                                            },
+                                            "varName": "quantity"
+                                        }
+                                    },
+                                    "interfaces": null,
+                                    "kind": "INPUT_OBJECT",
+                                    "name": "HardwareShipmentInput",
+                                    "possibleTypes": null
+                                },
+                                "indexType": "input_object",
+                                "kind": [
+                                    "NON_NULL",
+                                    "LIST",
+                                    "NON_NULL",
+                                    "INPUT_OBJECT"
+                                ],
+                                "name": "HardwareShipmentInput",
+                                "non_null": false
+                            },
+                            "varName": "hardwareShipmentInput"
+                        }
+                    },
+                    "interfaces": null,
+                    "kind": "INPUT_OBJECT",
+                    "name": "HardwareEstimateShippingCostInput",
+                    "possibleTypes": null
+                },
+                "indexType": "input_object",
+                "kind": [
+                    "NON_NULL",
+                    "INPUT_OBJECT"
+                ],
+                "name": "HardwareEstimateShippingCostInput",
+                "non_null": false
+            },
+            "varName": "hardwareEstimateShippingCostInput"
+        },
         "hardwareSearchInput": {
             "defaultValue": null,
             "description": null,
@@ -443,13 +625,13 @@
                                             "responseStr": "id:$idFilterInput ",
                                             "type": {
                                                 "definition": {
-                                                    "description": null,
+                                                    "description": "Filter conditions for ID values.",
                                                     "enumValues": null,
                                                     "fields": null,
                                                     "inputFields": {
                                                         "eq": {
                                                             "defaultValue": null,
-                                                            "description": null,
+                                                            "description": "Matches values equal to the specified ID.",
                                                             "id_str": "hardware___input___filter___id___eq",
                                                             "name": "eq",
                                                             "path": "hardware.input.filter.id.eq",
@@ -467,7 +649,7 @@
                                                         },
                                                         "in": {
                                                             "defaultValue": null,
-                                                            "description": null,
+                                                            "description": "Matches values equal to any of the specified IDs.",
                                                             "id_str": "hardware___input___filter___id___in",
                                                             "name": "in",
                                                             "path": "hardware.input.filter.id.in",
@@ -487,7 +669,7 @@
                                                         },
                                                         "neq": {
                                                             "defaultValue": null,
-                                                            "description": null,
+                                                            "description": "Excludes the specified ID.",
                                                             "id_str": "hardware___input___filter___id___neq",
                                                             "name": "neq",
                                                             "path": "hardware.input.filter.id.neq",
@@ -505,7 +687,7 @@
                                                         },
                                                         "nin": {
                                                             "defaultValue": null,
-                                                            "description": null,
+                                                            "description": "Excludes all of the specified IDs.",
                                                             "id_str": "hardware___input___filter___id___nin",
                                                             "name": "nin",
                                                             "path": "hardware.input.filter.id.nin",
@@ -1349,13 +1531,13 @@
                                             "responseStr": "validAddress:$booleanFilterInput ",
                                             "type": {
                                                 "definition": {
-                                                    "description": null,
+                                                    "description": "Filter conditions for Boolean values.",
                                                     "enumValues": null,
                                                     "fields": null,
                                                     "inputFields": {
                                                         "eq": {
                                                             "defaultValue": null,
-                                                            "description": null,
+                                                            "description": "Matches values equal to the specified Boolean.",
                                                             "id_str": "hardware___input___filter___validAddress___eq",
                                                             "name": "eq",
                                                             "path": "hardware.input.filter.validAddress.eq",
@@ -1373,7 +1555,7 @@
                                                         },
                                                         "neq": {
                                                             "defaultValue": null,
-                                                            "description": null,
+                                                            "description": "Excludes the specified Boolean.",
                                                             "id_str": "hardware___input___filter___validAddress___neq",
                                                             "name": "neq",
                                                             "path": "hardware.input.filter.validAddress.neq",
@@ -2571,6 +2753,423 @@
                     },
                     "varName": "statusCount"
                 },
+                "estimateShippingCost": {
+                    "args": {
+                        "estimateShippingCost___input": {
+                            "defaultValue": null,
+                            "description": null,
+                            "id_str": "estimateShippingCost___input",
+                            "name": "input",
+                            "path": "estimateShippingCost.input",
+                            "requestStr": "$hardwareEstimateShippingCostInput:HardwareEstimateShippingCostInput! ",
+                            "required": true,
+                            "responseStr": "input:$hardwareEstimateShippingCostInput ",
+                            "type": {
+                                "definition": {
+                                    "description": "The shipments to include in a shipping cost estimate.",
+                                    "enumValues": null,
+                                    "fields": null,
+                                    "inputFields": {
+                                        "shipments": {
+                                            "defaultValue": null,
+                                            "description": "One or more shipment lines. Each line is priced separately.",
+                                            "id_str": "estimateShippingCost___input___shipments",
+                                            "name": "shipments",
+                                            "path": "estimateShippingCost.input.shipments",
+                                            "requestStr": "$hardwareShipmentInput:[HardwareShipmentInput!]! ",
+                                            "required": true,
+                                            "responseStr": "shipments:$hardwareShipmentInput ",
+                                            "type": {
+                                                "definition": {
+                                                    "description": "One shipment of a single hardware model to a destination country.",
+                                                    "enumValues": null,
+                                                    "fields": null,
+                                                    "inputFields": {
+                                                        "country": {
+                                                            "defaultValue": null,
+                                                            "description": "Full destination country name from the supported country list, such as United States.",
+                                                            "id_str": "estimateShippingCost___input___shipments___country",
+                                                            "name": "country",
+                                                            "path": "estimateShippingCost.input.shipments.country",
+                                                            "requestStr": "$country:String! ",
+                                                            "required": true,
+                                                            "responseStr": "country:$country ",
+                                                            "type": {
+                                                                "kind": [
+                                                                    "NON_NULL",
+                                                                    "SCALAR"
+                                                                ],
+                                                                "name": "String",
+                                                                "non_null": false
+                                                            },
+                                                            "varName": "country"
+                                                        },
+                                                        "incoterm": {
+                                                            "defaultValue": null,
+                                                            "description": "Shipping method used to price this shipment.",
+                                                            "id_str": "estimateShippingCost___input___shipments___incoterm",
+                                                            "name": "incoterm",
+                                                            "path": "estimateShippingCost.input.shipments.incoterm",
+                                                            "requestStr": "$incoterm:Incoterms! ",
+                                                            "required": true,
+                                                            "responseStr": "incoterm:$incoterm ",
+                                                            "type": {
+                                                                "definition": {
+                                                                    "description": null,
+                                                                    "enumValues": [
+                                                                        {
+                                                                            "deprecationReason": null,
+                                                                            "description": "Self pickup (Ex Works).",
+                                                                            "isDeprecated": false,
+                                                                            "name": "EXW"
+                                                                        },
+                                                                        {
+                                                                            "deprecationReason": null,
+                                                                            "description": "Economy shipping; the customer pays import duties and taxes.",
+                                                                            "isDeprecated": false,
+                                                                            "name": "DDU_ECONOMY"
+                                                                        },
+                                                                        {
+                                                                            "deprecationReason": null,
+                                                                            "description": "Express shipping; the customer pays import duties and taxes.",
+                                                                            "isDeprecated": false,
+                                                                            "name": "DDU_EXPRESS"
+                                                                        },
+                                                                        {
+                                                                            "deprecationReason": null,
+                                                                            "description": "Economy shipping with duties and taxes paid.",
+                                                                            "isDeprecated": false,
+                                                                            "name": "DDP_ECONOMY"
+                                                                        },
+                                                                        {
+                                                                            "deprecationReason": null,
+                                                                            "description": "Express shipping with duties and taxes paid.",
+                                                                            "isDeprecated": false,
+                                                                            "name": "DDP_EXPRESS"
+                                                                        }
+                                                                    ],
+                                                                    "fields": null,
+                                                                    "inputFields": null,
+                                                                    "interfaces": null,
+                                                                    "kind": "ENUM",
+                                                                    "name": "Incoterms",
+                                                                    "possibleTypes": null
+                                                                },
+                                                                "indexType": "enum",
+                                                                "kind": [
+                                                                    "NON_NULL",
+                                                                    "ENUM"
+                                                                ],
+                                                                "name": "Incoterms",
+                                                                "non_null": false
+                                                            },
+                                                            "varName": "incoterm"
+                                                        },
+                                                        "productName": {
+                                                            "defaultValue": null,
+                                                            "description": "Hardware model name, such as Cato Socket X1500.",
+                                                            "id_str": "estimateShippingCost___input___shipments___productName",
+                                                            "name": "productName",
+                                                            "path": "estimateShippingCost.input.shipments.productName",
+                                                            "requestStr": "$productName:String! ",
+                                                            "required": true,
+                                                            "responseStr": "productName:$productName ",
+                                                            "type": {
+                                                                "kind": [
+                                                                    "NON_NULL",
+                                                                    "SCALAR"
+                                                                ],
+                                                                "name": "String",
+                                                                "non_null": false
+                                                            },
+                                                            "varName": "productName"
+                                                        },
+                                                        "quantity": {
+                                                            "defaultValue": null,
+                                                            "description": "Number of units in this shipment. Must be greater than zero.",
+                                                            "id_str": "estimateShippingCost___input___shipments___quantity",
+                                                            "name": "quantity",
+                                                            "path": "estimateShippingCost.input.shipments.quantity",
+                                                            "requestStr": "$quantity:Int! ",
+                                                            "required": true,
+                                                            "responseStr": "quantity:$quantity ",
+                                                            "type": {
+                                                                "kind": [
+                                                                    "NON_NULL",
+                                                                    "SCALAR"
+                                                                ],
+                                                                "name": "Int",
+                                                                "non_null": false
+                                                            },
+                                                            "varName": "quantity"
+                                                        }
+                                                    },
+                                                    "interfaces": null,
+                                                    "kind": "INPUT_OBJECT",
+                                                    "name": "HardwareShipmentInput",
+                                                    "possibleTypes": null
+                                                },
+                                                "indexType": "input_object",
+                                                "kind": [
+                                                    "NON_NULL",
+                                                    "LIST",
+                                                    "NON_NULL",
+                                                    "INPUT_OBJECT"
+                                                ],
+                                                "name": "HardwareShipmentInput",
+                                                "non_null": false
+                                            },
+                                            "varName": "hardwareShipmentInput"
+                                        }
+                                    },
+                                    "interfaces": null,
+                                    "kind": "INPUT_OBJECT",
+                                    "name": "HardwareEstimateShippingCostInput",
+                                    "possibleTypes": null
+                                },
+                                "indexType": "input_object",
+                                "kind": [
+                                    "NON_NULL",
+                                    "INPUT_OBJECT"
+                                ],
+                                "name": "HardwareEstimateShippingCostInput",
+                                "non_null": false
+                            },
+                            "varName": "hardwareEstimateShippingCostInput"
+                        }
+                    },
+                    "deprecationReason": null,
+                    "description": "Estimate shipping costs from the supplied destinations, models, quantities, and shipping methods.",
+                    "id_str": "estimateShippingCost",
+                    "isDeprecated": false,
+                    "name": "estimateShippingCost",
+                    "path": "estimateShippingCost",
+                    "requestStr": "$shippingCostPayload:ShippingCostPayload ",
+                    "required": false,
+                    "responseStr": "estimateShippingCost:$shippingCostPayload ",
+                    "type": {
+                        "definition": {
+                            "description": "The total and line-by-line breakdown of a shipping cost calculation.",
+                            "enumValues": null,
+                            "fields": {
+                                "cost": {
+                                    "args": {},
+                                    "deprecationReason": null,
+                                    "description": "Total of the shipment lines with available prices.",
+                                    "id_str": "estimateShippingCost___cost",
+                                    "isDeprecated": false,
+                                    "name": "cost",
+                                    "path": "estimateShippingCost.cost",
+                                    "requestStr": "$cost:Float ",
+                                    "required": false,
+                                    "responseStr": "cost:$cost ",
+                                    "type": {
+                                        "kind": [
+                                            "SCALAR"
+                                        ],
+                                        "name": "Float",
+                                        "non_null": false
+                                    },
+                                    "varName": "cost"
+                                },
+                                "hasUncalculatedCosts": {
+                                    "args": {},
+                                    "deprecationReason": null,
+                                    "description": "Whether at least one shipment line has no available price.",
+                                    "id_str": "estimateShippingCost___hasUncalculatedCosts",
+                                    "isDeprecated": false,
+                                    "name": "hasUncalculatedCosts",
+                                    "path": "estimateShippingCost.hasUncalculatedCosts",
+                                    "requestStr": "$hasUncalculatedCosts:Boolean! ",
+                                    "required": true,
+                                    "responseStr": "hasUncalculatedCosts:$hasUncalculatedCosts ",
+                                    "type": {
+                                        "kind": [
+                                            "NON_NULL",
+                                            "SCALAR"
+                                        ],
+                                        "name": "Boolean",
+                                        "non_null": false
+                                    },
+                                    "varName": "hasUncalculatedCosts"
+                                },
+                                "items": {
+                                    "args": {},
+                                    "deprecationReason": null,
+                                    "description": "Shipping cost breakdown by shipment line.",
+                                    "id_str": "estimateShippingCost___items",
+                                    "isDeprecated": false,
+                                    "name": "items",
+                                    "path": "estimateShippingCost.items",
+                                    "requestStr": "$shippingCostEntry:[ShippingCostEntry!]! ",
+                                    "required": true,
+                                    "responseStr": "items:$shippingCostEntry ",
+                                    "type": {
+                                        "definition": {
+                                            "description": "The calculated cost for one shipment line.",
+                                            "enumValues": null,
+                                            "fields": {
+                                                "country": {
+                                                    "args": {},
+                                                    "deprecationReason": null,
+                                                    "description": "Destination country.",
+                                                    "id_str": "estimateShippingCost___items___country",
+                                                    "isDeprecated": false,
+                                                    "name": "country",
+                                                    "path": "estimateShippingCost.items.country",
+                                                    "requestStr": "$country:String! ",
+                                                    "required": true,
+                                                    "responseStr": "country:$country ",
+                                                    "type": {
+                                                        "kind": [
+                                                            "NON_NULL",
+                                                            "SCALAR"
+                                                        ],
+                                                        "name": "String",
+                                                        "non_null": false
+                                                    },
+                                                    "varName": "country"
+                                                },
+                                                "incoterm": {
+                                                    "args": {},
+                                                    "deprecationReason": null,
+                                                    "description": "Name of the shipping method used for this line.",
+                                                    "id_str": "estimateShippingCost___items___incoterm",
+                                                    "isDeprecated": false,
+                                                    "name": "incoterm",
+                                                    "path": "estimateShippingCost.items.incoterm",
+                                                    "requestStr": "$incoterm:String! ",
+                                                    "required": true,
+                                                    "responseStr": "incoterm:$incoterm ",
+                                                    "type": {
+                                                        "kind": [
+                                                            "NON_NULL",
+                                                            "SCALAR"
+                                                        ],
+                                                        "name": "String",
+                                                        "non_null": false
+                                                    },
+                                                    "varName": "incoterm"
+                                                },
+                                                "price": {
+                                                    "args": {},
+                                                    "deprecationReason": null,
+                                                    "description": "Estimated cost of the line. A value of -1 indicates that no price is available.",
+                                                    "id_str": "estimateShippingCost___items___price",
+                                                    "isDeprecated": false,
+                                                    "name": "price",
+                                                    "path": "estimateShippingCost.items.price",
+                                                    "requestStr": "$price:Float! ",
+                                                    "required": true,
+                                                    "responseStr": "price:$price ",
+                                                    "type": {
+                                                        "kind": [
+                                                            "NON_NULL",
+                                                            "SCALAR"
+                                                        ],
+                                                        "name": "Float",
+                                                        "non_null": false
+                                                    },
+                                                    "varName": "price"
+                                                },
+                                                "productName": {
+                                                    "args": {},
+                                                    "deprecationReason": null,
+                                                    "description": "Name of the product used for pricing.",
+                                                    "id_str": "estimateShippingCost___items___productName",
+                                                    "isDeprecated": false,
+                                                    "name": "productName",
+                                                    "path": "estimateShippingCost.items.productName",
+                                                    "requestStr": "$productName:String! ",
+                                                    "required": true,
+                                                    "responseStr": "productName:$productName ",
+                                                    "type": {
+                                                        "kind": [
+                                                            "NON_NULL",
+                                                            "SCALAR"
+                                                        ],
+                                                        "name": "String",
+                                                        "non_null": false
+                                                    },
+                                                    "varName": "productName"
+                                                },
+                                                "quantity": {
+                                                    "args": {},
+                                                    "deprecationReason": null,
+                                                    "description": "Number of units being shipped.",
+                                                    "id_str": "estimateShippingCost___items___quantity",
+                                                    "isDeprecated": false,
+                                                    "name": "quantity",
+                                                    "path": "estimateShippingCost.items.quantity",
+                                                    "requestStr": "$quantity:Int! ",
+                                                    "required": true,
+                                                    "responseStr": "quantity:$quantity ",
+                                                    "type": {
+                                                        "kind": [
+                                                            "NON_NULL",
+                                                            "SCALAR"
+                                                        ],
+                                                        "name": "Int",
+                                                        "non_null": false
+                                                    },
+                                                    "varName": "quantity"
+                                                }
+                                            },
+                                            "inputFields": null,
+                                            "interfaces": {},
+                                            "kind": "OBJECT",
+                                            "name": "ShippingCostEntry",
+                                            "possibleTypes": null
+                                        },
+                                        "indexType": "object",
+                                        "kind": [
+                                            "NON_NULL",
+                                            "LIST",
+                                            "NON_NULL",
+                                            "OBJECT"
+                                        ],
+                                        "name": "ShippingCostEntry",
+                                        "non_null": false
+                                    },
+                                    "varName": "shippingCostEntry"
+                                },
+                                "numberOfCountries": {
+                                    "args": {},
+                                    "deprecationReason": null,
+                                    "description": "Number of distinct destination countries.",
+                                    "id_str": "estimateShippingCost___numberOfCountries",
+                                    "isDeprecated": false,
+                                    "name": "numberOfCountries",
+                                    "path": "estimateShippingCost.numberOfCountries",
+                                    "requestStr": "$numberOfCountries:Int! ",
+                                    "required": true,
+                                    "responseStr": "numberOfCountries:$numberOfCountries ",
+                                    "type": {
+                                        "kind": [
+                                            "NON_NULL",
+                                            "SCALAR"
+                                        ],
+                                        "name": "Int",
+                                        "non_null": false
+                                    },
+                                    "varName": "numberOfCountries"
+                                }
+                            },
+                            "inputFields": null,
+                            "interfaces": {},
+                            "kind": "OBJECT",
+                            "name": "ShippingCostPayload",
+                            "possibleTypes": null
+                        },
+                        "indexType": "object",
+                        "kind": [
+                            "OBJECT"
+                        ],
+                        "name": "ShippingCostPayload",
+                        "non_null": false
+                    },
+                    "varName": "shippingCostPayload"
+                },
                 "hardware": {
                     "args": {
                         "hardware___input": {
@@ -2971,13 +3570,13 @@
                                                             "responseStr": "id:$idFilterInput ",
                                                             "type": {
                                                                 "definition": {
-                                                                    "description": null,
+                                                                    "description": "Filter conditions for ID values.",
                                                                     "enumValues": null,
                                                                     "fields": null,
                                                                     "inputFields": {
                                                                         "eq": {
                                                                             "defaultValue": null,
-                                                                            "description": null,
+                                                                            "description": "Matches values equal to the specified ID.",
                                                                             "id_str": "hardware___input___filter___id___eq",
                                                                             "name": "eq",
                                                                             "path": "hardware.input.filter.id.eq",
@@ -2995,7 +3594,7 @@
                                                                         },
                                                                         "in": {
                                                                             "defaultValue": null,
-                                                                            "description": null,
+                                                                            "description": "Matches values equal to any of the specified IDs.",
                                                                             "id_str": "hardware___input___filter___id___in",
                                                                             "name": "in",
                                                                             "path": "hardware.input.filter.id.in",
@@ -3015,7 +3614,7 @@
                                                                         },
                                                                         "neq": {
                                                                             "defaultValue": null,
-                                                                            "description": null,
+                                                                            "description": "Excludes the specified ID.",
                                                                             "id_str": "hardware___input___filter___id___neq",
                                                                             "name": "neq",
                                                                             "path": "hardware.input.filter.id.neq",
@@ -3033,7 +3632,7 @@
                                                                         },
                                                                         "nin": {
                                                                             "defaultValue": null,
-                                                                            "description": null,
+                                                                            "description": "Excludes all of the specified IDs.",
                                                                             "id_str": "hardware___input___filter___id___nin",
                                                                             "name": "nin",
                                                                             "path": "hardware.input.filter.id.nin",
@@ -3877,13 +4476,13 @@
                                                             "responseStr": "validAddress:$booleanFilterInput ",
                                                             "type": {
                                                                 "definition": {
-                                                                    "description": null,
+                                                                    "description": "Filter conditions for Boolean values.",
                                                                     "enumValues": null,
                                                                     "fields": null,
                                                                     "inputFields": {
                                                                         "eq": {
                                                                             "defaultValue": null,
-                                                                            "description": null,
+                                                                            "description": "Matches values equal to the specified Boolean.",
                                                                             "id_str": "hardware___input___filter___validAddress___eq",
                                                                             "name": "eq",
                                                                             "path": "hardware.input.filter.validAddress.eq",
@@ -3901,7 +4500,7 @@
                                                                         },
                                                                         "neq": {
                                                                             "defaultValue": null,
-                                                                            "description": null,
+                                                                            "description": "Excludes the specified Boolean.",
                                                                             "id_str": "hardware___input___filter___validAddress___neq",
                                                                             "name": "neq",
                                                                             "path": "hardware.input.filter.validAddress.neq",
@@ -6118,6 +6717,61 @@
                         "non_null": false
                     },
                     "varName": "hardwarePayload"
+                },
+                "productsForShippingCalculator": {
+                    "args": {},
+                    "deprecationReason": null,
+                    "description": "Product names accepted by the shipping cost calculator. Requires shipping cost visibility for the requested account.",
+                    "id_str": "productsForShippingCalculator",
+                    "isDeprecated": false,
+                    "name": "productsForShippingCalculator",
+                    "path": "productsForShippingCalculator",
+                    "requestStr": "$hardwareProductsForShippingCalculatorPayload:HardwareProductsForShippingCalculatorPayload ",
+                    "required": false,
+                    "responseStr": "productsForShippingCalculator:$hardwareProductsForShippingCalculatorPayload ",
+                    "type": {
+                        "definition": {
+                            "description": "The shipping pricing catalog products available to the requested account.",
+                            "enumValues": null,
+                            "fields": {
+                                "productNames": {
+                                    "args": {},
+                                    "deprecationReason": null,
+                                    "description": "Product names sorted alphabetically. Use a name as productName when estimating shipping costs.",
+                                    "id_str": "productsForShippingCalculator___productNames",
+                                    "isDeprecated": false,
+                                    "name": "productNames",
+                                    "path": "productsForShippingCalculator.productNames",
+                                    "requestStr": "$productNames:[String!]! ",
+                                    "required": true,
+                                    "responseStr": "productNames:$productNames ",
+                                    "type": {
+                                        "kind": [
+                                            "NON_NULL",
+                                            "LIST",
+                                            "NON_NULL",
+                                            "SCALAR"
+                                        ],
+                                        "name": "String",
+                                        "non_null": false
+                                    },
+                                    "varName": "productNames"
+                                }
+                            },
+                            "inputFields": null,
+                            "interfaces": {},
+                            "kind": "OBJECT",
+                            "name": "HardwareProductsForShippingCalculatorPayload",
+                            "possibleTypes": null
+                        },
+                        "indexType": "object",
+                        "kind": [
+                            "OBJECT"
+                        ],
+                        "name": "HardwareProductsForShippingCalculatorPayload",
+                        "non_null": false
+                    },
+                    "varName": "hardwareProductsForShippingCalculatorPayload"
                 }
             },
             "inputFields": null,
@@ -6134,6 +6788,16 @@
         "non_null": false
     },
     "variablesPayload": {
+        "hardwareEstimateShippingCostInput": {
+            "shipments": [
+                {
+                    "country": "string",
+                    "incoterm": "EXW",
+                    "productName": "string",
+                    "quantity": 1
+                }
+            ]
+        },
         "hardwareSearchInput": {
             "filter": {
                 "account": [

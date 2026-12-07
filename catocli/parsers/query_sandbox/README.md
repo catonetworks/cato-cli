@@ -84,5 +84,5 @@ catocli query sandbox '{
 
 #### Operation Arguments for query.sandbox ####
 
-`accountId` [ID] - (required) N/A
-`sandboxReportsInput` [SandboxReportsInput] - (required) N/A
+`accountId` [ID] - (required) Account whose sandbox reports are accessed.
+`sandboxReportsInput` [SandboxReportsInput] - (required) Filters, sorting and row-offset pagination for the reports.

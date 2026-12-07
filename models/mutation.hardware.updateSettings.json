@@ -39,53 +39,70 @@
                             "fields": null,
                             "inputFields": {
                                 "allowEditing": {
-                                    "defaultValue": "INHERIT",
-                                    "description": "This account's local shipping detail editing setting.",
+                                    "defaultValue": null,
+                                    "description": "Legacy shipping editing audience. True allows all descendants. False allows only this account. Omit when setting allowEditingAudience.",
                                     "id_str": "updateSettings___input___allowEditing",
                                     "name": "allowEditing",
                                     "path": "updateSettings.input.allowEditing",
-                                    "requestStr": "$allowEditing:HardwareShippingEnablement! ",
-                                    "required": true,
+                                    "requestStr": "$allowEditing:Boolean ",
+                                    "required": false,
                                     "responseStr": "allowEditing:$allowEditing ",
                                     "type": {
+                                        "kind": [
+                                            "SCALAR"
+                                        ],
+                                        "name": "Boolean",
+                                        "non_null": false
+                                    },
+                                    "varName": "allowEditing"
+                                },
+                                "allowEditingAudience": {
+                                    "defaultValue": null,
+                                    "description": "Shipping editing audience to configure. Omit to keep the current value.",
+                                    "id_str": "updateSettings___input___allowEditingAudience",
+                                    "name": "allowEditingAudience",
+                                    "path": "updateSettings.input.allowEditingAudience",
+                                    "requestStr": "$allowEditingAudience:HardwareShippingAudience ",
+                                    "required": false,
+                                    "responseStr": "allowEditingAudience:$allowEditingAudience ",
+                                    "type": {
                                         "definition": {
-                                            "description": "Whether this account overrides an inherited shipping setting.",
+                                            "description": "Accounts that may use a shipping capability, subject to restrictions inherited from ancestors.",
                                             "enumValues": [
                                                 {
                                                     "deprecationReason": null,
-                                                    "description": "Use the nearest ancestor's override, or enable the setting when none is configured.",
+                                                    "description": "This account and all its descendants.",
                                                     "isDeprecated": false,
-                                                    "name": "INHERIT"
+                                                    "name": "ALL"
                                                 },
                                                 {
                                                     "deprecationReason": null,
-                                                    "description": "Enable this setting for this account, overriding any ancestor setting.",
+                                                    "description": "This account and its partner descendants.",
                                                     "isDeprecated": false,
-                                                    "name": "ENABLED"
+                                                    "name": "SELF_AND_PARTNERS"
                                                 },
                                                 {
                                                     "deprecationReason": null,
-                                                    "description": "Disable this setting for this account unless a child overrides it.",
+                                                    "description": "This account only.",
                                                     "isDeprecated": false,
-                                                    "name": "DISABLED"
+                                                    "name": "SELF_ONLY"
                                                 }
                                             ],
                                             "fields": null,
                                             "inputFields": null,
                                             "interfaces": null,
                                             "kind": "ENUM",
-                                            "name": "HardwareShippingEnablement",
+                                            "name": "HardwareShippingAudience",
                                             "possibleTypes": null
                                         },
                                         "indexType": "enum",
                                         "kind": [
-                                            "NON_NULL",
                                             "ENUM"
                                         ],
-                                        "name": "HardwareShippingEnablement",
+                                        "name": "HardwareShippingAudience",
                                         "non_null": false
                                     },
-                                    "varName": "allowEditing"
+                                    "varName": "allowEditingAudience"
                                 },
                                 "incotermRestrictionIncludeSelf": {
                                     "defaultValue": null,
@@ -170,53 +187,70 @@
                                     "varName": "restrictedIncoterm"
                                 },
                                 "shippingCostVisibility": {
-                                    "defaultValue": "INHERIT",
-                                    "description": "This account's local shipping cost visibility setting.",
+                                    "defaultValue": null,
+                                    "description": "Legacy shipping cost audience. True allows all descendants. False allows only this account. Omit when setting shippingCostVisibilityAudience.",
                                     "id_str": "updateSettings___input___shippingCostVisibility",
                                     "name": "shippingCostVisibility",
                                     "path": "updateSettings.input.shippingCostVisibility",
-                                    "requestStr": "$shippingCostVisibility:HardwareShippingEnablement! ",
-                                    "required": true,
+                                    "requestStr": "$shippingCostVisibility:Boolean ",
+                                    "required": false,
                                     "responseStr": "shippingCostVisibility:$shippingCostVisibility ",
                                     "type": {
+                                        "kind": [
+                                            "SCALAR"
+                                        ],
+                                        "name": "Boolean",
+                                        "non_null": false
+                                    },
+                                    "varName": "shippingCostVisibility"
+                                },
+                                "shippingCostVisibilityAudience": {
+                                    "defaultValue": null,
+                                    "description": "Shipping cost audience to configure. Omit to keep the current value.",
+                                    "id_str": "updateSettings___input___shippingCostVisibilityAudience",
+                                    "name": "shippingCostVisibilityAudience",
+                                    "path": "updateSettings.input.shippingCostVisibilityAudience",
+                                    "requestStr": "$shippingCostVisibilityAudience:HardwareShippingAudience ",
+                                    "required": false,
+                                    "responseStr": "shippingCostVisibilityAudience:$shippingCostVisibilityAudience ",
+                                    "type": {
                                         "definition": {
-                                            "description": "Whether this account overrides an inherited shipping setting.",
+                                            "description": "Accounts that may use a shipping capability, subject to restrictions inherited from ancestors.",
                                             "enumValues": [
                                                 {
                                                     "deprecationReason": null,
-                                                    "description": "Use the nearest ancestor's override, or enable the setting when none is configured.",
+                                                    "description": "This account and all its descendants.",
                                                     "isDeprecated": false,
-                                                    "name": "INHERIT"
+                                                    "name": "ALL"
                                                 },
                                                 {
                                                     "deprecationReason": null,
-                                                    "description": "Enable this setting for this account, overriding any ancestor setting.",
+                                                    "description": "This account and its partner descendants.",
                                                     "isDeprecated": false,
-                                                    "name": "ENABLED"
+                                                    "name": "SELF_AND_PARTNERS"
                                                 },
                                                 {
                                                     "deprecationReason": null,
-                                                    "description": "Disable this setting for this account unless a child overrides it.",
+                                                    "description": "This account only.",
                                                     "isDeprecated": false,
-                                                    "name": "DISABLED"
+                                                    "name": "SELF_ONLY"
                                                 }
                                             ],
                                             "fields": null,
                                             "inputFields": null,
                                             "interfaces": null,
                                             "kind": "ENUM",
-                                            "name": "HardwareShippingEnablement",
+                                            "name": "HardwareShippingAudience",
                                             "possibleTypes": null
                                         },
                                         "indexType": "enum",
                                         "kind": [
-                                            "NON_NULL",
                                             "ENUM"
                                         ],
-                                        "name": "HardwareShippingEnablement",
+                                        "name": "HardwareShippingAudience",
                                         "non_null": false
                                     },
-                                    "varName": "shippingCostVisibility"
+                                    "varName": "shippingCostVisibilityAudience"
                                 }
                             },
                             "interfaces": null,
@@ -287,53 +321,70 @@
                     "fields": null,
                     "inputFields": {
                         "allowEditing": {
-                            "defaultValue": "INHERIT",
-                            "description": "This account's local shipping detail editing setting.",
+                            "defaultValue": null,
+                            "description": "Legacy shipping editing audience. True allows all descendants. False allows only this account. Omit when setting allowEditingAudience.",
                             "id_str": "updateSettings___input___allowEditing",
                             "name": "allowEditing",
                             "path": "updateSettings.input.allowEditing",
-                            "requestStr": "$allowEditing:HardwareShippingEnablement! ",
-                            "required": true,
+                            "requestStr": "$allowEditing:Boolean ",
+                            "required": false,
                             "responseStr": "allowEditing:$allowEditing ",
                             "type": {
+                                "kind": [
+                                    "SCALAR"
+                                ],
+                                "name": "Boolean",
+                                "non_null": false
+                            },
+                            "varName": "allowEditing"
+                        },
+                        "allowEditingAudience": {
+                            "defaultValue": null,
+                            "description": "Shipping editing audience to configure. Omit to keep the current value.",
+                            "id_str": "updateSettings___input___allowEditingAudience",
+                            "name": "allowEditingAudience",
+                            "path": "updateSettings.input.allowEditingAudience",
+                            "requestStr": "$allowEditingAudience:HardwareShippingAudience ",
+                            "required": false,
+                            "responseStr": "allowEditingAudience:$allowEditingAudience ",
+                            "type": {
                                 "definition": {
-                                    "description": "Whether this account overrides an inherited shipping setting.",
+                                    "description": "Accounts that may use a shipping capability, subject to restrictions inherited from ancestors.",
                                     "enumValues": [
                                         {
                                             "deprecationReason": null,
-                                            "description": "Use the nearest ancestor's override, or enable the setting when none is configured.",
+                                            "description": "This account and all its descendants.",
                                             "isDeprecated": false,
-                                            "name": "INHERIT"
+                                            "name": "ALL"
                                         },
                                         {
                                             "deprecationReason": null,
-                                            "description": "Enable this setting for this account, overriding any ancestor setting.",
+                                            "description": "This account and its partner descendants.",
                                             "isDeprecated": false,
-                                            "name": "ENABLED"
+                                            "name": "SELF_AND_PARTNERS"
                                         },
                                         {
                                             "deprecationReason": null,
-                                            "description": "Disable this setting for this account unless a child overrides it.",
+                                            "description": "This account only.",
                                             "isDeprecated": false,
-                                            "name": "DISABLED"
+                                            "name": "SELF_ONLY"
                                         }
                                     ],
                                     "fields": null,
                                     "inputFields": null,
                                     "interfaces": null,
                                     "kind": "ENUM",
-                                    "name": "HardwareShippingEnablement",
+                                    "name": "HardwareShippingAudience",
                                     "possibleTypes": null
                                 },
                                 "indexType": "enum",
                                 "kind": [
-                                    "NON_NULL",
                                     "ENUM"
                                 ],
-                                "name": "HardwareShippingEnablement",
+                                "name": "HardwareShippingAudience",
                                 "non_null": false
                             },
-                            "varName": "allowEditing"
+                            "varName": "allowEditingAudience"
                         },
                         "incotermRestrictionIncludeSelf": {
                             "defaultValue": null,
@@ -418,53 +469,70 @@
                             "varName": "restrictedIncoterm"
                         },
                         "shippingCostVisibility": {
-                            "defaultValue": "INHERIT",
-                            "description": "This account's local shipping cost visibility setting.",
+                            "defaultValue": null,
+                            "description": "Legacy shipping cost audience. True allows all descendants. False allows only this account. Omit when setting shippingCostVisibilityAudience.",
                             "id_str": "updateSettings___input___shippingCostVisibility",
                             "name": "shippingCostVisibility",
                             "path": "updateSettings.input.shippingCostVisibility",
-                            "requestStr": "$shippingCostVisibility:HardwareShippingEnablement! ",
-                            "required": true,
+                            "requestStr": "$shippingCostVisibility:Boolean ",
+                            "required": false,
                             "responseStr": "shippingCostVisibility:$shippingCostVisibility ",
                             "type": {
+                                "kind": [
+                                    "SCALAR"
+                                ],
+                                "name": "Boolean",
+                                "non_null": false
+                            },
+                            "varName": "shippingCostVisibility"
+                        },
+                        "shippingCostVisibilityAudience": {
+                            "defaultValue": null,
+                            "description": "Shipping cost audience to configure. Omit to keep the current value.",
+                            "id_str": "updateSettings___input___shippingCostVisibilityAudience",
+                            "name": "shippingCostVisibilityAudience",
+                            "path": "updateSettings.input.shippingCostVisibilityAudience",
+                            "requestStr": "$shippingCostVisibilityAudience:HardwareShippingAudience ",
+                            "required": false,
+                            "responseStr": "shippingCostVisibilityAudience:$shippingCostVisibilityAudience ",
+                            "type": {
                                 "definition": {
-                                    "description": "Whether this account overrides an inherited shipping setting.",
+                                    "description": "Accounts that may use a shipping capability, subject to restrictions inherited from ancestors.",
                                     "enumValues": [
                                         {
                                             "deprecationReason": null,
-                                            "description": "Use the nearest ancestor's override, or enable the setting when none is configured.",
+                                            "description": "This account and all its descendants.",
                                             "isDeprecated": false,
-                                            "name": "INHERIT"
+                                            "name": "ALL"
                                         },
                                         {
                                             "deprecationReason": null,
-                                            "description": "Enable this setting for this account, overriding any ancestor setting.",
+                                            "description": "This account and its partner descendants.",
                                             "isDeprecated": false,
-                                            "name": "ENABLED"
+                                            "name": "SELF_AND_PARTNERS"
                                         },
                                         {
                                             "deprecationReason": null,
-                                            "description": "Disable this setting for this account unless a child overrides it.",
+                                            "description": "This account only.",
                                             "isDeprecated": false,
-                                            "name": "DISABLED"
+                                            "name": "SELF_ONLY"
                                         }
                                     ],
                                     "fields": null,
                                     "inputFields": null,
                                     "interfaces": null,
                                     "kind": "ENUM",
-                                    "name": "HardwareShippingEnablement",
+                                    "name": "HardwareShippingAudience",
                                     "possibleTypes": null
                                 },
                                 "indexType": "enum",
                                 "kind": [
-                                    "NON_NULL",
                                     "ENUM"
                                 ],
-                                "name": "HardwareShippingEnablement",
+                                "name": "HardwareShippingAudience",
                                 "non_null": false
                             },
-                            "varName": "shippingCostVisibility"
+                            "varName": "shippingCostVisibilityAudience"
                         }
                     },
                     "interfaces": null,
@@ -507,53 +575,70 @@
                                     "fields": null,
                                     "inputFields": {
                                         "allowEditing": {
-                                            "defaultValue": "INHERIT",
-                                            "description": "This account's local shipping detail editing setting.",
+                                            "defaultValue": null,
+                                            "description": "Legacy shipping editing audience. True allows all descendants. False allows only this account. Omit when setting allowEditingAudience.",
                                             "id_str": "updateSettings___input___allowEditing",
                                             "name": "allowEditing",
                                             "path": "updateSettings.input.allowEditing",
-                                            "requestStr": "$allowEditing:HardwareShippingEnablement! ",
-                                            "required": true,
+                                            "requestStr": "$allowEditing:Boolean ",
+                                            "required": false,
                                             "responseStr": "allowEditing:$allowEditing ",
                                             "type": {
+                                                "kind": [
+                                                    "SCALAR"
+                                                ],
+                                                "name": "Boolean",
+                                                "non_null": false
+                                            },
+                                            "varName": "allowEditing"
+                                        },
+                                        "allowEditingAudience": {
+                                            "defaultValue": null,
+                                            "description": "Shipping editing audience to configure. Omit to keep the current value.",
+                                            "id_str": "updateSettings___input___allowEditingAudience",
+                                            "name": "allowEditingAudience",
+                                            "path": "updateSettings.input.allowEditingAudience",
+                                            "requestStr": "$allowEditingAudience:HardwareShippingAudience ",
+                                            "required": false,
+                                            "responseStr": "allowEditingAudience:$allowEditingAudience ",
+                                            "type": {
                                                 "definition": {
-                                                    "description": "Whether this account overrides an inherited shipping setting.",
+                                                    "description": "Accounts that may use a shipping capability, subject to restrictions inherited from ancestors.",
                                                     "enumValues": [
                                                         {
                                                             "deprecationReason": null,
-                                                            "description": "Use the nearest ancestor's override, or enable the setting when none is configured.",
+                                                            "description": "This account and all its descendants.",
                                                             "isDeprecated": false,
-                                                            "name": "INHERIT"
+                                                            "name": "ALL"
                                                         },
                                                         {
                                                             "deprecationReason": null,
-                                                            "description": "Enable this setting for this account, overriding any ancestor setting.",
+                                                            "description": "This account and its partner descendants.",
                                                             "isDeprecated": false,
-                                                            "name": "ENABLED"
+                                                            "name": "SELF_AND_PARTNERS"
                                                         },
                                                         {
                                                             "deprecationReason": null,
-                                                            "description": "Disable this setting for this account unless a child overrides it.",
+                                                            "description": "This account only.",
                                                             "isDeprecated": false,
-                                                            "name": "DISABLED"
+                                                            "name": "SELF_ONLY"
                                                         }
                                                     ],
                                                     "fields": null,
                                                     "inputFields": null,
                                                     "interfaces": null,
                                                     "kind": "ENUM",
-                                                    "name": "HardwareShippingEnablement",
+                                                    "name": "HardwareShippingAudience",
                                                     "possibleTypes": null
                                                 },
                                                 "indexType": "enum",
                                                 "kind": [
-                                                    "NON_NULL",
                                                     "ENUM"
                                                 ],
-                                                "name": "HardwareShippingEnablement",
+                                                "name": "HardwareShippingAudience",
                                                 "non_null": false
                                             },
-                                            "varName": "allowEditing"
+                                            "varName": "allowEditingAudience"
                                         },
                                         "incotermRestrictionIncludeSelf": {
                                             "defaultValue": null,
@@ -638,53 +723,70 @@
                                             "varName": "restrictedIncoterm"
                                         },
                                         "shippingCostVisibility": {
-                                            "defaultValue": "INHERIT",
-                                            "description": "This account's local shipping cost visibility setting.",
+                                            "defaultValue": null,
+                                            "description": "Legacy shipping cost audience. True allows all descendants. False allows only this account. Omit when setting shippingCostVisibilityAudience.",
                                             "id_str": "updateSettings___input___shippingCostVisibility",
                                             "name": "shippingCostVisibility",
                                             "path": "updateSettings.input.shippingCostVisibility",
-                                            "requestStr": "$shippingCostVisibility:HardwareShippingEnablement! ",
-                                            "required": true,
+                                            "requestStr": "$shippingCostVisibility:Boolean ",
+                                            "required": false,
                                             "responseStr": "shippingCostVisibility:$shippingCostVisibility ",
                                             "type": {
+                                                "kind": [
+                                                    "SCALAR"
+                                                ],
+                                                "name": "Boolean",
+                                                "non_null": false
+                                            },
+                                            "varName": "shippingCostVisibility"
+                                        },
+                                        "shippingCostVisibilityAudience": {
+                                            "defaultValue": null,
+                                            "description": "Shipping cost audience to configure. Omit to keep the current value.",
+                                            "id_str": "updateSettings___input___shippingCostVisibilityAudience",
+                                            "name": "shippingCostVisibilityAudience",
+                                            "path": "updateSettings.input.shippingCostVisibilityAudience",
+                                            "requestStr": "$shippingCostVisibilityAudience:HardwareShippingAudience ",
+                                            "required": false,
+                                            "responseStr": "shippingCostVisibilityAudience:$shippingCostVisibilityAudience ",
+                                            "type": {
                                                 "definition": {
-                                                    "description": "Whether this account overrides an inherited shipping setting.",
+                                                    "description": "Accounts that may use a shipping capability, subject to restrictions inherited from ancestors.",
                                                     "enumValues": [
                                                         {
                                                             "deprecationReason": null,
-                                                            "description": "Use the nearest ancestor's override, or enable the setting when none is configured.",
+                                                            "description": "This account and all its descendants.",
                                                             "isDeprecated": false,
-                                                            "name": "INHERIT"
+                                                            "name": "ALL"
                                                         },
                                                         {
                                                             "deprecationReason": null,
-                                                            "description": "Enable this setting for this account, overriding any ancestor setting.",
+                                                            "description": "This account and its partner descendants.",
                                                             "isDeprecated": false,
-                                                            "name": "ENABLED"
+                                                            "name": "SELF_AND_PARTNERS"
                                                         },
                                                         {
                                                             "deprecationReason": null,
-                                                            "description": "Disable this setting for this account unless a child overrides it.",
+                                                            "description": "This account only.",
                                                             "isDeprecated": false,
-                                                            "name": "DISABLED"
+                                                            "name": "SELF_ONLY"
                                                         }
                                                     ],
                                                     "fields": null,
                                                     "inputFields": null,
                                                     "interfaces": null,
                                                     "kind": "ENUM",
-                                                    "name": "HardwareShippingEnablement",
+                                                    "name": "HardwareShippingAudience",
                                                     "possibleTypes": null
                                                 },
                                                 "indexType": "enum",
                                                 "kind": [
-                                                    "NON_NULL",
                                                     "ENUM"
                                                 ],
-                                                "name": "HardwareShippingEnablement",
+                                                "name": "HardwareShippingAudience",
                                                 "non_null": false
                                             },
-                                            "varName": "shippingCostVisibility"
+                                            "varName": "shippingCostVisibilityAudience"
                                         }
                                     },
                                     "interfaces": null,
@@ -736,7 +838,7 @@
                                                 "allowEditing": {
                                                     "args": {},
                                                     "deprecationReason": null,
-                                                    "description": "This account's local shipping detail editing setting.",
+                                                    "description": "This account's effective shipping detail editing permission.",
                                                     "id_str": "updateSettings___settings___allowEditing",
                                                     "isDeprecated": false,
                                                     "name": "allowEditing",
@@ -746,25 +848,25 @@
                                                     "responseStr": "allowEditing:$allowEditing ",
                                                     "type": {
                                                         "definition": {
-                                                            "description": "Whether this account overrides an inherited shipping setting.",
+                                                            "description": "The effective state of a shipping setting for this account.",
                                                             "enumValues": [
                                                                 {
                                                                     "deprecationReason": null,
-                                                                    "description": "Use the nearest ancestor's override, or enable the setting when none is configured.",
-                                                                    "isDeprecated": false,
-                                                                    "name": "INHERIT"
-                                                                },
-                                                                {
-                                                                    "deprecationReason": null,
-                                                                    "description": "Enable this setting for this account, overriding any ancestor setting.",
+                                                                    "description": "The setting is available to this account under the inherited policy.",
                                                                     "isDeprecated": false,
                                                                     "name": "ENABLED"
                                                                 },
                                                                 {
                                                                     "deprecationReason": null,
-                                                                    "description": "Disable this setting for this account unless a child overrides it.",
+                                                                    "description": "Legacy value retained for compatibility. Shipping audience settings only restrict descendants.",
                                                                     "isDeprecated": false,
                                                                     "name": "DISABLED"
+                                                                },
+                                                                {
+                                                                    "deprecationReason": null,
+                                                                    "description": "An ancestor's shipping policy excludes this account.",
+                                                                    "isDeprecated": false,
+                                                                    "name": "RESTRICTED_BY_PARENT"
                                                                 }
                                                             ],
                                                             "fields": null,
@@ -783,6 +885,57 @@
                                                         "non_null": false
                                                     },
                                                     "varName": "allowEditing"
+                                                },
+                                                "allowEditingAudience": {
+                                                    "args": {},
+                                                    "deprecationReason": null,
+                                                    "description": "Shipping editing audience configured by this account.",
+                                                    "id_str": "updateSettings___settings___allowEditingAudience",
+                                                    "isDeprecated": false,
+                                                    "name": "allowEditingAudience",
+                                                    "path": "updateSettings.settings.allowEditingAudience",
+                                                    "requestStr": "$allowEditingAudience:HardwareShippingAudience! ",
+                                                    "required": true,
+                                                    "responseStr": "allowEditingAudience:$allowEditingAudience ",
+                                                    "type": {
+                                                        "definition": {
+                                                            "description": "Accounts that may use a shipping capability, subject to restrictions inherited from ancestors.",
+                                                            "enumValues": [
+                                                                {
+                                                                    "deprecationReason": null,
+                                                                    "description": "This account and all its descendants.",
+                                                                    "isDeprecated": false,
+                                                                    "name": "ALL"
+                                                                },
+                                                                {
+                                                                    "deprecationReason": null,
+                                                                    "description": "This account and its partner descendants.",
+                                                                    "isDeprecated": false,
+                                                                    "name": "SELF_AND_PARTNERS"
+                                                                },
+                                                                {
+                                                                    "deprecationReason": null,
+                                                                    "description": "This account only.",
+                                                                    "isDeprecated": false,
+                                                                    "name": "SELF_ONLY"
+                                                                }
+                                                            ],
+                                                            "fields": null,
+                                                            "inputFields": null,
+                                                            "interfaces": null,
+                                                            "kind": "ENUM",
+                                                            "name": "HardwareShippingAudience",
+                                                            "possibleTypes": null
+                                                        },
+                                                        "indexType": "enum",
+                                                        "kind": [
+                                                            "NON_NULL",
+                                                            "ENUM"
+                                                        ],
+                                                        "name": "HardwareShippingAudience",
+                                                        "non_null": false
+                                                    },
+                                                    "varName": "allowEditingAudience"
                                                 },
                                                 "incotermRestrictionIncludeSelf": {
                                                     "args": {},
@@ -938,7 +1091,7 @@
                                                 "shippingCostVisibility": {
                                                     "args": {},
                                                     "deprecationReason": null,
-                                                    "description": "This account's local shipping cost visibility setting.",
+                                                    "description": "This account's effective shipping cost visibility.",
                                                     "id_str": "updateSettings___settings___shippingCostVisibility",
                                                     "isDeprecated": false,
                                                     "name": "shippingCostVisibility",
@@ -948,25 +1101,25 @@
                                                     "responseStr": "shippingCostVisibility:$shippingCostVisibility ",
                                                     "type": {
                                                         "definition": {
-                                                            "description": "Whether this account overrides an inherited shipping setting.",
+                                                            "description": "The effective state of a shipping setting for this account.",
                                                             "enumValues": [
                                                                 {
                                                                     "deprecationReason": null,
-                                                                    "description": "Use the nearest ancestor's override, or enable the setting when none is configured.",
-                                                                    "isDeprecated": false,
-                                                                    "name": "INHERIT"
-                                                                },
-                                                                {
-                                                                    "deprecationReason": null,
-                                                                    "description": "Enable this setting for this account, overriding any ancestor setting.",
+                                                                    "description": "The setting is available to this account under the inherited policy.",
                                                                     "isDeprecated": false,
                                                                     "name": "ENABLED"
                                                                 },
                                                                 {
                                                                     "deprecationReason": null,
-                                                                    "description": "Disable this setting for this account unless a child overrides it.",
+                                                                    "description": "Legacy value retained for compatibility. Shipping audience settings only restrict descendants.",
                                                                     "isDeprecated": false,
                                                                     "name": "DISABLED"
+                                                                },
+                                                                {
+                                                                    "deprecationReason": null,
+                                                                    "description": "An ancestor's shipping policy excludes this account.",
+                                                                    "isDeprecated": false,
+                                                                    "name": "RESTRICTED_BY_PARENT"
                                                                 }
                                                             ],
                                                             "fields": null,
@@ -985,6 +1138,57 @@
                                                         "non_null": false
                                                     },
                                                     "varName": "shippingCostVisibility"
+                                                },
+                                                "shippingCostVisibilityAudience": {
+                                                    "args": {},
+                                                    "deprecationReason": null,
+                                                    "description": "Shipping cost audience configured by this account.",
+                                                    "id_str": "updateSettings___settings___shippingCostVisibilityAudience",
+                                                    "isDeprecated": false,
+                                                    "name": "shippingCostVisibilityAudience",
+                                                    "path": "updateSettings.settings.shippingCostVisibilityAudience",
+                                                    "requestStr": "$shippingCostVisibilityAudience:HardwareShippingAudience! ",
+                                                    "required": true,
+                                                    "responseStr": "shippingCostVisibilityAudience:$shippingCostVisibilityAudience ",
+                                                    "type": {
+                                                        "definition": {
+                                                            "description": "Accounts that may use a shipping capability, subject to restrictions inherited from ancestors.",
+                                                            "enumValues": [
+                                                                {
+                                                                    "deprecationReason": null,
+                                                                    "description": "This account and all its descendants.",
+                                                                    "isDeprecated": false,
+                                                                    "name": "ALL"
+                                                                },
+                                                                {
+                                                                    "deprecationReason": null,
+                                                                    "description": "This account and its partner descendants.",
+                                                                    "isDeprecated": false,
+                                                                    "name": "SELF_AND_PARTNERS"
+                                                                },
+                                                                {
+                                                                    "deprecationReason": null,
+                                                                    "description": "This account only.",
+                                                                    "isDeprecated": false,
+                                                                    "name": "SELF_ONLY"
+                                                                }
+                                                            ],
+                                                            "fields": null,
+                                                            "inputFields": null,
+                                                            "interfaces": null,
+                                                            "kind": "ENUM",
+                                                            "name": "HardwareShippingAudience",
+                                                            "possibleTypes": null
+                                                        },
+                                                        "indexType": "enum",
+                                                        "kind": [
+                                                            "NON_NULL",
+                                                            "ENUM"
+                                                        ],
+                                                        "name": "HardwareShippingAudience",
+                                                        "non_null": false
+                                                    },
+                                                    "varName": "shippingCostVisibilityAudience"
                                                 }
                                             },
                                             "inputFields": null,
@@ -1035,12 +1239,14 @@
     },
     "variablesPayload": {
         "hardwareShippingSettingsUpdateSettingsInput": {
-            "allowEditing": "INHERIT",
+            "allowEditing": true,
+            "allowEditingAudience": "ALL",
             "incotermRestrictionIncludeSelf": true,
             "restrictedIncoterm": [
                 "EXW"
             ],
-            "shippingCostVisibility": "INHERIT"
+            "shippingCostVisibility": true,
+            "shippingCostVisibilityAudience": "ALL"
         }
     }
 }

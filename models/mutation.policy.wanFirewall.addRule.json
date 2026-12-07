@@ -25,7 +25,7 @@
             "args": {
                 "addRule___input": {
                     "defaultValue": null,
-                    "description": "Parameters for this policy operation.",
+                    "description": "Configuration supplied when working with wan firewall add rule.",
                     "id_str": "addRule___input",
                     "name": "input",
                     "path": "addRule.input",
@@ -163,7 +163,7 @@
                                     "responseStr": "rule:$wanFirewallAddRuleDataInput ",
                                     "type": {
                                         "definition": {
-                                            "description": null,
+                                            "description": "Configuration supplied when working with wan firewall add rule data.",
                                             "enumValues": null,
                                             "fields": null,
                                             "inputFields": {
@@ -448,7 +448,7 @@
                                                     "varName": "policyRuleActivePeriodInput"
                                                 },
                                                 "application": {
-                                                    "defaultValue": "{application: [], appCategory: [], customApp: [], customCategory: [], sanctionedAppsCategory: [], domain: [], fqdn: [], ip: [], subnet: [], ipRange: [], globalIpRange: []}",
+                                                    "defaultValue": "{application: [], appCategory: [], customApp: [], customCategory: [], sanctionedAppsCategory: [], domain: [], fqdn: [], ip: [], subnet: [], ipRange: [], globalIpRange: [], group: []}",
                                                     "description": "Application traffic matching criteria.\nLogical \u2018OR\u2019 is applied within the criteria set.\nLogical \u2018AND\u2019 is applied between criteria sets.",
                                                     "id_str": "addRule___input___rule___application",
                                                     "name": "application",
@@ -883,6 +883,101 @@
                                                                         "non_null": false
                                                                     },
                                                                     "varName": "globalIpRangeRefInput"
+                                                                },
+                                                                "group": {
+                                                                    "defaultValue": "[]",
+                                                                    "description": "Groups defined for your account",
+                                                                    "id_str": "addRule___input___rule___application___group",
+                                                                    "name": "group",
+                                                                    "path": "addRule.input.rule.application.group",
+                                                                    "requestStr": "$groupRefInput:[GroupRefInput!]! ",
+                                                                    "required": true,
+                                                                    "responseStr": "group:$groupRefInput ",
+                                                                    "type": {
+                                                                        "definition": {
+                                                                            "description": "Identifies a group by ID or name.",
+                                                                            "enumValues": null,
+                                                                            "fields": null,
+                                                                            "inputFields": {
+                                                                                "by": {
+                                                                                    "defaultValue": "ID",
+                                                                                    "description": "Specifies whether the `input` field contains a group ID or name.",
+                                                                                    "id_str": "addRule___input___rule___application___group___by",
+                                                                                    "name": "by",
+                                                                                    "path": "addRule.input.rule.application.group.by",
+                                                                                    "requestStr": "$by:ObjectRefBy! ",
+                                                                                    "required": true,
+                                                                                    "responseStr": "by:$by ",
+                                                                                    "type": {
+                                                                                        "definition": {
+                                                                                            "description": "Specifies whether an object is identified by its ID or name.",
+                                                                                            "enumValues": [
+                                                                                                {
+                                                                                                    "deprecationReason": null,
+                                                                                                    "description": null,
+                                                                                                    "isDeprecated": false,
+                                                                                                    "name": "ID"
+                                                                                                },
+                                                                                                {
+                                                                                                    "deprecationReason": null,
+                                                                                                    "description": null,
+                                                                                                    "isDeprecated": false,
+                                                                                                    "name": "NAME"
+                                                                                                }
+                                                                                            ],
+                                                                                            "fields": null,
+                                                                                            "inputFields": null,
+                                                                                            "interfaces": null,
+                                                                                            "kind": "ENUM",
+                                                                                            "name": "ObjectRefBy",
+                                                                                            "possibleTypes": null
+                                                                                        },
+                                                                                        "indexType": "enum",
+                                                                                        "kind": [
+                                                                                            "NON_NULL",
+                                                                                            "ENUM"
+                                                                                        ],
+                                                                                        "name": "ObjectRefBy",
+                                                                                        "non_null": false
+                                                                                    },
+                                                                                    "varName": "by"
+                                                                                },
+                                                                                "input": {
+                                                                                    "defaultValue": null,
+                                                                                    "description": "Group ID or name to resolve.",
+                                                                                    "id_str": "addRule___input___rule___application___group___input",
+                                                                                    "name": "input",
+                                                                                    "path": "addRule.input.rule.application.group.input",
+                                                                                    "requestStr": "$input:String! ",
+                                                                                    "required": true,
+                                                                                    "responseStr": "input:$input ",
+                                                                                    "type": {
+                                                                                        "kind": [
+                                                                                            "NON_NULL",
+                                                                                            "SCALAR"
+                                                                                        ],
+                                                                                        "name": "String",
+                                                                                        "non_null": false
+                                                                                    },
+                                                                                    "varName": "input"
+                                                                                }
+                                                                            },
+                                                                            "interfaces": null,
+                                                                            "kind": "INPUT_OBJECT",
+                                                                            "name": "GroupRefInput",
+                                                                            "possibleTypes": null
+                                                                        },
+                                                                        "indexType": "input_object",
+                                                                        "kind": [
+                                                                            "NON_NULL",
+                                                                            "LIST",
+                                                                            "NON_NULL",
+                                                                            "INPUT_OBJECT"
+                                                                        ],
+                                                                        "name": "GroupRefInput",
+                                                                        "non_null": false
+                                                                    },
+                                                                    "varName": "groupRefInput"
                                                                 },
                                                                 "ip": {
                                                                     "defaultValue": "[]",
@@ -2778,7 +2873,7 @@
                                                             "fields": null,
                                                             "inputFields": {
                                                                 "application": {
-                                                                    "defaultValue": "{application: [], appCategory: [], customApp: [], customCategory: [], sanctionedAppsCategory: [], domain: [], fqdn: [], ip: [], subnet: [], ipRange: [], globalIpRange: []}",
+                                                                    "defaultValue": "{application: [], appCategory: [], customApp: [], customCategory: [], sanctionedAppsCategory: [], domain: [], fqdn: [], ip: [], subnet: [], ipRange: [], globalIpRange: [], group: []}",
                                                                     "description": "Application matching criteria for the exception.",
                                                                     "id_str": "addRule___input___rule___exceptions___application",
                                                                     "name": "application",
@@ -3213,6 +3308,101 @@
                                                                                         "non_null": false
                                                                                     },
                                                                                     "varName": "globalIpRangeRefInput"
+                                                                                },
+                                                                                "group": {
+                                                                                    "defaultValue": "[]",
+                                                                                    "description": "Groups defined for your account",
+                                                                                    "id_str": "addRule___input___rule___exceptions___application___group",
+                                                                                    "name": "group",
+                                                                                    "path": "addRule.input.rule.exceptions.application.group",
+                                                                                    "requestStr": "$groupRefInput:[GroupRefInput!]! ",
+                                                                                    "required": true,
+                                                                                    "responseStr": "group:$groupRefInput ",
+                                                                                    "type": {
+                                                                                        "definition": {
+                                                                                            "description": "Identifies a group by ID or name.",
+                                                                                            "enumValues": null,
+                                                                                            "fields": null,
+                                                                                            "inputFields": {
+                                                                                                "by": {
+                                                                                                    "defaultValue": "ID",
+                                                                                                    "description": "Specifies whether the `input` field contains a group ID or name.",
+                                                                                                    "id_str": "addRule___input___rule___exceptions___application___group___by",
+                                                                                                    "name": "by",
+                                                                                                    "path": "addRule.input.rule.exceptions.application.group.by",
+                                                                                                    "requestStr": "$by:ObjectRefBy! ",
+                                                                                                    "required": true,
+                                                                                                    "responseStr": "by:$by ",
+                                                                                                    "type": {
+                                                                                                        "definition": {
+                                                                                                            "description": "Specifies whether an object is identified by its ID or name.",
+                                                                                                            "enumValues": [
+                                                                                                                {
+                                                                                                                    "deprecationReason": null,
+                                                                                                                    "description": null,
+                                                                                                                    "isDeprecated": false,
+                                                                                                                    "name": "ID"
+                                                                                                                },
+                                                                                                                {
+                                                                                                                    "deprecationReason": null,
+                                                                                                                    "description": null,
+                                                                                                                    "isDeprecated": false,
+                                                                                                                    "name": "NAME"
+                                                                                                                }
+                                                                                                            ],
+                                                                                                            "fields": null,
+                                                                                                            "inputFields": null,
+                                                                                                            "interfaces": null,
+                                                                                                            "kind": "ENUM",
+                                                                                                            "name": "ObjectRefBy",
+                                                                                                            "possibleTypes": null
+                                                                                                        },
+                                                                                                        "indexType": "enum",
+                                                                                                        "kind": [
+                                                                                                            "NON_NULL",
+                                                                                                            "ENUM"
+                                                                                                        ],
+                                                                                                        "name": "ObjectRefBy",
+                                                                                                        "non_null": false
+                                                                                                    },
+                                                                                                    "varName": "by"
+                                                                                                },
+                                                                                                "input": {
+                                                                                                    "defaultValue": null,
+                                                                                                    "description": "Group ID or name to resolve.",
+                                                                                                    "id_str": "addRule___input___rule___exceptions___application___group___input",
+                                                                                                    "name": "input",
+                                                                                                    "path": "addRule.input.rule.exceptions.application.group.input",
+                                                                                                    "requestStr": "$input:String! ",
+                                                                                                    "required": true,
+                                                                                                    "responseStr": "input:$input ",
+                                                                                                    "type": {
+                                                                                                        "kind": [
+                                                                                                            "NON_NULL",
+                                                                                                            "SCALAR"
+                                                                                                        ],
+                                                                                                        "name": "String",
+                                                                                                        "non_null": false
+                                                                                                    },
+                                                                                                    "varName": "input"
+                                                                                                }
+                                                                                            },
+                                                                                            "interfaces": null,
+                                                                                            "kind": "INPUT_OBJECT",
+                                                                                            "name": "GroupRefInput",
+                                                                                            "possibleTypes": null
+                                                                                        },
+                                                                                        "indexType": "input_object",
+                                                                                        "kind": [
+                                                                                            "NON_NULL",
+                                                                                            "LIST",
+                                                                                            "NON_NULL",
+                                                                                            "INPUT_OBJECT"
+                                                                                        ],
+                                                                                        "name": "GroupRefInput",
+                                                                                        "non_null": false
+                                                                                    },
+                                                                                    "varName": "groupRefInput"
                                                                                 },
                                                                                 "ip": {
                                                                                     "defaultValue": "[]",
@@ -8742,7 +8932,7 @@
                     "responseStr": "input:$wanFirewallPolicyMutationInput ",
                     "type": {
                         "definition": {
-                            "description": null,
+                            "description": "Selects the working policy revision targeted by WAN Firewall policy mutations.",
                             "enumValues": null,
                             "fields": null,
                             "inputFields": {
@@ -8848,7 +9038,7 @@
         },
         "wanFirewallAddRuleInput": {
             "defaultValue": null,
-            "description": "Parameters for this policy operation.",
+            "description": "Configuration supplied when working with wan firewall add rule.",
             "id_str": "addRule___input",
             "name": "input",
             "path": "addRule.input",
@@ -8986,7 +9176,7 @@
                             "responseStr": "rule:$wanFirewallAddRuleDataInput ",
                             "type": {
                                 "definition": {
-                                    "description": null,
+                                    "description": "Configuration supplied when working with wan firewall add rule data.",
                                     "enumValues": null,
                                     "fields": null,
                                     "inputFields": {
@@ -9271,7 +9461,7 @@
                                             "varName": "policyRuleActivePeriodInput"
                                         },
                                         "application": {
-                                            "defaultValue": "{application: [], appCategory: [], customApp: [], customCategory: [], sanctionedAppsCategory: [], domain: [], fqdn: [], ip: [], subnet: [], ipRange: [], globalIpRange: []}",
+                                            "defaultValue": "{application: [], appCategory: [], customApp: [], customCategory: [], sanctionedAppsCategory: [], domain: [], fqdn: [], ip: [], subnet: [], ipRange: [], globalIpRange: [], group: []}",
                                             "description": "Application traffic matching criteria.\nLogical \u2018OR\u2019 is applied within the criteria set.\nLogical \u2018AND\u2019 is applied between criteria sets.",
                                             "id_str": "addRule___input___rule___application",
                                             "name": "application",
@@ -9706,6 +9896,101 @@
                                                                 "non_null": false
                                                             },
                                                             "varName": "globalIpRangeRefInput"
+                                                        },
+                                                        "group": {
+                                                            "defaultValue": "[]",
+                                                            "description": "Groups defined for your account",
+                                                            "id_str": "addRule___input___rule___application___group",
+                                                            "name": "group",
+                                                            "path": "addRule.input.rule.application.group",
+                                                            "requestStr": "$groupRefInput:[GroupRefInput!]! ",
+                                                            "required": true,
+                                                            "responseStr": "group:$groupRefInput ",
+                                                            "type": {
+                                                                "definition": {
+                                                                    "description": "Identifies a group by ID or name.",
+                                                                    "enumValues": null,
+                                                                    "fields": null,
+                                                                    "inputFields": {
+                                                                        "by": {
+                                                                            "defaultValue": "ID",
+                                                                            "description": "Specifies whether the `input` field contains a group ID or name.",
+                                                                            "id_str": "addRule___input___rule___application___group___by",
+                                                                            "name": "by",
+                                                                            "path": "addRule.input.rule.application.group.by",
+                                                                            "requestStr": "$by:ObjectRefBy! ",
+                                                                            "required": true,
+                                                                            "responseStr": "by:$by ",
+                                                                            "type": {
+                                                                                "definition": {
+                                                                                    "description": "Specifies whether an object is identified by its ID or name.",
+                                                                                    "enumValues": [
+                                                                                        {
+                                                                                            "deprecationReason": null,
+                                                                                            "description": null,
+                                                                                            "isDeprecated": false,
+                                                                                            "name": "ID"
+                                                                                        },
+                                                                                        {
+                                                                                            "deprecationReason": null,
+                                                                                            "description": null,
+                                                                                            "isDeprecated": false,
+                                                                                            "name": "NAME"
+                                                                                        }
+                                                                                    ],
+                                                                                    "fields": null,
+                                                                                    "inputFields": null,
+                                                                                    "interfaces": null,
+                                                                                    "kind": "ENUM",
+                                                                                    "name": "ObjectRefBy",
+                                                                                    "possibleTypes": null
+                                                                                },
+                                                                                "indexType": "enum",
+                                                                                "kind": [
+                                                                                    "NON_NULL",
+                                                                                    "ENUM"
+                                                                                ],
+                                                                                "name": "ObjectRefBy",
+                                                                                "non_null": false
+                                                                            },
+                                                                            "varName": "by"
+                                                                        },
+                                                                        "input": {
+                                                                            "defaultValue": null,
+                                                                            "description": "Group ID or name to resolve.",
+                                                                            "id_str": "addRule___input___rule___application___group___input",
+                                                                            "name": "input",
+                                                                            "path": "addRule.input.rule.application.group.input",
+                                                                            "requestStr": "$input:String! ",
+                                                                            "required": true,
+                                                                            "responseStr": "input:$input ",
+                                                                            "type": {
+                                                                                "kind": [
+                                                                                    "NON_NULL",
+                                                                                    "SCALAR"
+                                                                                ],
+                                                                                "name": "String",
+                                                                                "non_null": false
+                                                                            },
+                                                                            "varName": "input"
+                                                                        }
+                                                                    },
+                                                                    "interfaces": null,
+                                                                    "kind": "INPUT_OBJECT",
+                                                                    "name": "GroupRefInput",
+                                                                    "possibleTypes": null
+                                                                },
+                                                                "indexType": "input_object",
+                                                                "kind": [
+                                                                    "NON_NULL",
+                                                                    "LIST",
+                                                                    "NON_NULL",
+                                                                    "INPUT_OBJECT"
+                                                                ],
+                                                                "name": "GroupRefInput",
+                                                                "non_null": false
+                                                            },
+                                                            "varName": "groupRefInput"
                                                         },
                                                         "ip": {
                                                             "defaultValue": "[]",
@@ -11601,7 +11886,7 @@
                                                     "fields": null,
                                                     "inputFields": {
                                                         "application": {
-                                                            "defaultValue": "{application: [], appCategory: [], customApp: [], customCategory: [], sanctionedAppsCategory: [], domain: [], fqdn: [], ip: [], subnet: [], ipRange: [], globalIpRange: []}",
+                                                            "defaultValue": "{application: [], appCategory: [], customApp: [], customCategory: [], sanctionedAppsCategory: [], domain: [], fqdn: [], ip: [], subnet: [], ipRange: [], globalIpRange: [], group: []}",
                                                             "description": "Application matching criteria for the exception.",
                                                             "id_str": "addRule___input___rule___exceptions___application",
                                                             "name": "application",
@@ -12036,6 +12321,101 @@
                                                                                 "non_null": false
                                                                             },
                                                                             "varName": "globalIpRangeRefInput"
+                                                                        },
+                                                                        "group": {
+                                                                            "defaultValue": "[]",
+                                                                            "description": "Groups defined for your account",
+                                                                            "id_str": "addRule___input___rule___exceptions___application___group",
+                                                                            "name": "group",
+                                                                            "path": "addRule.input.rule.exceptions.application.group",
+                                                                            "requestStr": "$groupRefInput:[GroupRefInput!]! ",
+                                                                            "required": true,
+                                                                            "responseStr": "group:$groupRefInput ",
+                                                                            "type": {
+                                                                                "definition": {
+                                                                                    "description": "Identifies a group by ID or name.",
+                                                                                    "enumValues": null,
+                                                                                    "fields": null,
+                                                                                    "inputFields": {
+                                                                                        "by": {
+                                                                                            "defaultValue": "ID",
+                                                                                            "description": "Specifies whether the `input` field contains a group ID or name.",
+                                                                                            "id_str": "addRule___input___rule___exceptions___application___group___by",
+                                                                                            "name": "by",
+                                                                                            "path": "addRule.input.rule.exceptions.application.group.by",
+                                                                                            "requestStr": "$by:ObjectRefBy! ",
+                                                                                            "required": true,
+                                                                                            "responseStr": "by:$by ",
+                                                                                            "type": {
+                                                                                                "definition": {
+                                                                                                    "description": "Specifies whether an object is identified by its ID or name.",
+                                                                                                    "enumValues": [
+                                                                                                        {
+                                                                                                            "deprecationReason": null,
+                                                                                                            "description": null,
+                                                                                                            "isDeprecated": false,
+                                                                                                            "name": "ID"
+                                                                                                        },
+                                                                                                        {
+                                                                                                            "deprecationReason": null,
+                                                                                                            "description": null,
+                                                                                                            "isDeprecated": false,
+                                                                                                            "name": "NAME"
+                                                                                                        }
+                                                                                                    ],
+                                                                                                    "fields": null,
+                                                                                                    "inputFields": null,
+                                                                                                    "interfaces": null,
+                                                                                                    "kind": "ENUM",
+                                                                                                    "name": "ObjectRefBy",
+                                                                                                    "possibleTypes": null
+                                                                                                },
+                                                                                                "indexType": "enum",
+                                                                                                "kind": [
+                                                                                                    "NON_NULL",
+                                                                                                    "ENUM"
+                                                                                                ],
+                                                                                                "name": "ObjectRefBy",
+                                                                                                "non_null": false
+                                                                                            },
+                                                                                            "varName": "by"
+                                                                                        },
+                                                                                        "input": {
+                                                                                            "defaultValue": null,
+                                                                                            "description": "Group ID or name to resolve.",
+                                                                                            "id_str": "addRule___input___rule___exceptions___application___group___input",
+                                                                                            "name": "input",
+                                                                                            "path": "addRule.input.rule.exceptions.application.group.input",
+                                                                                            "requestStr": "$input:String! ",
+                                                                                            "required": true,
+                                                                                            "responseStr": "input:$input ",
+                                                                                            "type": {
+                                                                                                "kind": [
+                                                                                                    "NON_NULL",
+                                                                                                    "SCALAR"
+                                                                                                ],
+                                                                                                "name": "String",
+                                                                                                "non_null": false
+                                                                                            },
+                                                                                            "varName": "input"
+                                                                                        }
+                                                                                    },
+                                                                                    "interfaces": null,
+                                                                                    "kind": "INPUT_OBJECT",
+                                                                                    "name": "GroupRefInput",
+                                                                                    "possibleTypes": null
+                                                                                },
+                                                                                "indexType": "input_object",
+                                                                                "kind": [
+                                                                                    "NON_NULL",
+                                                                                    "LIST",
+                                                                                    "NON_NULL",
+                                                                                    "INPUT_OBJECT"
+                                                                                ],
+                                                                                "name": "GroupRefInput",
+                                                                                "non_null": false
+                                                                            },
+                                                                            "varName": "groupRefInput"
                                                                         },
                                                                         "ip": {
                                                                             "defaultValue": "[]",
@@ -17548,7 +17928,7 @@
             "responseStr": "input:$wanFirewallPolicyMutationInput ",
             "type": {
                 "definition": {
-                    "description": null,
+                    "description": "Selects the working policy revision targeted by WAN Firewall policy mutations.",
                     "enumValues": null,
                     "fields": null,
                     "inputFields": {
@@ -17635,7 +18015,7 @@
                             "responseStr": "input:$wanFirewallPolicyMutationInput ",
                             "type": {
                                 "definition": {
-                                    "description": null,
+                                    "description": "Selects the working policy revision targeted by WAN Firewall policy mutations.",
                                     "enumValues": null,
                                     "fields": null,
                                     "inputFields": {
@@ -17721,7 +18101,7 @@
                                     "args": {
                                         "addRule___input": {
                                             "defaultValue": null,
-                                            "description": "Parameters for this policy operation.",
+                                            "description": "Configuration supplied when working with wan firewall add rule.",
                                             "id_str": "addRule___input",
                                             "name": "input",
                                             "path": "addRule.input",
@@ -17859,7 +18239,7 @@
                                                             "responseStr": "rule:$wanFirewallAddRuleDataInput ",
                                                             "type": {
                                                                 "definition": {
-                                                                    "description": null,
+                                                                    "description": "Configuration supplied when working with wan firewall add rule data.",
                                                                     "enumValues": null,
                                                                     "fields": null,
                                                                     "inputFields": {
@@ -18144,7 +18524,7 @@
                                                                             "varName": "policyRuleActivePeriodInput"
                                                                         },
                                                                         "application": {
-                                                                            "defaultValue": "{application: [], appCategory: [], customApp: [], customCategory: [], sanctionedAppsCategory: [], domain: [], fqdn: [], ip: [], subnet: [], ipRange: [], globalIpRange: []}",
+                                                                            "defaultValue": "{application: [], appCategory: [], customApp: [], customCategory: [], sanctionedAppsCategory: [], domain: [], fqdn: [], ip: [], subnet: [], ipRange: [], globalIpRange: [], group: []}",
                                                                             "description": "Application traffic matching criteria.\nLogical \u2018OR\u2019 is applied within the criteria set.\nLogical \u2018AND\u2019 is applied between criteria sets.",
                                                                             "id_str": "addRule___input___rule___application",
                                                                             "name": "application",
@@ -18579,6 +18959,101 @@
                                                                                                 "non_null": false
                                                                                             },
                                                                                             "varName": "globalIpRangeRefInput"
+                                                                                        },
+                                                                                        "group": {
+                                                                                            "defaultValue": "[]",
+                                                                                            "description": "Groups defined for your account",
+                                                                                            "id_str": "addRule___input___rule___application___group",
+                                                                                            "name": "group",
+                                                                                            "path": "addRule.input.rule.application.group",
+                                                                                            "requestStr": "$groupRefInput:[GroupRefInput!]! ",
+                                                                                            "required": true,
+                                                                                            "responseStr": "group:$groupRefInput ",
+                                                                                            "type": {
+                                                                                                "definition": {
+                                                                                                    "description": "Identifies a group by ID or name.",
+                                                                                                    "enumValues": null,
+                                                                                                    "fields": null,
+                                                                                                    "inputFields": {
+                                                                                                        "by": {
+                                                                                                            "defaultValue": "ID",
+                                                                                                            "description": "Specifies whether the `input` field contains a group ID or name.",
+                                                                                                            "id_str": "addRule___input___rule___application___group___by",
+                                                                                                            "name": "by",
+                                                                                                            "path": "addRule.input.rule.application.group.by",
+                                                                                                            "requestStr": "$by:ObjectRefBy! ",
+                                                                                                            "required": true,
+                                                                                                            "responseStr": "by:$by ",
+                                                                                                            "type": {
+                                                                                                                "definition": {
+                                                                                                                    "description": "Specifies whether an object is identified by its ID or name.",
+                                                                                                                    "enumValues": [
+                                                                                                                        {
+                                                                                                                            "deprecationReason": null,
+                                                                                                                            "description": null,
+                                                                                                                            "isDeprecated": false,
+                                                                                                                            "name": "ID"
+                                                                                                                        },
+                                                                                                                        {
+                                                                                                                            "deprecationReason": null,
+                                                                                                                            "description": null,
+                                                                                                                            "isDeprecated": false,
+                                                                                                                            "name": "NAME"
+                                                                                                                        }
+                                                                                                                    ],
+                                                                                                                    "fields": null,
+                                                                                                                    "inputFields": null,
+                                                                                                                    "interfaces": null,
+                                                                                                                    "kind": "ENUM",
+                                                                                                                    "name": "ObjectRefBy",
+                                                                                                                    "possibleTypes": null
+                                                                                                                },
+                                                                                                                "indexType": "enum",
+                                                                                                                "kind": [
+                                                                                                                    "NON_NULL",
+                                                                                                                    "ENUM"
+                                                                                                                ],
+                                                                                                                "name": "ObjectRefBy",
+                                                                                                                "non_null": false
+                                                                                                            },
+                                                                                                            "varName": "by"
+                                                                                                        },
+                                                                                                        "input": {
+                                                                                                            "defaultValue": null,
+                                                                                                            "description": "Group ID or name to resolve.",
+                                                                                                            "id_str": "addRule___input___rule___application___group___input",
+                                                                                                            "name": "input",
+                                                                                                            "path": "addRule.input.rule.application.group.input",
+                                                                                                            "requestStr": "$input:String! ",
+                                                                                                            "required": true,
+                                                                                                            "responseStr": "input:$input ",
+                                                                                                            "type": {
+                                                                                                                "kind": [
+                                                                                                                    "NON_NULL",
+                                                                                                                    "SCALAR"
+                                                                                                                ],
+                                                                                                                "name": "String",
+                                                                                                                "non_null": false
+                                                                                                            },
+                                                                                                            "varName": "input"
+                                                                                                        }
+                                                                                                    },
+                                                                                                    "interfaces": null,
+                                                                                                    "kind": "INPUT_OBJECT",
+                                                                                                    "name": "GroupRefInput",
+                                                                                                    "possibleTypes": null
+                                                                                                },
+                                                                                                "indexType": "input_object",
+                                                                                                "kind": [
+                                                                                                    "NON_NULL",
+                                                                                                    "LIST",
+                                                                                                    "NON_NULL",
+                                                                                                    "INPUT_OBJECT"
+                                                                                                ],
+                                                                                                "name": "GroupRefInput",
+                                                                                                "non_null": false
+                                                                                            },
+                                                                                            "varName": "groupRefInput"
                                                                                         },
                                                                                         "ip": {
                                                                                             "defaultValue": "[]",
@@ -20474,7 +20949,7 @@
                                                                                     "fields": null,
                                                                                     "inputFields": {
                                                                                         "application": {
-                                                                                            "defaultValue": "{application: [], appCategory: [], customApp: [], customCategory: [], sanctionedAppsCategory: [], domain: [], fqdn: [], ip: [], subnet: [], ipRange: [], globalIpRange: []}",
+                                                                                            "defaultValue": "{application: [], appCategory: [], customApp: [], customCategory: [], sanctionedAppsCategory: [], domain: [], fqdn: [], ip: [], subnet: [], ipRange: [], globalIpRange: [], group: []}",
                                                                                             "description": "Application matching criteria for the exception.",
                                                                                             "id_str": "addRule___input___rule___exceptions___application",
                                                                                             "name": "application",
@@ -20909,6 +21384,101 @@
                                                                                                                 "non_null": false
                                                                                                             },
                                                                                                             "varName": "globalIpRangeRefInput"
+                                                                                                        },
+                                                                                                        "group": {
+                                                                                                            "defaultValue": "[]",
+                                                                                                            "description": "Groups defined for your account",
+                                                                                                            "id_str": "addRule___input___rule___exceptions___application___group",
+                                                                                                            "name": "group",
+                                                                                                            "path": "addRule.input.rule.exceptions.application.group",
+                                                                                                            "requestStr": "$groupRefInput:[GroupRefInput!]! ",
+                                                                                                            "required": true,
+                                                                                                            "responseStr": "group:$groupRefInput ",
+                                                                                                            "type": {
+                                                                                                                "definition": {
+                                                                                                                    "description": "Identifies a group by ID or name.",
+                                                                                                                    "enumValues": null,
+                                                                                                                    "fields": null,
+                                                                                                                    "inputFields": {
+                                                                                                                        "by": {
+                                                                                                                            "defaultValue": "ID",
+                                                                                                                            "description": "Specifies whether the `input` field contains a group ID or name.",
+                                                                                                                            "id_str": "addRule___input___rule___exceptions___application___group___by",
+                                                                                                                            "name": "by",
+                                                                                                                            "path": "addRule.input.rule.exceptions.application.group.by",
+                                                                                                                            "requestStr": "$by:ObjectRefBy! ",
+                                                                                                                            "required": true,
+                                                                                                                            "responseStr": "by:$by ",
+                                                                                                                            "type": {
+                                                                                                                                "definition": {
+                                                                                                                                    "description": "Specifies whether an object is identified by its ID or name.",
+                                                                                                                                    "enumValues": [
+                                                                                                                                        {
+                                                                                                                                            "deprecationReason": null,
+                                                                                                                                            "description": null,
+                                                                                                                                            "isDeprecated": false,
+                                                                                                                                            "name": "ID"
+                                                                                                                                        },
+                                                                                                                                        {
+                                                                                                                                            "deprecationReason": null,
+                                                                                                                                            "description": null,
+                                                                                                                                            "isDeprecated": false,
+                                                                                                                                            "name": "NAME"
+                                                                                                                                        }
+                                                                                                                                    ],
+                                                                                                                                    "fields": null,
+                                                                                                                                    "inputFields": null,
+                                                                                                                                    "interfaces": null,
+                                                                                                                                    "kind": "ENUM",
+                                                                                                                                    "name": "ObjectRefBy",
+                                                                                                                                    "possibleTypes": null
+                                                                                                                                },
+                                                                                                                                "indexType": "enum",
+                                                                                                                                "kind": [
+                                                                                                                                    "NON_NULL",
+                                                                                                                                    "ENUM"
+                                                                                                                                ],
+                                                                                                                                "name": "ObjectRefBy",
+                                                                                                                                "non_null": false
+                                                                                                                            },
+                                                                                                                            "varName": "by"
+                                                                                                                        },
+                                                                                                                        "input": {
+                                                                                                                            "defaultValue": null,
+                                                                                                                            "description": "Group ID or name to resolve.",
+                                                                                                                            "id_str": "addRule___input___rule___exceptions___application___group___input",
+                                                                                                                            "name": "input",
+                                                                                                                            "path": "addRule.input.rule.exceptions.application.group.input",
+                                                                                                                            "requestStr": "$input:String! ",
+                                                                                                                            "required": true,
+                                                                                                                            "responseStr": "input:$input ",
+                                                                                                                            "type": {
+                                                                                                                                "kind": [
+                                                                                                                                    "NON_NULL",
+                                                                                                                                    "SCALAR"
+                                                                                                                                ],
+                                                                                                                                "name": "String",
+                                                                                                                                "non_null": false
+                                                                                                                            },
+                                                                                                                            "varName": "input"
+                                                                                                                        }
+                                                                                                                    },
+                                                                                                                    "interfaces": null,
+                                                                                                                    "kind": "INPUT_OBJECT",
+                                                                                                                    "name": "GroupRefInput",
+                                                                                                                    "possibleTypes": null
+                                                                                                                },
+                                                                                                                "indexType": "input_object",
+                                                                                                                "kind": [
+                                                                                                                    "NON_NULL",
+                                                                                                                    "LIST",
+                                                                                                                    "NON_NULL",
+                                                                                                                    "INPUT_OBJECT"
+                                                                                                                ],
+                                                                                                                "name": "GroupRefInput",
+                                                                                                                "non_null": false
+                                                                                                            },
+                                                                                                            "varName": "groupRefInput"
                                                                                                         },
                                                                                                         "ip": {
                                                                                                             "defaultValue": "[]",
@@ -27175,7 +27745,7 @@
                                                                     "responseStr": "rule:$wanFirewallRule ",
                                                                     "type": {
                                                                         "definition": {
-                                                                            "description": null,
+                                                                            "description": "A WAN Firewall rule.\nIt controls access between resources on the Cato network.",
                                                                             "enumValues": null,
                                                                             "fields": {
                                                                                 "action": {
@@ -27900,6 +28470,83 @@
                                                                                                         "non_null": false
                                                                                                     },
                                                                                                     "varName": "globalIpRangeRef"
+                                                                                                },
+                                                                                                "group": {
+                                                                                                    "args": {},
+                                                                                                    "deprecationReason": null,
+                                                                                                    "description": "Groups defined for your account",
+                                                                                                    "id_str": "wanFirewall___addRule___rule___rule___application___group",
+                                                                                                    "isDeprecated": false,
+                                                                                                    "name": "group",
+                                                                                                    "path": "wanFirewall.addRule.rule.rule.application.group",
+                                                                                                    "requestStr": "$groupRef:[GroupRef!]! ",
+                                                                                                    "required": true,
+                                                                                                    "responseStr": "group:$groupRef ",
+                                                                                                    "type": {
+                                                                                                        "definition": {
+                                                                                                            "description": "A reference identifying the Group object. ID: Unique Group Identifier, Name: The Group Name",
+                                                                                                            "enumValues": null,
+                                                                                                            "fields": {
+                                                                                                                "id": {
+                                                                                                                    "args": {},
+                                                                                                                    "deprecationReason": null,
+                                                                                                                    "description": null,
+                                                                                                                    "id_str": "wanFirewall___addRule___rule___rule___application___group___id",
+                                                                                                                    "isDeprecated": false,
+                                                                                                                    "name": "id",
+                                                                                                                    "path": "wanFirewall.addRule.rule.rule.application.group.id",
+                                                                                                                    "requestStr": "$id:ID! ",
+                                                                                                                    "required": true,
+                                                                                                                    "responseStr": "id:$id ",
+                                                                                                                    "type": {
+                                                                                                                        "kind": [
+                                                                                                                            "NON_NULL",
+                                                                                                                            "SCALAR"
+                                                                                                                        ],
+                                                                                                                        "name": "ID",
+                                                                                                                        "non_null": false
+                                                                                                                    },
+                                                                                                                    "varName": "id"
+                                                                                                                },
+                                                                                                                "name": {
+                                                                                                                    "args": {},
+                                                                                                                    "deprecationReason": null,
+                                                                                                                    "description": null,
+                                                                                                                    "id_str": "wanFirewall___addRule___rule___rule___application___group___name",
+                                                                                                                    "isDeprecated": false,
+                                                                                                                    "name": "name",
+                                                                                                                    "path": "wanFirewall.addRule.rule.rule.application.group.name",
+                                                                                                                    "requestStr": "$name:String! ",
+                                                                                                                    "required": true,
+                                                                                                                    "responseStr": "name:$name ",
+                                                                                                                    "type": {
+                                                                                                                        "kind": [
+                                                                                                                            "NON_NULL",
+                                                                                                                            "SCALAR"
+                                                                                                                        ],
+                                                                                                                        "name": "String",
+                                                                                                                        "non_null": false
+                                                                                                                    },
+                                                                                                                    "varName": "name"
+                                                                                                                }
+                                                                                                            },
+                                                                                                            "inputFields": null,
+                                                                                                            "interfaces": {},
+                                                                                                            "kind": "OBJECT",
+                                                                                                            "name": "GroupRef",
+                                                                                                            "possibleTypes": null
+                                                                                                        },
+                                                                                                        "indexType": "object",
+                                                                                                        "kind": [
+                                                                                                            "NON_NULL",
+                                                                                                            "LIST",
+                                                                                                            "NON_NULL",
+                                                                                                            "OBJECT"
+                                                                                                        ],
+                                                                                                        "name": "GroupRef",
+                                                                                                        "non_null": false
+                                                                                                    },
+                                                                                                    "varName": "groupRef"
                                                                                                 },
                                                                                                 "ip": {
                                                                                                     "args": {},
@@ -30105,6 +30752,83 @@
                                                                                                                         "non_null": false
                                                                                                                     },
                                                                                                                     "varName": "globalIpRangeRef"
+                                                                                                                },
+                                                                                                                "group": {
+                                                                                                                    "args": {},
+                                                                                                                    "deprecationReason": null,
+                                                                                                                    "description": "Groups defined for your account",
+                                                                                                                    "id_str": "wanFirewall___addRule___rule___rule___exceptions___application___group",
+                                                                                                                    "isDeprecated": false,
+                                                                                                                    "name": "group",
+                                                                                                                    "path": "wanFirewall.addRule.rule.rule.exceptions.application.group",
+                                                                                                                    "requestStr": "$groupRef:[GroupRef!]! ",
+                                                                                                                    "required": true,
+                                                                                                                    "responseStr": "group:$groupRef ",
+                                                                                                                    "type": {
+                                                                                                                        "definition": {
+                                                                                                                            "description": "A reference identifying the Group object. ID: Unique Group Identifier, Name: The Group Name",
+                                                                                                                            "enumValues": null,
+                                                                                                                            "fields": {
+                                                                                                                                "id": {
+                                                                                                                                    "args": {},
+                                                                                                                                    "deprecationReason": null,
+                                                                                                                                    "description": null,
+                                                                                                                                    "id_str": "wanFirewall___addRule___rule___rule___exceptions___application___group___id",
+                                                                                                                                    "isDeprecated": false,
+                                                                                                                                    "name": "id",
+                                                                                                                                    "path": "wanFirewall.addRule.rule.rule.exceptions.application.group.id",
+                                                                                                                                    "requestStr": "$id:ID! ",
+                                                                                                                                    "required": true,
+                                                                                                                                    "responseStr": "id:$id ",
+                                                                                                                                    "type": {
+                                                                                                                                        "kind": [
+                                                                                                                                            "NON_NULL",
+                                                                                                                                            "SCALAR"
+                                                                                                                                        ],
+                                                                                                                                        "name": "ID",
+                                                                                                                                        "non_null": false
+                                                                                                                                    },
+                                                                                                                                    "varName": "id"
+                                                                                                                                },
+                                                                                                                                "name": {
+                                                                                                                                    "args": {},
+                                                                                                                                    "deprecationReason": null,
+                                                                                                                                    "description": null,
+                                                                                                                                    "id_str": "wanFirewall___addRule___rule___rule___exceptions___application___group___name",
+                                                                                                                                    "isDeprecated": false,
+                                                                                                                                    "name": "name",
+                                                                                                                                    "path": "wanFirewall.addRule.rule.rule.exceptions.application.group.name",
+                                                                                                                                    "requestStr": "$name:String! ",
+                                                                                                                                    "required": true,
+                                                                                                                                    "responseStr": "name:$name ",
+                                                                                                                                    "type": {
+                                                                                                                                        "kind": [
+                                                                                                                                            "NON_NULL",
+                                                                                                                                            "SCALAR"
+                                                                                                                                        ],
+                                                                                                                                        "name": "String",
+                                                                                                                                        "non_null": false
+                                                                                                                                    },
+                                                                                                                                    "varName": "name"
+                                                                                                                                }
+                                                                                                                            },
+                                                                                                                            "inputFields": null,
+                                                                                                                            "interfaces": {},
+                                                                                                                            "kind": "OBJECT",
+                                                                                                                            "name": "GroupRef",
+                                                                                                                            "possibleTypes": null
+                                                                                                                        },
+                                                                                                                        "indexType": "object",
+                                                                                                                        "kind": [
+                                                                                                                            "NON_NULL",
+                                                                                                                            "LIST",
+                                                                                                                            "NON_NULL",
+                                                                                                                            "OBJECT"
+                                                                                                                        ],
+                                                                                                                        "name": "GroupRef",
+                                                                                                                        "non_null": false
+                                                                                                                    },
+                                                                                                                    "varName": "groupRef"
                                                                                                                 },
                                                                                                                 "ip": {
                                                                                                                     "args": {},
@@ -35269,13 +35993,13 @@
                                                                     "responseStr": "subPolicy:$wanFirewallPolicyRef ",
                                                                     "type": {
                                                                         "definition": {
-                                                                            "description": null,
+                                                                            "description": "Reference to an existing wan firewall policy in this account.",
                                                                             "enumValues": null,
                                                                             "fields": {
                                                                                 "id": {
                                                                                     "args": {},
                                                                                     "deprecationReason": null,
-                                                                                    "description": null,
+                                                                                    "description": "Stable identifier for this entity.",
                                                                                     "id_str": "wanFirewall___addRule___rule___subPolicy___id",
                                                                                     "isDeprecated": false,
                                                                                     "name": "id",
@@ -35296,7 +36020,7 @@
                                                                                 "name": {
                                                                                     "args": {},
                                                                                     "deprecationReason": null,
-                                                                                    "description": null,
+                                                                                    "description": "Human-readable name of the policy entity.",
                                                                                     "id_str": "wanFirewall___addRule___rule___subPolicy___name",
                                                                                     "isDeprecated": false,
                                                                                     "name": "name",
@@ -35492,6 +36216,12 @@
                             "input": "string"
                         }
                     ],
+                    "group": [
+                        {
+                            "by": "ID",
+                            "input": "string"
+                        }
+                    ],
                     "ip": [
                         "192.0.2.1"
                     ],
@@ -35660,6 +36390,12 @@
                                 "host.example.com"
                             ],
                             "globalIpRange": [
+                                {
+                                    "by": "ID",
+                                    "input": "string"
+                                }
+                            ],
+                            "group": [
                                 {
                                     "by": "ID",
                                     "input": "string"

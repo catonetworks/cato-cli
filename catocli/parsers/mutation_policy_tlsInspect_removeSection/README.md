@@ -28,5 +28,5 @@ catocli mutation policy tlsInspect removeSection '{
 #### Operation Arguments for mutation.policy.tlsInspect.removeSection ####
 
 `accountId` [ID] - (required) Identifier of the account whose policy configuration is changed.
-`policyRemoveSectionInput` [PolicyRemoveSectionInput] - (required) Parameters for this policy operation.
+`policyRemoveSectionInput` [PolicyRemoveSectionInput] - (required) Identifies the policy section to remove.
 `tlsInspectPolicyMutationInput` [TlsInspectPolicyMutationInput] - (required) Parameters for this policy operation.

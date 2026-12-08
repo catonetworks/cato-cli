@@ -213,7 +213,15 @@ Common time frame patterns:
 
 Run `python schema/regenerate.py` from the repository root to rebuild models,
 payloads, parsers, READMEs, and generated query test inputs from the checked-in
-`schema/introspection.json`. This does not download a new schema or location data.
+`schema/introspection.json` and `schema/rollout_fields.json`. This does not
+download a new schema or location data.
+
+Exports in `queryPayloads/` omit `@rollout` selections and optional example
+input fields by default. If a rollout field is the entire operation, both
+export files are omitted. Pass `--include-rollout` to `schema/regenerate.py`
+or `schema/importSchema.py` to include rollout fields in exports.
+`importSchema.py` refreshes the annotations from `/api/schema` on the
+configured GraphQL host.
 
 Namespace types with argument-free fields belong in `childOperationObjects` in
 `catocli/clisettings.json` so each operation gets its own command. For example,

@@ -3,7 +3,7 @@ import sys
 import unittest
 from pathlib import Path
 
-from graphql import parse, validate
+from graphql import build_schema, introspection_from_schema, parse, validate
 from schema_utils import load_test_schema
 
 
@@ -12,6 +12,7 @@ sys.path.insert(0, str(ROOT / "schema"))
 sys.path.insert(0, str(ROOT))
 
 import catolib
+from rollout import RolloutFilter, rollout_fields_from_sdl
 from catocli.Utils.graphql_utils import generateGraphqlPayload, renderArgsAndFields
 
 
@@ -80,6 +81,69 @@ class GeneratedGraphQLPayloadTest(unittest.TestCase):
             )
 
         self.assertEqual([], failures, "\n" + "\n".join(failures))
+
+    def test_rollout_selections_are_omitted_from_checked_in_exports(self):
+        name = "query.site.siteGeneralDetails"
+        document = (ROOT / "queryPayloads" / f"{name}.txt").read_text()
+        body = json.loads((ROOT / "queryPayloads" / f"{name}.json").read_text())
+        self.assertIn("siteBandwidthLimit", generated_query(name))
+        self.assertNotIn("siteBandwidthLimit", document)
+        self.assertEqual(document, body["query"])
+
+        name = "mutation.site.updateSiteGeneralDetails"
+        model = json.loads((ROOT / "models" / f"{name}.json").read_text())
+        body = json.loads((ROOT / "queryPayloads" / f"{name}.json").read_text())
+        self.assertIn("siteBandwidthLimit", model["variablesPayload"]["updateSiteGeneralDetailsInput"])
+        self.assertNotIn("siteBandwidthLimit", body["variables"]["updateSiteGeneralDetailsInput"])
+
+        for suffix in ("json", "txt"):
+            self.assertFalse((ROOT / "queryPayloads" / f"query.site.wifiSsidList.{suffix}").exists())
+            self.assertFalse((ROOT / "queryPayloads" / f"mutation.site.createWifiSsid.{suffix}").exists())
+
+    def test_rollout_filter_respects_parent_types_and_prunes_empty_selections(self):
+        sdl = """
+            directive @rollout on FIELD_DEFINITION | INPUT_FIELD_DEFINITION
+            type Query { stable: Stable early: Early @rollout }
+            type Mutation { update(input: Input!): Stable }
+            type Stable { flag: Boolean variant: Variant }
+            union Variant = Early | Other
+            type Early { flag(filter: Int): Boolean }
+            extend type Early { available: Boolean @rollout }
+            type Other { available: Boolean }
+            input Input { keep: String early: String @rollout }
+        """
+        schema = build_schema(sdl)
+        snapshot = {"data": introspection_from_schema(schema)}
+        fields = rollout_fields_from_sdl(sdl, snapshot)
+        rollout_filter = RolloutFilter(snapshot, fields)
+        query = """
+            query Test($filter: Int) {
+              early { flag(filter: $filter) }
+              stable {
+                flag
+                variant {
+                  ... on Early { alias: available }
+                  ... on Other { available }
+                }
+              }
+            }
+        """
+        filtered = rollout_filter.payload({"query": query, "variables": {"filter": 1}})
+        self.assertEqual([], validate(schema, parse(filtered["query"])))
+        self.assertNotIn("$filter", filtered["query"])
+        self.assertNotIn("alias", filtered["query"])
+        self.assertIn("... on Other", filtered["query"])
+        self.assertEqual({}, filtered["variables"])
+        self.assertIsNone(rollout_filter.payload(
+            {"query": "{ early { flag } }", "variables": {}}
+        ))
+
+        mutation = "mutation Update($input: Input!) { update(input: $input) { flag } }"
+        payload = {"query": mutation, "variables": {"input": {"keep": "a", "early": "b"}}}
+        self.assertEqual(
+            {"query": mutation, "variables": {"input": {"keep": "a"}}},
+            rollout_filter.payload(payload),
+        )
 
     def test_account_arguments_are_rendered(self):
         remove_account = generated_query("mutation.accountManagement.removeAccount")

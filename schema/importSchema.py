@@ -7,9 +7,12 @@ import threading
 import sys
 import os
 import sqlite3
+from urllib.parse import urljoin, urlsplit
 import urllib.request
 import zipfile
 import shutil
+
+from rollout import filter_exports, rollout_fields_from_sdl
 
 ############ ENV Settings ############
 logging.basicConfig(filename="download-schema.log", filemode='w', format='%(name)s - %(levelname)s - %(message)s')
@@ -260,9 +263,6 @@ def run():
 
     print("Starting continuous multi-threaded schema processing...")
 
-    # Cleanup previous build artifacts
-    catolib.cleanupBuildArtifacts()
-    
     ######################### CONTINUOUS BUILD PROCESS ##############################
     ## Single continuous process - download, parse, and generate all in one flow
     print("Downloading and processing GraphQL schema...")
@@ -276,9 +276,19 @@ def run():
         print("ERROR: Failed to download schema")
         return
     
-    # Write introspection response to file
-    with open('introspection.json', 'w') as f:
-        json.dump(introspection, f, indent=2)
+    # Standard introspection lists directives but lacks field annotations.
+    schema_url = urljoin(options.endpoint, "/api/schema")
+    if urlsplit(schema_url).scheme != "https":
+        raise ValueError("The schema SDL endpoint requires HTTPS")
+    with urllib.request.urlopen(schema_url, timeout=30) as response:
+        rollout_fields = rollout_fields_from_sdl(response.read().decode("utf-8"), introspection)
+
+    catolib.cleanupBuildArtifacts()
+    with open("introspection.json", "w", encoding="utf-8") as handle:
+        json.dump(introspection, handle, indent=2)
+    with open("rollout_fields.json", "w", encoding="utf-8") as handle:
+        json.dump(rollout_fields, handle, indent=2, sort_keys=True)
+        handle.write("\n")
 
     print("• Schema downloaded successfully")
     print("• Parsing schema with enhanced dynamic field expansion...")
@@ -293,6 +303,8 @@ def run():
     print("• Payloads manifest generated")
     catolib.writeReadmes(catolib.catoApiSchema)
     print("• README files generated")
+    if not options.include_rollout:
+        filter_exports(introspection, rollout_fields)
         
     total_operations = len(catolib.catoApiSchema["query"]) + len(catolib.catoApiSchema["mutation"])
     print(f"\n Continuous build completed successfully!")

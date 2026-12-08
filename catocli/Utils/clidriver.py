@@ -420,7 +420,33 @@ def main(args=None):
                     # Command line override takes precedence
                     configuration.accountID = args.accountID
                 # Otherwise use the account ID from the profile or --account-id override (already set in get_configuration)
-            response = args.func(args, configuration)
+            if getattr(args, 'stdout', False):
+                # Keep export progress/status prints off the real stdout so the
+                # data JSON (written to sys.__stdout__ by writeDataToFile) stays
+                # clean, parseable JSON. Restore stdout afterward.
+                _saved_stdout = sys.stdout
+                sys.stdout = sys.stderr
+                try:
+                    response = args.func(args, configuration)
+                finally:
+                    sys.stdout = _saved_stdout
+            else:
+                response = args.func(args, configuration)
+
+        summary = response[0] if isinstance(response, list) and response else response
+        failed = isinstance(response, ApiException) or (
+            isinstance(summary, dict) and summary.get("success") is False
+        )
+        exit_code = 1 if failed else 0
+
+        # --stdout exports already emitted the data JSON to stdout via
+        # writeDataToFile; send the run summary to stderr so stdout stays clean,
+        # parseable JSON for a caller to capture.
+        if getattr(args, 'stdout', False):
+            if response is not None and type(response) != ApiException:
+                summary = response[0] if isinstance(response, list) and response else response
+                print(json.dumps(summary, sort_keys=True, indent=4), file=sys.stderr)
+            return exit_code
 
         if type(response) == ApiException:
             print("ERROR! Status code: {}".format(response.status))
@@ -453,7 +479,8 @@ def main(args=None):
                             print(json.dumps(response[0], sort_keys=True, indent=4))
                         else:
                             print(json.dumps(response, sort_keys=True, indent=4))
-            return 0
+            return exit_code
+        return exit_code
     except KeyboardInterrupt:
         print('Operation cancelled by user (Ctrl+C).')
         exit(130)  # Standard exit code for SIGINT

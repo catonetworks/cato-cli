@@ -110,19 +110,62 @@ def strip_webhooks_ids(webhooks):
     return [_drop_id(w) for w in webhooks]
 
 
+def _strip_container_sync_ids(container):
+    """Return a copy of a built container item with the embedded notification-ref
+    ids removed (name-only) so a URL-synced container's sync destinations resolve
+    by NAME when imported into a different tenant (where the source ids do not
+    exist). INLINE containers (no sync_data) are returned unchanged."""
+    sync = container.get('sync_data')
+    if not sync:
+        return container
+    notifications = sync.get('notifications') or {}
+    stripped = {
+        key: [{"name": r.get('name')} for r in (notifications.get(key) or [])]
+        for key in ("mailing_list", "subscription_group", "webhook")
+    }
+    new_sync = dict(sync)
+    new_sync['notifications'] = stripped
+    new_container = dict(container)
+    new_container['sync_data'] = new_sync
+    return new_container
+
+
 def strip_fqdn_containers_ids(containers):
-    """Pure transform: strip the top-level id from each already-built FQDN
-    container item. Shared by export_fqdn_containers_to_json's native
-    --strip-ids handling and `export all --strip-ids`'s post-processing."""
-    return [_drop_id(c) for c in containers]
+    """Pure transform: strip the top-level id AND the embedded notification-ref
+    ids from each already-built FQDN container item (so URL-sync destinations
+    resolve by NAME on a different tenant). Shared by
+    export_fqdn_containers_to_json's native --strip-ids handling and
+    `export all --strip-ids`'s post-processing."""
+    return [_strip_container_sync_ids(_drop_id(c)) for c in containers]
 
 
 def strip_ip_range_containers_ids(containers):
-    """Pure transform: strip the top-level id from each already-built IP
-    range container item. Shared by export_ip_range_containers_to_json's
-    native --strip-ids handling and `export all --strip-ids`'s
-    post-processing."""
-    return [_drop_id(c) for c in containers]
+    """Pure transform: strip the top-level id AND the embedded notification-ref
+    ids from each already-built IP range container item (so URL-sync
+    destinations resolve by NAME on a different tenant). Shared by
+    export_ip_range_containers_to_json's native --strip-ids handling and
+    `export all --strip-ids`'s post-processing."""
+    return [_strip_container_sync_ids(_drop_id(c)) for c in containers]
+
+
+def _container_sync_notifications(sync_data):
+    """Map the GraphQL ContainerSyncData.notifications read object to the
+    exported snake_case shape: {mailing_list, subscription_group, webhook},
+    each a list of {id, name} refs. The notifications wrapper is always present
+    on a URL-synced container (ContainerSyncData.notifications is non-null in
+    the schema), though any individual destination list may be empty. Shared by
+    the FQDN and IP-range container exports."""
+    notifications = sync_data.get('notifications') or {}
+
+    def refs(key):
+        return [{"id": r.get('id'), "name": r.get('name')}
+                for r in (notifications.get(key) or [])]
+
+    return {
+        "mailing_list": refs('mailingList'),
+        "subscription_group": refs('subscriptionGroup'),
+        "webhook": refs('webhook'),
+    }
 
 
 def strip_static_hosts_ids(hosts):
@@ -246,10 +289,18 @@ WEBHOOK_LIST_QUERY = (
     "{ items { id name enabled url requestMethod relatedWebhookId } paging { total } } } } }"
 )
 
+# Synthetic placeholder body injected into exported webhooks when the API
+# response carries no body (it never does today - see WEBHOOK_LIST_QUERY, which
+# deliberately omits body so secrets embedded in bodies are never exported).
+# createWebhookInput on the import side requires a body, so this gives the
+# operator an import-ready template to edit.
+WEBHOOK_SYNTHETIC_BODY = '{"text":"CHANGE_ME"}'
+
 CONTAINER_LIST_QUERY = (
     "query containerList ( $accountId:ID! $input:ContainerSearchInput! ) "
     "{ container ( accountId:$accountId ) { list ( input:$input ) { containers "
-    "{ __typename id name description size syncData { fileType url timeInterval timeUnit } } } } }"
+    "{ __typename id name description size syncData { fileType url timeInterval timeUnit "
+    "notifications { mailingList { id name } subscriptionGroup { id name } webhook { id name } } } } } } }"
 )
 
 FQDN_CONTAINER_DOWNLOAD_FILE_QUERY = (
@@ -725,8 +776,8 @@ def export_dhcp_relay_groups_to_json(args, configuration):
 def export_webhooks_to_json(args, configuration):
     """Export Webhooks to the bulk-module JSON shape.
 
-    Flat array of {id, name, enabled, url, requestMethod, relatedWebhookId},
-    sorted by name (case-insensitive). Account-wide, single-call
+    Flat array of {id, name, enabled, url, requestMethod, relatedWebhookId,
+    body}, sorted by name (case-insensitive). Account-wide, single-call
     (notification.integration.webhookList is not paginated - same shape as
     mailing_lists/subscription_groups above). This is the standalone webhook
     list (IntegrationQueries.webhookList, per schema/introspection.json) -
@@ -736,10 +787,14 @@ def export_webhooks_to_json(args, configuration):
     reference.
 
     Deliberately omits "auth" (the webhook's configured
-    authentication/credentials), "header", "body", and "responseMapping" -
-    none of those are requested from the API at all (see
-    WEBHOOK_LIST_QUERY), so no exported file can ever capture live webhook
-    credentials. With --strip-ids, the top-level id is omitted;
+    authentication/credentials), "header", and "responseMapping" - none of
+    those are requested from the API at all (see WEBHOOK_LIST_QUERY), so no
+    exported file can ever capture live webhook credentials. The real "body"
+    is likewise never requested (bodies can embed secrets); instead each
+    exported webhook gets a synthetic WEBHOOK_SYNTHETIC_BODY placeholder when
+    the response carries no body, so the output is import-ready
+    (createWebhookInput requires a body) without leaking anything.
+    With --strip-ids, the top-level id is omitted;
     relatedWebhookId is NOT stripped (it is an id-only cross-reference to
     another webhook with no name-sibling fallback in the schema - see
     strip_webhooks_ids)."""
@@ -769,6 +824,13 @@ def export_webhooks_to_json(args, configuration):
                 "url": item.get('url'),
                 "requestMethod": item.get('requestMethod'),
                 "relatedWebhookId": item.get('relatedWebhookId'),
+                # "body" is not requested from the API (see WEBHOOK_LIST_QUERY -
+                # bodies can embed secrets, so they are never exported). The
+                # import spec (createWebhookInput) still needs a body, so when
+                # the response carries none we emit a synthetic placeholder for
+                # the operator to fill in. item.get('body') preserves a real
+                # body if a future query ever includes the field.
+                "body": item.get('body') or WEBHOOK_SYNTHETIC_BODY,
             }
             output_webhooks.append(webhook_out)
 
@@ -852,7 +914,7 @@ def export_fqdn_containers_to_json(args, configuration):
     maintained directly in Cato) or URL (synced from an external file);
     derived from whether the container's syncData is null. URL-mode
     containers additionally carry "file_type" and "sync_data" (url,
-    time_interval, time_unit). Member values are always fetched via
+    time_interval, time_unit, notifications). Member values are always fetched via
     container.fqdn.downloadFile and parsed from the returned file content,
     regardless of mode. With --strip-ids, the top-level id is omitted."""
     try:
@@ -908,6 +970,7 @@ def export_fqdn_containers_to_json(args, configuration):
                     "url": sync_data.get('url'),
                     "time_interval": sync_data.get('timeInterval'),
                     "time_unit": sync_data.get('timeUnit'),
+                    "notifications": _container_sync_notifications(sync_data),
                 }
             output_containers.append(container_out)
 
@@ -929,7 +992,7 @@ def export_ip_range_containers_to_json(args, configuration):
     maintained directly in Cato) or URL (synced from an external file);
     derived from whether the container's syncData is null. URL-mode
     containers additionally carry "file_type" and "sync_data" (url,
-    time_interval, time_unit). Member values are always fetched via
+    time_interval, time_unit, notifications). Member values are always fetched via
     container.ipAddressRange.downloadFile and parsed from the returned file
     content, regardless of mode - a single-IP row is returned as
     {from: ip, to: ip}. With --strip-ids, the top-level id is omitted."""
@@ -991,6 +1054,7 @@ def export_ip_range_containers_to_json(args, configuration):
                     "url": sync_data.get('url'),
                     "time_interval": sync_data.get('timeInterval'),
                     "time_unit": sync_data.get('timeUnit'),
+                    "notifications": _container_sync_notifications(sync_data),
                 }
             output_containers.append(container_out)
 
@@ -1229,10 +1293,17 @@ def export_allocated_ips_to_json(args, configuration):
     native "name" field of its own, so "name" is SYNTHESIZED as
     f"{popLocation.name} - {ip}" - matching the CMA's own entity display
     name for this object, and used as the cross-tenant remap join key.
+
+    Allocated IPs are matched across tenants by (description, PoP) rather than by
+    the Cato-assigned IP (which differs per tenant). When the source description
+    is blank, this export DEFAULTS it to the synthesized "{PoP} - {ip}" name so
+    the target allocation is created/resolved deterministically; a non-blank
+    source description is always preserved verbatim.
+
     Account-wide, single-call export (popLocations.allocatedIpList is not
     paginated - PopLocationAllocatedIpInput has no paging field). With
     --strip-ids, the top-level id and popLocation's id are omitted (the
-    synthesized name is left untouched)."""
+    synthesized name/description are left untouched)."""
     try:
         account_id = getAccountID(args, configuration)
         verbose = hasattr(args, 'verbose') and args.verbose
@@ -1255,13 +1326,20 @@ def export_allocated_ips_to_json(args, configuration):
             pop = item.get('popLocation') or {}
             pop_name = pop.get('name') or ""
             ip = item.get('ip') or ""
+            name = f"{pop_name} - {ip}"
+            # Allocated IPs are matched cross-tenant by (description, PoP), not by
+            # the Cato-assigned IP. When the source description is blank, synthesize
+            # a stable, unique one (the "<PoP> - <ip>" display name) so the target
+            # allocation is created/resolved deterministically. A non-blank source
+            # description is always preserved.
+            description = (item.get('description') or "").strip() or name
             item_out = {
                 "id": item.get('id'),
                 "ip": ip,
-                "description": item.get('description') or "",
+                "description": description,
                 "allocationType": item.get('allocationType'),
                 "popLocation": {"id": pop.get('id'), "name": pop_name},
-                "name": f"{pop_name} - {ip}",
+                "name": name,
             }
             output_items.append(item_out)
 

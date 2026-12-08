@@ -11,6 +11,17 @@ from datetime import datetime
 from typing import Optional, Dict, Any, Union
 
 
+def format_export_filename_template(template, account_id=None, no_account_suffix=False, **values):
+    """Render a default filename, optionally omitting its account placeholder.
+
+    Remove the placeholder before formatting so timestamps are preserved and
+    literal account IDs in custom filenames are not mistaken for suffixes.
+    """
+    if no_account_suffix or not account_id:
+        template = template.replace("_{account_id}", "")
+    return template.format(account_id=account_id, **values)
+
+
 def generate_export_filename(
     args,
     base_name: str,
@@ -58,9 +69,11 @@ def generate_export_filename(
     
     # Use default template if provided and account_id available
     elif default_template and account_id:
-        output_filename = default_template.format(
-            base_name=base_name,
+        output_filename = format_export_filename_template(
+            default_template,
             account_id=account_id,
+            no_account_suffix=getattr(args, 'no_account_suffix', False),
+            base_name=base_name,
             ext=format_type
         )
     

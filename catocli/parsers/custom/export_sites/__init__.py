@@ -61,6 +61,7 @@ Examples:
     socket_sites_parser.add_argument('--csv-filename', dest='csv_filename', help='Override CSV file name (default: socket_sites_{account_id}.csv)')
     socket_sites_parser.add_argument('--append-timestamp', dest='append_timestamp', action='store_true', help='Append timestamp to file names')
     socket_sites_parser.add_argument('--output-directory', dest='output_directory', help='Output directory for exported files (default: config_data)')
+    socket_sites_parser.add_argument('--stdout', dest='stdout', action='store_true', help='Write exported JSON to stdout instead of a file (summary to stderr); alternative to --output-directory')
 
     add_name_filter_arguments(
         socket_sites_parser,
@@ -113,6 +114,7 @@ Examples:
         bucket_parser.add_argument('--json-filename', dest='json_filename', help=f'Override JSON file name (default: {bucket_name}_{{account_id}}.json)')
         bucket_parser.add_argument('--append-timestamp', dest='append_timestamp', action='store_true', help='Append timestamp to file names')
         bucket_parser.add_argument('--output-directory', dest='output_directory', help='Output directory for exported files (default: config_data)')
+        bucket_parser.add_argument('--stdout', dest='stdout', action='store_true', help='Write exported JSON to stdout instead of a file (summary to stderr); alternative to --output-directory')
         add_name_filter_arguments(
             bucket_parser,
             names_help=(

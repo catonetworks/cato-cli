@@ -18,6 +18,9 @@ Common Examples:
   # Export firewall rules
   catocli export if_rules -v
   catocli export wf_rules -accountID 12345
+
+  # Export rules without an account ID in the default filename
+  catocli export sb_rules --no-account-suffix --exclude-predefined
   
   # Export with filtering and custom output
   catocli export socket_sites --site-ids "100,200,300" --output-directory ./backups
@@ -77,7 +80,9 @@ Examples:
     if_rules_parser.add_argument('--json-filename', dest='json_filename', help='Override JSON file name (default: all_ifw_rules_and_sections_{account_id}.json)')
     if_rules_parser.add_argument('--append-timestamp', dest='append_timestamp', action='store_true', help='Append timestamp to file names')
     if_rules_parser.add_argument('--output-directory', dest='output_directory', help='Output directory for exported files (default: config_data)')
+    if_rules_parser.add_argument('--stdout', dest='stdout', action='store_true', help='Write exported JSON to stdout instead of a file (summary to stderr); alternative to --output-directory')
     if_rules_parser.add_argument('-v', '--verbose', action='store_true', help='Verbose output')
+    if_rules_parser.add_argument('--exclude-predefined', dest='exclude_predefined', action='store_true', help='Exclude rules whose name contains "predefined" (case-insensitive) from the export')
     if_rules_parser.set_defaults(func=export_rules.export_if_rules_to_json)
 
     # Add pa_rules command
@@ -101,7 +106,9 @@ Examples:
     pa_rules_parser.add_argument('--json-filename', dest='json_filename', help='Override JSON file name (default: all_pa_rules_{account_id}.json)')
     pa_rules_parser.add_argument('--append-timestamp', dest='append_timestamp', action='store_true', help='Append timestamp to file names')
     pa_rules_parser.add_argument('--output-directory', dest='output_directory', help='Output directory for exported files (default: config_data)')
+    pa_rules_parser.add_argument('--stdout', dest='stdout', action='store_true', help='Write exported JSON to stdout instead of a file (summary to stderr); alternative to --output-directory')
     pa_rules_parser.add_argument('-v', '--verbose', action='store_true', help='Verbose output')
+    pa_rules_parser.add_argument('--exclude-predefined', dest='exclude_predefined', action='store_true', help='Exclude rules whose name contains "predefined" (case-insensitive) from the export')
     pa_rules_parser.set_defaults(func=export_rules.export_pa_rules_to_json)
 
     # Add apc_rules command
@@ -123,7 +130,9 @@ Examples:
     apc_rules_parser.add_argument('--json-filename', dest='json_filename', help='Override JSON file name (default: all_apc_rules_and_sections_{account_id}.json)')
     apc_rules_parser.add_argument('--append-timestamp', dest='append_timestamp', action='store_true', help='Append timestamp to file names')
     apc_rules_parser.add_argument('--output-directory', dest='output_directory', help='Output directory for exported files (default: config_data)')
+    apc_rules_parser.add_argument('--stdout', dest='stdout', action='store_true', help='Write exported JSON to stdout instead of a file (summary to stderr); alternative to --output-directory')
     apc_rules_parser.add_argument('-v', '--verbose', action='store_true', help='Verbose output')
+    apc_rules_parser.add_argument('--exclude-predefined', dest='exclude_predefined', action='store_true', help='Exclude rules whose name contains "predefined" (case-insensitive) from the export')
     apc_rules_parser.set_defaults(func=export_rules.export_apc_rules_to_json)
 
     # Add atr_rules command
@@ -145,7 +154,9 @@ Examples:
     atr_rules_parser.add_argument('--json-filename', dest='json_filename', help='Override JSON file name (default: all_atr_rules_and_sections_{account_id}.json)')
     atr_rules_parser.add_argument('--append-timestamp', dest='append_timestamp', action='store_true', help='Append timestamp to file names')
     atr_rules_parser.add_argument('--output-directory', dest='output_directory', help='Output directory for exported files (default: config_data)')
+    atr_rules_parser.add_argument('--stdout', dest='stdout', action='store_true', help='Write exported JSON to stdout instead of a file (summary to stderr); alternative to --output-directory')
     atr_rules_parser.add_argument('-v', '--verbose', action='store_true', help='Verbose output')
+    atr_rules_parser.add_argument('--exclude-predefined', dest='exclude_predefined', action='store_true', help='Exclude rules whose name contains "predefined" (case-insensitive) from the export')
     atr_rules_parser.set_defaults(func=export_rules.export_atr_rules_to_json)
 
 
@@ -168,7 +179,9 @@ Examples:
     ts_rules_parser.add_argument('--json-filename', dest='json_filename', help='Override JSON file name (default: all_ts_rules_and_sections_{account_id}.json)')
     ts_rules_parser.add_argument('--append-timestamp', dest='append_timestamp', action='store_true', help='Append timestamp to file names')
     ts_rules_parser.add_argument('--output-directory', dest='output_directory', help='Output directory for exported files (default: config_data)')
+    ts_rules_parser.add_argument('--stdout', dest='stdout', action='store_true', help='Write exported JSON to stdout instead of a file (summary to stderr); alternative to --output-directory')
     ts_rules_parser.add_argument('-v', '--verbose', action='store_true', help='Verbose output')
+    ts_rules_parser.add_argument('--exclude-predefined', dest='exclude_predefined', action='store_true', help='Exclude rules whose name contains "predefined" (case-insensitive) from the export')
     ts_rules_parser.set_defaults(func=export_rules.export_ts_rules_to_json)
 
     # Add amfh_rules command
@@ -190,7 +203,9 @@ Examples:
     amfh_rules_parser.add_argument('--json-filename', dest='json_filename', help='Override JSON file name (default: all_amfh_rules_and_sections_{account_id}.json)')
     amfh_rules_parser.add_argument('--append-timestamp', dest='append_timestamp', action='store_true', help='Append timestamp to file names')
     amfh_rules_parser.add_argument('--output-directory', dest='output_directory', help='Output directory for exported files (default: config_data)')
+    amfh_rules_parser.add_argument('--stdout', dest='stdout', action='store_true', help='Write exported JSON to stdout instead of a file (summary to stderr); alternative to --output-directory')
     amfh_rules_parser.add_argument('-v', '--verbose', action='store_true', help='Verbose output')
+    amfh_rules_parser.add_argument('--exclude-predefined', dest='exclude_predefined', action='store_true', help='Exclude rules whose name contains "predefined" (case-insensitive) from the export')
     amfh_rules_parser.set_defaults(func=export_rules.export_amfh_rules_to_json)
 
     # Add ssia_rules command
@@ -212,7 +227,9 @@ Examples:
     ssia_rules_parser.add_argument('--json-filename', dest='json_filename', help='Override JSON file name (default: all_ssia_rules_and_sections_{account_id}.json)')
     ssia_rules_parser.add_argument('--append-timestamp', dest='append_timestamp', action='store_true', help='Append timestamp to file names')
     ssia_rules_parser.add_argument('--output-directory', dest='output_directory', help='Output directory for exported files (default: config_data)')
+    ssia_rules_parser.add_argument('--stdout', dest='stdout', action='store_true', help='Write exported JSON to stdout instead of a file (summary to stderr); alternative to --output-directory')
     ssia_rules_parser.add_argument('-v', '--verbose', action='store_true', help='Verbose output')
+    ssia_rules_parser.add_argument('--exclude-predefined', dest='exclude_predefined', action='store_true', help='Exclude rules whose name contains "predefined" (case-insensitive) from the export')
     ssia_rules_parser.set_defaults(func=export_rules.export_ssia_rules_to_json)
 
 
@@ -235,7 +252,9 @@ Examples:
     dia_rules_parser.add_argument('--json-filename', dest='json_filename', help='Override JSON file name (default: all_dia_rules_and_sections_{account_id}.json)')
     dia_rules_parser.add_argument('--append-timestamp', dest='append_timestamp', action='store_true', help='Append timestamp to file names')
     dia_rules_parser.add_argument('--output-directory', dest='output_directory', help='Output directory for exported files (default: config_data)')
+    dia_rules_parser.add_argument('--stdout', dest='stdout', action='store_true', help='Write exported JSON to stdout instead of a file (summary to stderr); alternative to --output-directory')
     dia_rules_parser.add_argument('-v', '--verbose', action='store_true', help='Verbose output')
+    dia_rules_parser.add_argument('--exclude-predefined', dest='exclude_predefined', action='store_true', help='Exclude rules whose name contains "predefined" (case-insensitive) from the export')
     dia_rules_parser.set_defaults(func=export_rules.export_dia_rules_to_json)
 
     # Add cc_rules command
@@ -257,7 +276,9 @@ Examples:
     cc_rules_parser.add_argument('--json-filename', dest='json_filename', help='Override JSON file name (default: all_cc_rules_and_sections_{account_id}.json)')
     cc_rules_parser.add_argument('--append-timestamp', dest='append_timestamp', action='store_true', help='Append timestamp to file names')
     cc_rules_parser.add_argument('--output-directory', dest='output_directory', help='Output directory for exported files (default: config_data)')
+    cc_rules_parser.add_argument('--stdout', dest='stdout', action='store_true', help='Write exported JSON to stdout instead of a file (summary to stderr); alternative to --output-directory')
     cc_rules_parser.add_argument('-v', '--verbose', action='store_true', help='Verbose output')
+    cc_rules_parser.add_argument('--exclude-predefined', dest='exclude_predefined', action='store_true', help='Exclude rules whose name contains "predefined" (case-insensitive) from the export')
     cc_rules_parser.set_defaults(func=export_rules.export_cc_rules_to_json)
 
     # Add st_rules command
@@ -279,7 +300,9 @@ Examples:
     st_rules_parser.add_argument('--json-filename', dest='json_filename', help='Override JSON file name (default: all_st_rules_and_sections_{account_id}.json)')
     st_rules_parser.add_argument('--append-timestamp', dest='append_timestamp', action='store_true', help='Append timestamp to file names')
     st_rules_parser.add_argument('--output-directory', dest='output_directory', help='Output directory for exported files (default: config_data)')
+    st_rules_parser.add_argument('--stdout', dest='stdout', action='store_true', help='Write exported JSON to stdout instead of a file (summary to stderr); alternative to --output-directory')
     st_rules_parser.add_argument('-v', '--verbose', action='store_true', help='Verbose output')
+    st_rules_parser.add_argument('--exclude-predefined', dest='exclude_predefined', action='store_true', help='Exclude rules whose name contains "predefined" (case-insensitive) from the export')
     st_rules_parser.set_defaults(func=export_rules.export_st_rules_to_json)
 
 
@@ -302,7 +325,9 @@ Examples:
     rpf_rules_parser.add_argument('--json-filename', dest='json_filename', help='Override JSON file name (default: all_rpf_rules_and_sections_{account_id}.json)')
     rpf_rules_parser.add_argument('--append-timestamp', dest='append_timestamp', action='store_true', help='Append timestamp to file names')
     rpf_rules_parser.add_argument('--output-directory', dest='output_directory', help='Output directory for exported files (default: config_data)')
+    rpf_rules_parser.add_argument('--stdout', dest='stdout', action='store_true', help='Write exported JSON to stdout instead of a file (summary to stderr); alternative to --output-directory')
     rpf_rules_parser.add_argument('-v', '--verbose', action='store_true', help='Verbose output')
+    rpf_rules_parser.add_argument('--exclude-predefined', dest='exclude_predefined', action='store_true', help='Exclude rules whose name contains "predefined" (case-insensitive) from the export')
     rpf_rules_parser.set_defaults(func=export_rules.export_rpf_rules_to_json)
 
     # Add swp_rules command
@@ -324,7 +349,9 @@ Examples:
     swp_rules_parser.add_argument('--json-filename', dest='json_filename', help='Override JSON file name (default: all_swp_rules_and_sections_{account_id}.json)')
     swp_rules_parser.add_argument('--append-timestamp', dest='append_timestamp', action='store_true', help='Append timestamp to file names')
     swp_rules_parser.add_argument('--output-directory', dest='output_directory', help='Output directory for exported files (default: config_data)')
+    swp_rules_parser.add_argument('--stdout', dest='stdout', action='store_true', help='Write exported JSON to stdout instead of a file (summary to stderr); alternative to --output-directory')
     swp_rules_parser.add_argument('-v', '--verbose', action='store_true', help='Verbose output')
+    swp_rules_parser.add_argument('--exclude-predefined', dest='exclude_predefined', action='store_true', help='Exclude rules whose name contains "predefined" (case-insensitive) from the export')
     swp_rules_parser.set_defaults(func=export_rules.export_swp_rules_to_json)
 
 
@@ -347,7 +374,9 @@ Examples:
     sb_rules_parser.add_argument('--json-filename', dest='json_filename', help='Override JSON file name (default: all_sb_rules_and_sections_{account_id}.json)')
     sb_rules_parser.add_argument('--append-timestamp', dest='append_timestamp', action='store_true', help='Append timestamp to file names')
     sb_rules_parser.add_argument('--output-directory', dest='output_directory', help='Output directory for exported files (default: config_data)')
+    sb_rules_parser.add_argument('--stdout', dest='stdout', action='store_true', help='Write exported JSON to stdout instead of a file (summary to stderr); alternative to --output-directory')
     sb_rules_parser.add_argument('-v', '--verbose', action='store_true', help='Verbose output')
+    sb_rules_parser.add_argument('--exclude-predefined', dest='exclude_predefined', action='store_true', help='Exclude rules whose name contains "predefined" (case-insensitive) from the export')
     sb_rules_parser.set_defaults(func=export_rules.export_sb_rules_to_json)
 
     # Add ao_rules command
@@ -376,7 +405,9 @@ Examples:
     ao_rules_parser.add_argument('--json-filename', dest='json_filename', help='Override JSON file name (default: all_ao_rules_and_sections_{account_id}.json)')
     ao_rules_parser.add_argument('--append-timestamp', dest='append_timestamp', action='store_true', help='Append timestamp to file names')
     ao_rules_parser.add_argument('--output-directory', dest='output_directory', help='Output directory for exported files (default: config_data)')
+    ao_rules_parser.add_argument('--stdout', dest='stdout', action='store_true', help='Write exported JSON to stdout instead of a file (summary to stderr); alternative to --output-directory')
     ao_rules_parser.add_argument('-v', '--verbose', action='store_true', help='Verbose output')
+    ao_rules_parser.add_argument('--exclude-predefined', dest='exclude_predefined', action='store_true', help='Exclude rules whose name contains "predefined" (case-insensitive) from the export')
     ao_rules_parser.set_defaults(func=export_rules.export_ao_rules_to_json)
 
     # Add lan_fw_rules command
@@ -410,7 +441,9 @@ Examples:
     lan_fw_rules_parser.add_argument('--json-filename', dest='json_filename', help='Override JSON file name (default: all_lan_fw_rules_and_sections_{account_id}.json)')
     lan_fw_rules_parser.add_argument('--append-timestamp', dest='append_timestamp', action='store_true', help='Append timestamp to file names')
     lan_fw_rules_parser.add_argument('--output-directory', dest='output_directory', help='Output directory for exported files (default: config_data)')
+    lan_fw_rules_parser.add_argument('--stdout', dest='stdout', action='store_true', help='Write exported JSON to stdout instead of a file (summary to stderr); alternative to --output-directory')
     lan_fw_rules_parser.add_argument('-v', '--verbose', action='store_true', help='Verbose output')
+    lan_fw_rules_parser.add_argument('--exclude-predefined', dest='exclude_predefined', action='store_true', help='Exclude rules whose name contains "predefined" (case-insensitive) from the export (applies to network rules and nested firewall rules)')
     lan_fw_rules_parser.set_defaults(func=export_rules.export_lan_fw_rules_to_json)
 
     # Add wf_rules command
@@ -442,7 +475,9 @@ Examples:
     wf_rules_parser.add_argument('--json-filename', dest='json_filename', help='Override JSON file name (default: all_wf_rules_and_sections_{account_id}.json)')
     wf_rules_parser.add_argument('--append-timestamp', dest='append_timestamp', action='store_true', help='Append timestamp to file names')
     wf_rules_parser.add_argument('--output-directory', dest='output_directory', help='Output directory for exported files (default: config_data)')
+    wf_rules_parser.add_argument('--stdout', dest='stdout', action='store_true', help='Write exported JSON to stdout instead of a file (summary to stderr); alternative to --output-directory')
     wf_rules_parser.add_argument('-v', '--verbose', action='store_true', help='Verbose output')
+    wf_rules_parser.add_argument('--exclude-predefined', dest='exclude_predefined', action='store_true', help='Exclude rules whose name contains "predefined" (case-insensitive) from the export')
     wf_rules_parser.set_defaults(func=export_rules.export_wf_rules_to_json)
 
     # Add tls_rules command
@@ -474,7 +509,9 @@ Examples:
     tls_rules_parser.add_argument('--json-filename', dest='json_filename', help='Override JSON file name (default: all_tls_rules_and_sections_{account_id}.json)')
     tls_rules_parser.add_argument('--append-timestamp', dest='append_timestamp', action='store_true', help='Append timestamp to file names')
     tls_rules_parser.add_argument('--output-directory', dest='output_directory', help='Output directory for exported files (default: config_data)')
+    tls_rules_parser.add_argument('--stdout', dest='stdout', action='store_true', help='Write exported JSON to stdout instead of a file (summary to stderr); alternative to --output-directory')
     tls_rules_parser.add_argument('-v', '--verbose', action='store_true', help='Verbose output')
+    tls_rules_parser.add_argument('--exclude-predefined', dest='exclude_predefined', action='store_true', help='Exclude rules whose name contains "predefined" (case-insensitive) from the export')
     tls_rules_parser.set_defaults(func=export_rules.export_tls_rules_to_json)
 
     # Add wnw_rules command
@@ -506,7 +543,9 @@ Examples:
     wnw_rules_parser.add_argument('--json-filename', dest='json_filename', help='Override JSON file name (default: all_wnw_rules_and_sections_{account_id}.json)')
     wnw_rules_parser.add_argument('--append-timestamp', dest='append_timestamp', action='store_true', help='Append timestamp to file names')
     wnw_rules_parser.add_argument('--output-directory', dest='output_directory', help='Output directory for exported files (default: config_data)')
+    wnw_rules_parser.add_argument('--stdout', dest='stdout', action='store_true', help='Write exported JSON to stdout instead of a file (summary to stderr); alternative to --output-directory')
     wnw_rules_parser.add_argument('-v', '--verbose', action='store_true', help='Verbose output')
+    wnw_rules_parser.add_argument('--exclude-predefined', dest='exclude_predefined', action='store_true', help='Exclude rules whose name contains "predefined" (case-insensitive) from the export')
     wnw_rules_parser.set_defaults(func=export_rules.export_wnw_rules_to_json)
 
     # Add the 'all' command LAST, so export_subparsers already holds every
@@ -533,10 +572,12 @@ is exported.
 One failing type does not abort the run (continue-on-error by default); the
 process exits non-zero if any requested type failed, after printing a
 per-type progress line and a final summary (succeeded/failed counts and
-error one-liners for each failed type). The one exception: if a type fails
-with an access-denied error, the whole run aborts immediately regardless of
---fail-fast, since a key denied one API will almost always be denied every
-remaining one too.
+error one-liners for each failed type). Access-denied (insufficient-
+permission) failures are included in continue-on-error: the type is recorded,
+the error printed once, and the run proceeds so every type the key CAN export
+still gets exported. The final summary calls out access-denied types as a
+distinct group so you know exactly which to re-run once permissions are
+granted. Pass --fail-fast to stop at the first failing type instead.
 
 Examples:
   # Export every registered type into ./config_data (uses CATO_ACCOUNT_ID environment variable)
@@ -564,10 +605,10 @@ Examples:
 
     all_parser.add_argument('-accountID', help='Account ID to export from (uses CATO_ACCOUNT_ID environment variable if not specified)', required=False)
     all_parser.add_argument('--output-directory', dest='output_directory', help='Shared output directory for every exported type (default: config_data)')
+    all_parser.add_argument('--stdout', dest='stdout', action='store_true', help='Write exported JSON to stdout instead of a file (summary to stderr); alternative to --output-directory')
     all_parser.add_argument('--types', dest='types', help='Comma-separated list of export type names to run (default: every registered type - run `catocli export -h` to see the full list)')
     all_parser.add_argument('--fail-fast', dest='fail_fast', action='store_true', help='Stop at the first failing export type instead of continuing (default: continue and report every failure at the end)')
     all_parser.add_argument('--archive-directory', dest='archive_directory', help="Also write a second raw copy of every successful export into this directory, using the same basename as the primary --output-directory output - for redundancy/diffing (e.g. config_data_archive). Off by default. Composes with --strip-ids: the archive copy is ALWAYS the raw, id-bearing file - only the primary --output-directory copy is stripped.")
-    all_parser.add_argument('--no-account-suffix', dest='no_account_suffix', action='store_true', help="Strip the trailing '_<accountID>' from each type's produced filename before the extension (e.g. all_ifw_rules_and_sections_15412.json -> all_ifw_rules_and_sections.json). Off by default - current account-suffixed filenames are kept unless this is set.")
     all_parser.add_argument('--strip-ids', dest='strip_ids', action='store_true', help=(
         "Produce a tenant-portable migration export: every type's PRIMARY output file in "
         "--output-directory has its tenant-specific/brownfield-import-key ids stripped - "
@@ -586,7 +627,18 @@ Examples:
         "socket re-registration). Off by default - this is the native-catocli replacement "
         "for the reference-architecture repo's scripts/migrate_tenant.py."
     ))
+    all_parser.add_argument('--exclude-predefined', dest='exclude_predefined', action='store_true', help='Exclude rules whose name contains "predefined" (case-insensitive) from every rule type exported (propagated to each type\'s handler; non-rule types ignore it)')
     all_parser.add_argument('-v', '--verbose', action='store_true', help='Verbose output')
     all_parser.set_defaults(func=export_rules.export_all_to_json, _export_subparsers=export_subparsers)
+
+    # Register shared filename behavior for every export type, including
+    # sites/dependencies and future types added to this registry.
+    for sub_parser in export_subparsers.choices.values():
+        sub_parser.add_argument(
+            '--no-account-suffix', dest='no_account_suffix', action='store_true',
+            help="Omit '_<accountID>' from default export filenames, preserving "
+                 "timestamps (e.g. all_sb_rules_and_sections.json). Custom filenames "
+                 "and already account-free filenames are unchanged. Off by default.",
+        )
 
     return export_parser

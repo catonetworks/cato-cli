@@ -110,8 +110,7 @@ def _dig(node, path):
 def fetch_existing(spec, args, configuration, account_id):
     """Return {match_key: existing_item} for the target account, for idempotency.
 
-    Returns an empty dict (and warns) if the list query fails, so the import can
-    still proceed under the default/create path.
+    Raise on lookup failure so imports cannot create duplicates blindly.
     """
     list_payload = spec.get("list_payload")
     if not list_payload:
@@ -121,10 +120,10 @@ def fetch_existing(spec, args, configuration, account_id):
     body = build_body(list_payload, variables)
     ok, response, err = safe_make_call(args, configuration, body)
     if not ok:
-        print("  WARNING: could not read existing items for idempotency check "
-              "({}); proceeding without it.".format(err))
-        return {}
-    items = _dig(response.get("data", {}), spec["list_path"]) or []
+        raise RuntimeError("Could not read existing items: {}".format(err))
+    items = _dig(response.get("data", {}), spec["list_path"])
+    if not isinstance(items, list):
+        raise ValueError("Existing-item lookup did not return an item list")
     existing = {}
     for item in items:
         key = spec["existing_key"](item)
@@ -211,11 +210,18 @@ def run(spec, args, configuration):
         print("  No items in file; nothing to do.")
         return _print_summary(label, created, skipped, failed, upserted, dry_run)
 
-    existing = {} if dry_run else fetch_existing(spec, args, configuration, account_id)
+    try:
+        existing = {} if dry_run else fetch_existing(spec, args, configuration, account_id)
+    except Exception as exc:
+        print("ERROR: {}".format(exc))
+        return [{"success": False, "error": str(exc)}]
 
-    for raw in items:
-        name = spec["name_of"](raw)
+    for index, raw in enumerate(items, start=1):
+        name = "item {}".format(index)
         try:
+            if not isinstance(raw, dict):
+                raise ValueError("Expected an object")
+            name = spec["name_of"](raw) or name
             skip_item = spec.get("skip_item")
             if skip_item:
                 do_skip, reason = skip_item(raw)

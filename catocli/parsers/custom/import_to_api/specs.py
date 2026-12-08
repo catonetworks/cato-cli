@@ -36,6 +36,47 @@ def _desc(raw):
 
 
 # --------------------------------------------------------------------------
+# containers: shared INLINE/URL helpers (fqdn + ip_range)
+# --------------------------------------------------------------------------
+def _container_is_url(raw):
+    """A container is URL-synced when exported as mode URL (or carrying sync_data)."""
+    return (raw.get("mode") == "URL") or bool(raw.get("sync_data"))
+
+
+def _container_sync_data(raw, ctx):
+    """Map an exported snake_case sync_data block onto the GraphQL CreateContainerSyncDataInput."""
+    rbn = ctx["ref_by_name"]
+    sd = raw.get("sync_data") or {}
+    notif = sd.get("notifications") or {}
+
+    def refs(key):
+        return [make_ref(r, rbn) for r in (notif.get(key) or [])]
+
+    return {
+        "url": sd.get("url"),
+        "timeInterval": sd.get("time_interval"),
+        "timeUnit": sd.get("time_unit"),
+        "notifications": {
+            "mailingList": refs("mailing_list"),
+            "subscriptionGroup": refs("subscription_group"),
+            "webhook": refs("webhook"),
+        },
+    }
+
+
+def _container_require_notification(raw):
+    """The Cato API rejects a URL-synced container with no notification method."""
+    notif = (raw.get("sync_data") or {}).get("notifications") or {}
+    if not any(notif.get(k) for k in ("mailing_list", "subscription_group", "webhook")):
+        raise ValueError(
+            "URL-synced container '{}' needs at least one notification destination "
+            "(mailing_list/subscription_group/webhook); the Cato API rejects none.".format(
+                raw.get("name")
+            )
+        )
+
+
+# --------------------------------------------------------------------------
 # global_ip_ranges
 # --------------------------------------------------------------------------
 def _gir_create(raw, ctx):
@@ -83,7 +124,25 @@ def _app_update(raw, existing_id, ctx):
 # --------------------------------------------------------------------------
 # fqdn_containers
 # --------------------------------------------------------------------------
+def _fqdn_create_payload(raw):
+    return ("mutation.container.fqdn.createFromURL" if _container_is_url(raw)
+            else "mutation.container.fqdn.createFromList")
+
+
+def _fqdn_update_payload(raw):
+    return ("mutation.container.fqdn.updateFromURL" if _container_is_url(raw)
+            else "mutation.container.fqdn.updateFromList")
+
+
 def _fqdn_create(raw, ctx):
+    if _container_is_url(raw):
+        _container_require_notification(raw)
+        return {"createFqdnContainerFromUrlInput": {
+            "name": raw["name"],
+            "description": _desc(raw),
+            "fileType": raw.get("file_type", "CSV"),
+            "syncData": _container_sync_data(raw, ctx),
+        }}
     return {"createFqdnContainerFromListInput": {
         "name": raw["name"],
         "description": _desc(raw),
@@ -92,6 +151,14 @@ def _fqdn_create(raw, ctx):
 
 
 def _fqdn_update(raw, existing_id, ctx):
+    if _container_is_url(raw):
+        _container_require_notification(raw)
+        return {"updateFqdnContainerFromUrlInput": {
+            "ref": {"by": "ID", "input": existing_id},
+            "description": _desc(raw),
+            "fileType": raw.get("file_type", "CSV"),
+            "syncData": _container_sync_data(raw, ctx),
+        }}
     return {"updateFqdnContainerFromListInput": {
         "ref": {"by": "ID", "input": existing_id},
         "description": _desc(raw),
@@ -102,7 +169,25 @@ def _fqdn_update(raw, existing_id, ctx):
 # --------------------------------------------------------------------------
 # ip_range_containers
 # --------------------------------------------------------------------------
+def _iprc_create_payload(raw):
+    return ("mutation.container.ipAddressRange.createFromURL" if _container_is_url(raw)
+            else "mutation.container.ipAddressRange.createFromList")
+
+
+def _iprc_update_payload(raw):
+    return ("mutation.container.ipAddressRange.updateFromURL" if _container_is_url(raw)
+            else "mutation.container.ipAddressRange.updateFromList")
+
+
 def _iprc_create(raw, ctx):
+    if _container_is_url(raw):
+        _container_require_notification(raw)
+        return {"createIpAddressRangeContainerFromUrlInput": {
+            "name": raw["name"],
+            "description": _desc(raw),
+            "fileType": raw.get("file_type", "CSV"),
+            "syncData": _container_sync_data(raw, ctx),
+        }}
     return {"createIpAddressRangeContainerFromListInput": {
         "name": raw["name"],
         "description": _desc(raw),
@@ -111,6 +196,14 @@ def _iprc_create(raw, ctx):
 
 
 def _iprc_update(raw, existing_id, ctx):
+    if _container_is_url(raw):
+        _container_require_notification(raw)
+        return {"updateIpAddressRangeContainerFromUrlInput": {
+            "ref": {"by": "ID", "input": existing_id},
+            "description": _desc(raw),
+            "fileType": raw.get("file_type", "CSV"),
+            "syncData": _container_sync_data(raw, ctx),
+        }}
     return {"updateIpAddressRangeContainerFromListInput": {
         "ref": {"by": "ID", "input": existing_id},
         "description": _desc(raw),
@@ -332,9 +425,9 @@ TYPE_SPECS = {
     "fqdn_containers": _spec(
         command="fqdn_containers",
         label="FQDN Containers",
-        create_payload="mutation.container.fqdn.createFromList",
+        create_payload=_fqdn_create_payload,
         build_create=_fqdn_create,
-        update_payload="mutation.container.fqdn.updateFromList",
+        update_payload=_fqdn_update_payload,
         build_update=_fqdn_update,
         list_payload="query.container.list",
         list_vars={"containerSearchInput": {"types": ["FQDN"]}},
@@ -343,9 +436,9 @@ TYPE_SPECS = {
     "ip_range_containers": _spec(
         command="ip_range_containers",
         label="IP Address Range Containers",
-        create_payload="mutation.container.ipAddressRange.createFromList",
+        create_payload=_iprc_create_payload,
         build_create=_iprc_create,
-        update_payload="mutation.container.ipAddressRange.updateFromList",
+        update_payload=_iprc_update_payload,
         build_update=_iprc_update,
         list_payload="query.container.list",
         list_vars={"containerSearchInput": {"types": ["IP_RANGE"]}},

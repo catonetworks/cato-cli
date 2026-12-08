@@ -39,6 +39,16 @@ def load_json_array(path):
     )
 
 
+def resolve_payload(payload, raw):
+    """Resolve a spec payload field to a dotted operation name.
+
+    A spec may provide a fixed string, or a callable(raw) -> name so the
+    operation can vary per item (e.g. a container's create mutation depends on
+    whether it is an INLINE list or a URL-synced source).
+    """
+    return payload(raw) if callable(payload) else payload
+
+
 def build_body(payload_name, variables):
     """Build a GraphQL request body from a generated queryPayloads/*.json file.
 
@@ -228,7 +238,7 @@ def run(spec, args, configuration):
                     existing_id = spec["existing_id"](existing[key])
                     variables = {"accountId": account_id}
                     variables.update(spec["build_update"](raw, existing_id, ctx))
-                    body = build_body(spec["update_payload"], variables)
+                    body = build_body(resolve_payload(spec["update_payload"], raw), variables)
                     if dry_run:
                         print("  WOULD UPSERT {}".format(name))
                         _preview(body)
@@ -249,7 +259,7 @@ def run(spec, args, configuration):
 
             variables = {"accountId": account_id}
             variables.update(spec["build_create"](raw, ctx))
-            body = build_body(spec["create_payload"], variables)
+            body = build_body(resolve_payload(spec["create_payload"], raw), variables)
             if dry_run:
                 print("  WOULD CREATE {}".format(name))
                 _preview(body)

@@ -18,6 +18,9 @@ Common Examples:
   # Export firewall rules
   catocli export if_rules -v
   catocli export wf_rules -accountID 12345
+
+  # Export rules without an account ID in the default filename
+  catocli export sb_rules --no-account-suffix --exclude-predefined
   
   # Export with filtering and custom output
   catocli export socket_sites --site-ids "100,200,300" --output-directory ./backups
@@ -569,10 +572,12 @@ is exported.
 One failing type does not abort the run (continue-on-error by default); the
 process exits non-zero if any requested type failed, after printing a
 per-type progress line and a final summary (succeeded/failed counts and
-error one-liners for each failed type). The one exception: if a type fails
-with an access-denied error, the whole run aborts immediately regardless of
---fail-fast, since a key denied one API will almost always be denied every
-remaining one too.
+error one-liners for each failed type). Access-denied (insufficient-
+permission) failures are included in continue-on-error: the type is recorded,
+the error printed once, and the run proceeds so every type the key CAN export
+still gets exported. The final summary calls out access-denied types as a
+distinct group so you know exactly which to re-run once permissions are
+granted. Pass --fail-fast to stop at the first failing type instead.
 
 Examples:
   # Export every registered type into ./config_data (uses CATO_ACCOUNT_ID environment variable)
@@ -604,7 +609,6 @@ Examples:
     all_parser.add_argument('--types', dest='types', help='Comma-separated list of export type names to run (default: every registered type - run `catocli export -h` to see the full list)')
     all_parser.add_argument('--fail-fast', dest='fail_fast', action='store_true', help='Stop at the first failing export type instead of continuing (default: continue and report every failure at the end)')
     all_parser.add_argument('--archive-directory', dest='archive_directory', help="Also write a second raw copy of every successful export into this directory, using the same basename as the primary --output-directory output - for redundancy/diffing (e.g. config_data_archive). Off by default. Composes with --strip-ids: the archive copy is ALWAYS the raw, id-bearing file - only the primary --output-directory copy is stripped.")
-    all_parser.add_argument('--no-account-suffix', dest='no_account_suffix', action='store_true', help="Strip the trailing '_<accountID>' from each type's produced filename before the extension (e.g. all_ifw_rules_and_sections_15412.json -> all_ifw_rules_and_sections.json). Off by default - current account-suffixed filenames are kept unless this is set.")
     all_parser.add_argument('--strip-ids', dest='strip_ids', action='store_true', help=(
         "Produce a tenant-portable migration export: every type's PRIMARY output file in "
         "--output-directory has its tenant-specific/brownfield-import-key ids stripped - "
@@ -626,5 +630,15 @@ Examples:
     all_parser.add_argument('--exclude-predefined', dest='exclude_predefined', action='store_true', help='Exclude rules whose name contains "predefined" (case-insensitive) from every rule type exported (propagated to each type\'s handler; non-rule types ignore it)')
     all_parser.add_argument('-v', '--verbose', action='store_true', help='Verbose output')
     all_parser.set_defaults(func=export_rules.export_all_to_json, _export_subparsers=export_subparsers)
+
+    # Register shared filename behavior for every export type, including
+    # sites/dependencies and future types added to this registry.
+    for sub_parser in export_subparsers.choices.values():
+        sub_parser.add_argument(
+            '--no-account-suffix', dest='no_account_suffix', action='store_true',
+            help="Omit '_<accountID>' from default export filenames, preserving "
+                 "timestamps (e.g. all_sb_rules_and_sections.json). Custom filenames "
+                 "and already account-free filenames are unchanged. Off by default.",
+        )
 
     return export_parser

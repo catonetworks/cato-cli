@@ -2256,20 +2256,20 @@ def export_all_to_json(args, configuration):
 
     --types restricts the run to a comma-separated subset of type names.
     One failing type does NOT abort the run by default (continue-on-error);
-    pass --fail-fast to stop at the first failure instead. The one exception
-    to continue-on-error is an access-denied failure (see
-    _is_access_denied_error): permissions are granted per-API, so a key that
-    lacks permission for one operation will almost always lack it for every
-    remaining one too - continuing would just reprint the identical error for
-    every remaining type (this is exactly what happened in the field: an
-    under-privileged key ground through type after type printing the same
-    "Access denied" error). An access-denied failure therefore aborts the
-    run immediately regardless of --fail-fast.
+    pass --fail-fast to stop at the first failure instead. This includes
+    access-denied failures (see _is_access_denied_error): a key that lacks
+    permission for one type's operation is recorded, the per-type error is
+    printed once, and the run proceeds to the remaining types so every type
+    the key CAN export still gets exported. Access-denied types are then
+    called out as a distinct group in the final summary (separately from
+    other failures) so the operator knows exactly which types to re-run once
+    permissions are granted. Only --fail-fast stops the run early.
 
     --no-account-suffix is off by default (preserving today's filenames).
-    When set, each type's own produced file is renamed in place
-    (os.rename, via _strip_account_suffix_from_filename) to drop its
-    trailing '_<account_id>' before the extension, using the literal
+    When set, it is forwarded to each type's handler to omit the account
+    placeholder before writing, preserving any timestamp. A fallback
+    rename via _strip_account_suffix_from_filename also handles exporters
+    that still return account-suffixed paths, using the literal
     account id this run resolved (not a regex guess over digits) -
     e.g. 'all_ifw_rules_and_sections_15412.json' becomes
     'all_ifw_rules_and_sections.json'. This happens right after the single
@@ -2316,7 +2316,7 @@ def export_all_to_json(args, configuration):
 
     A per-type progress line is printed as each type runs, followed by a
     summary; if any requested type failed (including the pre-flight check,
-    an access-denied abort, an archive-copy failure, or a --strip-ids
+    an access-denied failure, an archive-copy failure, or a --strip-ids
     post-processing failure), sys.exit(1) is called after the summary is
     printed (matching this codebase's convention of custom commands calling
     sys.exit() directly - see import_rules_to_tf.py / import_sites_to_tf.py
@@ -2395,7 +2395,11 @@ def export_all_to_json(args, configuration):
     succeeded = []
     succeeded_output_files = []
     failed = []
-    aborted_access_denied = False
+    # Access-denied (insufficient-permission) failures no longer abort the
+    # run - each is recorded here so the remaining types still get exported
+    # and the final summary can call out exactly which ones were blocked by
+    # permissions (vs. other failures). Only --fail-fast stops the run early.
+    access_denied_types = []
     attempted = 0
 
     print(f"Exporting {total} type(s) into {getattr(args, 'output_directory', None) or 'config_data'}/\n")
@@ -2428,6 +2432,7 @@ def export_all_to_json(args, configuration):
             sub_args.output_directory = getattr(args, 'output_directory', None)
         if hasattr(sub_args, 'verbose'):
             sub_args.verbose = verbose
+        sub_args.no_account_suffix = no_account_suffix
         # Propagate --exclude-predefined down to each type's handler. Unlike
         # --strip-ids (post-processed), name filtering is cleanest done in-handler
         # before write. Safe to set unconditionally - handlers read it via
@@ -2440,10 +2445,14 @@ def export_all_to_json(args, configuration):
         except Exception as e:
             error_text = str(e)
             failed.append((export_type, error_text))
-            print(f"{prefix}: FAILED ({error_text})")
             if _is_access_denied_error(error_text):
-                aborted_access_denied = True
-                break
+                access_denied_types.append(export_type)
+                print(
+                    f"{prefix}: FAILED - access denied (API key lacks sufficient permissions); "
+                    f"continuing with the remaining export type(s)"
+                )
+            else:
+                print(f"{prefix}: FAILED ({error_text})")
             if fail_fast:
                 break
             continue
@@ -2460,10 +2469,9 @@ def export_all_to_json(args, configuration):
                 output_files = item.get("output_files")
                 output_file = output_files[0] if output_files else None
 
-            # --no-account-suffix: rename the already-produced file in
-            # place, stripping its literal '_<account_id>' suffix, before
-            # archiving - so the archive copy (below) naturally picks up
-            # the renamed file.
+            # Compatibility fallback for exporters that still produce an
+            # account-suffixed filename. Native handlers already omitted it
+            # at write time; archiving uses the resulting path either way.
             if no_account_suffix and output_file:
                 suffix_stripped_path = _strip_account_suffix_from_filename(output_file, resolved_account_id)
                 if suffix_stripped_path != output_file:
@@ -2537,23 +2545,21 @@ def export_all_to_json(args, configuration):
         else:
             error_msg = item.get("error", "unknown error")
             failed.append((export_type, error_msg))
-            print(f"{prefix}: FAILED ({error_msg})")
             if _is_access_denied_error(error_msg):
-                aborted_access_denied = True
-                break
+                access_denied_types.append(export_type)
+                print(
+                    f"{prefix}: FAILED - access denied (API key lacks sufficient permissions); "
+                    f"continuing with the remaining export type(s)"
+                )
+            else:
+                print(f"{prefix}: FAILED ({error_msg})")
             if fail_fast:
                 break
 
-    if aborted_access_denied:
-        skipped_types = types_to_run[attempted:]
-        print(
-            f"\nABORTING: the API key does not have sufficient permissions for this operation "
-            f"(access denied on '{types_to_run[attempted - 1]}') - skipping the remaining "
-            f"{len(skipped_types)} export type(s). Verify the associated Admin or Service "
-            f"Principal permissions (see `catocli configure show`) and re-run."
-        )
-    else:
-        skipped_types = []
+    # The loop now only stops early when --fail-fast is set; access-denied
+    # failures are collected and reported but never abort the run. Anything
+    # left unattempted (only possible under --fail-fast) is reported as skipped.
+    skipped_types = types_to_run[attempted:]
 
     # --strip-ids: write the migration checklist once the run is otherwise
     # done, regardless of whether every type succeeded - it documents
@@ -2584,13 +2590,26 @@ def export_all_to_json(args, configuration):
         for export_type, error_msg in failed:
             print(f"  - {export_type}: {error_msg}")
 
-    overall_success = len(failed) == 0 and not aborted_access_denied
+    if access_denied_types:
+        print(
+            f"\n{len(access_denied_types)} type(s) were skipped because the API key lacks "
+            f"sufficient permissions: {', '.join(access_denied_types)}. "
+            f"Verify the associated Admin or Service Principal permissions "
+            f"(see `catocli configure show`) and re-run to capture these type(s)."
+        )
+    if skipped_types:
+        print(
+            f"\n{len(skipped_types)} type(s) were not attempted (--fail-fast stopped the run): "
+            f"{', '.join(skipped_types)}."
+        )
+
+    overall_success = len(failed) == 0
     result = [{
         "success": overall_success,
         "exported": succeeded,
         "failed": [{"type": t, "error": e} for t, e in failed],
         "results": results,
-        "aborted_access_denied": aborted_access_denied,
+        "access_denied": access_denied_types,
         "skipped": skipped_types,
         "archive_directory": archive_directory if archive_enabled else None,
         "checklist_path": checklist_path,

@@ -12,6 +12,7 @@ from graphql_client.api_client import ApiException
 from ..customLib import writeDataToFile, makeCall, getAccountID, clean_csv_file
 from ....Utils.cliutils import load_cli_settings
 from ...utils.export_utils import parse_names_arg, filter_items_by_name, merge_items_into_file
+from ...utils.export_utils import format_export_filename_template
 
 
 def strip_socket_site_ids(data):
@@ -1288,7 +1289,11 @@ def export_sites_to_csv(sites, args, account_id):
             filename_template = "socket_sites_{account_id}.csv"
     
     # Replace account_id placeholder
-    filename = filename_template.format(account_id=account_id)
+    filename = format_export_filename_template(
+        filename_template,
+        account_id=account_id,
+        no_account_suffix=getattr(args, 'no_account_suffix', False),
+    )
     
     # Determine output directory
     output_dir = getattr(args, 'output_directory', None)

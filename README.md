@@ -184,6 +184,21 @@ Check operation help before using format-specific options:
 catocli query appStats --help
 ```
 
+### Account-free export filenames
+
+Every `catocli export <type>` command, including `export all`, supports
+`--no-account-suffix` to omit the account ID from default filenames:
+
+```bash
+catocli export sb_rules --no-account-suffix --output-directory config_data_aj --exclude-predefined
+```
+
+This writes `config_data_aj/all_sb_rules_and_sections.json` instead of
+`all_sb_rules_and_sections_<account_id>.json`. The flag also works with
+timestamped exports and site CSV output. Explicit custom filenames and
+already account-free dependency filenames are unchanged. Without the flag,
+existing filenames are preserved.
+
 ## Time frames
 
 Common time frame patterns:

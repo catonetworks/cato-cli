@@ -297,11 +297,12 @@ def writeDataToFile(data, args, account_id=None, default_filename_template="data
         else:
             destination_dir = default_directory
         
-        if account_id:
-            filename = default_filename_template.format(account_id=account_id)
-        else:
-            # If no account_id provided, remove the placeholder
-            filename = default_filename_template.replace("_{account_id}", "")
+        from ..utils.export_utils import format_export_filename_template
+        filename = format_export_filename_template(
+            default_filename_template,
+            account_id=account_id,
+            no_account_suffix=getattr(args, 'no_account_suffix', False),
+        )
         output_file = os.path.join(destination_dir, filename)
         if hasattr(args, 'verbose') and args.verbose:
             print(f"Using default path: {output_file}")

@@ -1,0 +1,93 @@
+{
+    "operationName": "privateApplicationPrivateApplicationList",
+    "query": "query privateApplicationPrivateApplicationList($accountId: ID!, $privateApplicationListInput: PrivateApplicationListInput) {\n  privateApplication(accountId: $accountId) {\n    privateApplicationList(input: $privateApplicationListInput) {\n      applications {\n        id\n        creationTime\n        name\n        description\n        internalAppAddress\n        probingEnabled\n        published\n        allowIcmpProtocol\n        publishedAppDomain {\n          id\n          creationTime\n          publishedAppDomain\n          catoIp\n          connectorGroupName\n        }\n        privateAppProbing {\n          id\n          type\n          interval\n          faultThresholdDown\n        }\n        protocolPorts {\n          port\n          portRange {\n            from\n            to\n          }\n          protocol\n        }\n        connectivityStatus\n      }\n      pageInfo {\n        total\n      }\n    }\n  }\n}",
+    "variables": {
+        "privateApplicationListInput": {
+            "filter": {
+                "connectivityStatus": [
+                    {
+                        "eq": "string",
+                        "in": [
+                            "string1",
+                            "string2"
+                        ],
+                        "neq": "string",
+                        "nin": [
+                            "string1",
+                            "string2"
+                        ]
+                    }
+                ],
+                "freeText": [
+                    {
+                        "search": "string"
+                    }
+                ],
+                "groupName": [
+                    {
+                        "eq": "string",
+                        "in": [
+                            "string1",
+                            "string2"
+                        ],
+                        "neq": "string",
+                        "nin": [
+                            "string1",
+                            "string2"
+                        ]
+                    }
+                ],
+                "name": [
+                    {
+                        "eq": "string",
+                        "in": [
+                            "string1",
+                            "string2"
+                        ],
+                        "neq": "string",
+                        "nin": [
+                            "string1",
+                            "string2"
+                        ]
+                    }
+                ],
+                "published": {
+                    "eq": true,
+                    "neq": true
+                },
+                "searchGroupName": {
+                    "search": "string"
+                },
+                "searchName": {
+                    "search": "string"
+                }
+            },
+            "paging": {
+                "from": 1,
+                "limit": 1
+            },
+            "sort": {
+                "connectivityStatus": {
+                    "direction": "ASC",
+                    "priority": 1
+                },
+                "creationTime": {
+                    "direction": "ASC",
+                    "priority": 1
+                },
+                "id": {
+                    "direction": "ASC",
+                    "priority": 1
+                },
+                "name": {
+                    "direction": "ASC",
+                    "priority": 1
+                },
+                "published": {
+                    "direction": "ASC",
+                    "priority": 1
+                }
+            }
+        }
+    }
+}

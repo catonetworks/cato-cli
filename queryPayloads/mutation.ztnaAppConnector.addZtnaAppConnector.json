@@ -1,0 +1,37 @@
+{
+    "operationName": "ztnaAppConnectorAddZtnaAppConnector",
+    "query": "mutation ztnaAppConnectorAddZtnaAppConnector($accountId: ID!, $addZtnaAppConnectorInput: AddZtnaAppConnectorInput!) {\n  ztnaAppConnector(accountId: $accountId) {\n    addZtnaAppConnector(input: $addZtnaAppConnectorInput) {\n      ztnaAppConnector {\n        id\n        createdAt\n        name\n        description\n        serialNumber\n        socketId\n        type\n        socketModel\n        isRegistered\n        groupName\n        location {\n          address\n          cityName\n          countryCode\n          countryName\n          stateCode\n          timezone\n        }\n        preferredPopLocation {\n          preferredOnly\n          automatic\n          primary {\n            id\n            name\n          }\n          secondary {\n            id\n            name\n          }\n        }\n        privateAppCount\n        privateAppRef {\n          id\n          name\n        }\n        socketInfo {\n          version\n          rollbackTargetVersion\n          versionUpdateTime\n          rollbackEligibleUntil\n          upgradesPaused\n        }\n        pooledBandwidthAllocation {\n          allocationId\n          licenseId\n          bw\n        }\n      }\n      pooledBandwidthAllocation {\n        allocationId\n        licenseId\n        bw\n      }\n    }\n  }\n}",
+    "variables": {
+        "addZtnaAppConnectorInput": {
+            "description": "string",
+            "groupName": "string",
+            "location": {
+                "address": "string",
+                "city": "string",
+                "countryCode": "string",
+                "stateCode": "string",
+                "timezone": "America/New_York"
+            },
+            "name": "string",
+            "pooledBandwidthAllocation": [
+                {
+                    "bw": 1,
+                    "licenseId": "id"
+                }
+            ],
+            "preferredPopLocation": {
+                "automatic": true,
+                "preferredOnly": true,
+                "primary": {
+                    "by": "ID",
+                    "input": "string"
+                },
+                "secondary": {
+                    "by": "ID",
+                    "input": "string"
+                }
+            },
+            "type": "VIRTUAL"
+        }
+    }
+}

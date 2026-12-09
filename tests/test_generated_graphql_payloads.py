@@ -100,14 +100,31 @@ class GeneratedGraphQLPayloadTest(unittest.TestCase):
             self.assertFalse((ROOT / "queryPayloads" / f"query.site.wifiSsidList.{suffix}").exists())
             self.assertFalse((ROOT / "queryPayloads" / f"mutation.site.createWifiSsid.{suffix}").exists())
 
+    def test_ztna_connector_exports_keep_the_rollout_namespace(self):
+        for name in (
+            "query.ztnaAppConnector.ztnaAppConnector",
+            "mutation.ztnaAppConnector.addZtnaAppConnector",
+        ):
+            with self.subTest(operation=name):
+                document = (ROOT / "queryPayloads" / f"{name}.txt").read_text()
+                body = json.loads((ROOT / "queryPayloads" / f"{name}.json").read_text())
+                self.assertIn("lanInterface", generated_query(name))
+                self.assertEqual(document, body["query"])
+                self.assertEqual(
+                    "ztnaAppConnector",
+                    parse(document).definitions[0].selection_set.selections[0].name.value,
+                )
+                self.assertNotIn("lanInterface", document)
+
     def test_rollout_filter_respects_parent_types_and_prunes_empty_selections(self):
         sdl = """
             directive @rollout on FIELD_DEFINITION | INPUT_FIELD_DEFINITION
             type Query { stable: Stable early: Early @rollout }
             type Mutation { update(input: Input!): Stable }
-            type Stable { flag: Boolean variant: Variant }
+            type Stable { flag: Boolean variant: Variant nested: Nested @rollout }
             union Variant = Early | Other
-            type Early { flag(filter: Int): Boolean }
+            type Early { flag(filter: Int): Boolean nested: Nested @rollout }
+            type Nested { get: Stable blocked: Stable @rollout }
             extend type Early { available: Boolean @rollout }
             type Other { available: Boolean }
             input Input { keep: String early: String @rollout }
@@ -128,21 +145,30 @@ class GeneratedGraphQLPayloadTest(unittest.TestCase):
               }
             }
         """
-        filtered = rollout_filter.payload({"query": query, "variables": {"filter": 1}})
+        filtered = rollout_filter.payload({"query": query, "variables": {"filter": 1}}, "query.stable")
         self.assertEqual([], validate(schema, parse(filtered["query"])))
         self.assertNotIn("$filter", filtered["query"])
         self.assertNotIn("alias", filtered["query"])
         self.assertIn("... on Other", filtered["query"])
         self.assertEqual({}, filtered["variables"])
         self.assertIsNone(rollout_filter.payload(
-            {"query": "{ early { flag } }", "variables": {}}
+            {"query": "{ early { flag } }", "variables": {}}, "query.early"
+        ))
+
+        nested = "{ alias: early { nested { get { flag nested { get { flag } } } } } }"
+        filtered = rollout_filter.payload({"query": nested, "variables": {}}, "query.early.nested.get")
+        expected = "{ alias: early { nested { get { flag } } } }"
+        self.assertEqual(parse(expected, no_location=True), parse(filtered["query"], no_location=True))
+        self.assertIsNone(rollout_filter.payload(
+            {"query": "{ early { nested { blocked { flag } } } }", "variables": {}},
+            "query.early.nested.blocked",
         ))
 
         mutation = "mutation Update($input: Input!) { update(input: $input) { flag } }"
         payload = {"query": mutation, "variables": {"input": {"keep": "a", "early": "b"}}}
         self.assertEqual(
             {"query": mutation, "variables": {"input": {"keep": "a"}}},
-            rollout_filter.payload(payload),
+            rollout_filter.payload(payload, "mutation.update"),
         )
 
     def test_account_arguments_are_rendered(self):

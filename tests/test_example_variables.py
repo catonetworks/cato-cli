@@ -41,7 +41,7 @@ class ExampleVariablesTest(unittest.TestCase):
                     name: value for name, value in variables.items()
                     if name in payload["variables"] or name in declared
                 }
-                exported = self.rollout_filter.payload({**payload, "variables": variables})
+                exported = self.rollout_filter.payload({**payload, "variables": variables}, path.stem)
                 self.assertEqual(payload["variables"], exported["variables"])
                 # Account context is injected by the CLI profile.
                 variables = {**payload["variables"], "accountID": "12345", "accountId": "12345"}

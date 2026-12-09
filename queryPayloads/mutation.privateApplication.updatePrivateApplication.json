@@ -1,0 +1,40 @@
+{
+    "operationName": "privateApplicationUpdatePrivateApplication",
+    "query": "mutation privateApplicationUpdatePrivateApplication($accountId: ID!, $updatePrivateApplicationInput: UpdatePrivateApplicationInput!) {\n  privateApplication(accountId: $accountId) {\n    updatePrivateApplication(input: $updatePrivateApplicationInput) {\n      application {\n        id\n        creationTime\n        name\n        description\n        internalAppAddress\n        probingEnabled\n        published\n        allowIcmpProtocol\n        publishedAppDomain {\n          id\n          creationTime\n          publishedAppDomain\n          catoIp\n          connectorGroupName\n        }\n        privateAppProbing {\n          id\n          type\n          interval\n          faultThresholdDown\n        }\n        protocolPorts {\n          port\n          portRange {\n            from\n            to\n          }\n          protocol\n        }\n        connectivityStatus\n      }\n    }\n  }\n}",
+    "variables": {
+        "updatePrivateApplicationInput": {
+            "allowIcmpProtocol": true,
+            "description": "string",
+            "id": "id",
+            "internalAppAddress": "host.example.com",
+            "name": "string",
+            "privateAppProbing": {
+                "faultThresholdDown": 1,
+                "id": "id",
+                "interval": 1,
+                "type": "string"
+            },
+            "probingEnabled": true,
+            "protocolPorts": [
+                {
+                    "port": [
+                        443
+                    ],
+                    "portRange": {
+                        "from": 443,
+                        "to": 443
+                    },
+                    "protocol": "ANY"
+                }
+            ],
+            "published": true,
+            "publishedAppDomain": {
+                "catoIp": "192.0.2.1",
+                "connectorGroupName": "string",
+                "creationTime": "2026-01-02T15:04:05Z",
+                "id": "id",
+                "publishedAppDomain": "string"
+            }
+        }
+    }
+}

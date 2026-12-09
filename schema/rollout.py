@@ -70,11 +70,13 @@ class RolloutFilter:
             for item in schema["types"] if item.get("inputFields")
         }
 
-    def selection(self, node, parent_type):
+    def selection(self, node, parent_type, namespace_path):
         if isinstance(node, FieldNode):
             name = node.name.value
-            if name in self.rollout_fields.get(parent_type, ()):
+            is_namespace = bool(namespace_path and name == namespace_path[0])
+            if not is_namespace and name in self.rollout_fields.get(parent_type, ()):
                 return None
+            namespace_path = namespace_path[1:] if is_namespace else ()
             if node.selection_set is None:
                 return node
             parent_type = self.output_types[parent_type][name]
@@ -84,7 +86,7 @@ class RolloutFilter:
         # The generator uses inline fragments and emits one operation per document.
         selections = []
         for child in node.selection_set.selections:
-            retained = self.selection(child, parent_type)
+            retained = self.selection(child, parent_type, namespace_path)
             if retained is not None:
                 selections.append(retained)
         if not selections:
@@ -109,10 +111,12 @@ class RolloutFilter:
                 result[name] = self.input_value(item, named_type(field["type"]))
         return result
 
-    def payload(self, payload):
+    def payload(self, payload, operation_name):
         document = parse(payload["query"])
         original = document.definitions[0]
-        operation = self.selection(original, self.roots[original.operation])
+        # Only the parent fields in the dotted operation path are namespaces.
+        namespace_path = operation_name.split(".")[1:-1]
+        operation = self.selection(original, self.roots[original.operation], namespace_path)
         if operation is None:
             return None
 
@@ -146,7 +150,7 @@ def filter_exports(introspection, rollout_fields):
     rollout_filter = RolloutFilter(introspection, rollout_fields)
     for json_path in sorted(Path("../queryPayloads").glob("*.json")):
         payload = json.loads(json_path.read_text(encoding="utf-8"))
-        filtered = rollout_filter.payload(payload)
+        filtered = rollout_filter.payload(payload, json_path.stem)
         if filtered is None:
             json_path.unlink()
             json_path.with_suffix(".txt").unlink()

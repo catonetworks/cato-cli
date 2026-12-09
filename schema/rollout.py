@@ -3,8 +3,8 @@
 import json
 from pathlib import Path
 
-from graphql import Visitor, parse, print_ast, visit
-from graphql.language import FieldNode, InlineFragmentNode, NameNode, OperationType
+from graphql import Visitor, parse, visit
+from graphql.language import FieldNode, InlineFragmentNode, OperationType
 
 
 def rollout_fields_from_sdl(sdl, introspection):
@@ -34,14 +34,26 @@ def named_type(type_ref):
     return type_ref["name"]
 
 
-def replace_node(node, **changes):
-    return type(node)(**{key: changes.get(key, getattr(node, key)) for key in node.keys})
+def apply_selection_edits(query, edits):
+    """Edit the original source so retained selections keep their formatting."""
+    for start, end, replacement in sorted(edits, reverse=True):
+        if not replacement:
+            line_start = query.rfind("\n", 0, start) + 1
+            line_end = query.find("\n", end)
+            if (line_end != -1 and not query[line_start:start].strip()
+                    and not query[end:line_end].strip()):
+                start, end = line_start, line_end + 1
+        query = query[:start] + replacement + query[end:]
+    return query
 
 
 class UsedVariables(Visitor):
     def __init__(self):
         super().__init__()
         self.names = set()
+
+    def enter_variable_definition(self, *_):
+        return self.SKIP
 
     def enter_variable(self, node, *_):
         self.names.add(node.name.value)
@@ -64,60 +76,66 @@ class RolloutFilter:
             for item in schema["types"] if item.get("fields")
         }
 
-    def selection(self, node, parent_type, operation_path):
+    def keep_selection(self, node, parent_type, operation_path, edits):
         on_operation_path = False
         if isinstance(node, FieldNode):
             name = node.name.value
             on_operation_path = bool(operation_path and name == operation_path[0])
             if not on_operation_path and name in self.rollout_fields.get(parent_type, ()):
-                return None
+                return False
             operation_path = operation_path[1:] if on_operation_path else ()
             if node.selection_set is None:
-                return node
+                return True
             parent_type = self.output_types[parent_type][name]
         elif isinstance(node, InlineFragmentNode) and node.type_condition:
             parent_type = node.type_condition.name.value
 
         # The generator uses inline fragments and emits one operation per document.
-        selections = []
-        for child in node.selection_set.selections:
-            retained = self.selection(child, parent_type, operation_path)
-            if retained is not None:
-                selections.append(retained)
-        if not selections:
+        children = node.selection_set.selections
+        removed = [
+            child for child in children if not self.keep_selection(child, parent_type, operation_path, edits)
+        ]
+        if len(removed) == len(children):
             if not on_operation_path:
-                return None
-            # A composite operation needs a selection even when every response field is filtered.
-            selections.append(FieldNode(name=NameNode(value="__typename")))
-        selections = tuple(selections)
-        if selections == node.selection_set.selections:
-            return node
-        selection_set = replace_node(node.selection_set, selections=selections)
-        return replace_node(node, selection_set=selection_set)
+                return False
+            # Replace the first removed field in place to preserve the operation's indentation.
+            first, *removed = removed
+            edits.append((first.loc.start, first.loc.end, "__typename"))
+        edits.extend((child.loc.start, child.loc.end, "") for child in removed)
+        return True
 
     def payload(self, payload, operation_name):
-        document = parse(payload["query"])
-        original = document.definitions[0]
+        query = payload["query"]
+        operation = parse(query).definitions[0]
         # The dotted filename identifies the namespace fields and the operation itself.
         operation_path = tuple(operation_name.split(".")[1:])
-        operation = self.selection(original, self.roots[original.operation], operation_path)
-        if operation is None:
+        edits = []
+        if not self.keep_selection(operation, self.roots[operation.operation], operation_path, edits):
             raise ValueError(f"No selections remain in {operation_name}")
+        if not edits:
+            return payload
 
-        query = payload["query"]
+        query = apply_selection_edits(query, edits)
+        operation = parse(query).definitions[0]
+        definitions = operation.variable_definitions or ()
+        used = UsedVariables()
+        visit(operation, used)
         variables = payload["variables"].copy()
-        if operation is not original:
-            used = UsedVariables()
-            visit(operation.selection_set, used)
-            kept_definitions = []
-            for definition in operation.variable_definitions or ():
-                name = definition.variable.name.value
-                if name in used.names:
-                    kept_definitions.append(definition)
-                else:
-                    variables.pop(name, None)
-            operation = replace_node(operation, variable_definitions=tuple(kept_definitions))
-            query = print_ast(operation)
+        kept = []
+        for definition in definitions:
+            name = definition.variable.name.value
+            if name in used.names:
+                kept.append(query[definition.loc.start:definition.loc.end])
+            else:
+                variables.pop(name, None)
+
+        if len(kept) != len(definitions):
+            first, last = definitions[0].loc, definitions[-1].loc
+            if kept:
+                query = query[:first.start] + " ".join(kept) + query[last.end:]
+            else:
+                opening, closing = first.start_token.prev, last.end_token.next
+                query = query[:opening.start].rstrip(" \t") + query[closing.end:]
 
         return {**payload, "query": query, "variables": variables}
 

@@ -88,6 +88,7 @@ class GeneratedGraphQLPayloadTest(unittest.TestCase):
         body = json.loads((ROOT / "queryPayloads" / f"{name}.json").read_text())
         self.assertIn("siteBandwidthLimit", generated_query(name))
         self.assertNotIn("siteBandwidthLimit", document)
+        self.assertIn("\t\t\tworkingHours {\n", document)
         self.assertEqual(document, body["query"])
 
         name = "mutation.site.updateSiteGeneralDetails"
@@ -156,10 +157,15 @@ class GeneratedGraphQLPayloadTest(unittest.TestCase):
         payload = {"query": "{ early { flag } }", "variables": {}}
         self.assertEqual(payload, rollout_filter.payload(payload, "query.early"))
 
-        nested = "{ alias: early { nested { get { flag nested { get { flag } } } } } }"
+        removed_line = "\t\t\t\tnested { get { flag } }\n"
+        nested = (
+            "{\n\talias: early {\n\t\tnested {\n\t\t\tget {\n\t\t\t\tflag\n"
+            + removed_line
+            + "\t\t\t}\n\t\t}\n\t}\n}"
+        )
         filtered = rollout_filter.payload({"query": nested, "variables": {}}, "query.early.nested.get")
-        expected = "{ alias: early { nested { get { flag } } } }"
-        self.assertEqual(parse(expected, no_location=True), parse(filtered["query"], no_location=True))
+        self.assertEqual(nested.replace(removed_line, ""), filtered["query"])
+        self.assertEqual([], validate(schema, parse(filtered["query"])))
         gated = "query Test($arg: Int) { early { nested { blocked { gated(arg: $arg) } } } }"
         filtered = rollout_filter.payload({"query": gated, "variables": {"arg": 1}},
                                           "query.early.nested.blocked")

@@ -16,7 +16,7 @@ from rollout import filter_exports
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--include-rollout", action="store_true",
-                        help="Include @rollout fields in exported GraphQL payloads")
+                        help="Include @rollout response fields in exported GraphQL payloads")
     args = parser.parse_args()
     os.chdir(ROOT / "schema")
     with open("introspection.json", encoding="utf-8") as handle:

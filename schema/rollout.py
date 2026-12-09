@@ -4,14 +4,13 @@ import json
 from pathlib import Path
 
 from graphql import Visitor, parse, print_ast, visit
-from graphql.language import FieldNode, InlineFragmentNode, OperationType
+from graphql.language import FieldNode, InlineFragmentNode, NameNode, OperationType
 
 
 def rollout_fields_from_sdl(sdl, introspection):
-    """Get applied directives for fields present in the introspection snapshot."""
+    """Get applied directives for output fields in the introspection snapshot."""
     fields_by_type = {
-        item["name"]: {field["name"] for field in
-                       (item.get("fields") or item.get("inputFields") or ())}
+        item["name"]: {field["name"] for field in item.get("fields") or ()}
         for item in introspection["data"]["__schema"]["types"]
     }
     rollout_fields = {}
@@ -19,7 +18,6 @@ def rollout_fields_from_sdl(sdl, introspection):
         if definition.kind not in {
             "object_type_definition", "object_type_extension",
             "interface_type_definition", "interface_type_extension",
-            "input_object_type_definition", "input_object_type_extension",
         }:
             continue
         name = definition.name.value
@@ -65,18 +63,15 @@ class RolloutFilter:
             item["name"]: {field["name"]: named_type(field["type"]) for field in item["fields"]}
             for item in schema["types"] if item.get("fields")
         }
-        self.input_fields = {
-            item["name"]: {field["name"]: field for field in item["inputFields"]}
-            for item in schema["types"] if item.get("inputFields")
-        }
 
-    def selection(self, node, parent_type, namespace_path):
+    def selection(self, node, parent_type, operation_path):
+        on_operation_path = False
         if isinstance(node, FieldNode):
             name = node.name.value
-            is_namespace = bool(namespace_path and name == namespace_path[0])
-            if not is_namespace and name in self.rollout_fields.get(parent_type, ()):
+            on_operation_path = bool(operation_path and name == operation_path[0])
+            if not on_operation_path and name in self.rollout_fields.get(parent_type, ()):
                 return None
-            namespace_path = namespace_path[1:] if is_namespace else ()
+            operation_path = operation_path[1:] if on_operation_path else ()
             if node.selection_set is None:
                 return node
             parent_type = self.output_types[parent_type][name]
@@ -86,39 +81,28 @@ class RolloutFilter:
         # The generator uses inline fragments and emits one operation per document.
         selections = []
         for child in node.selection_set.selections:
-            retained = self.selection(child, parent_type, namespace_path)
+            retained = self.selection(child, parent_type, operation_path)
             if retained is not None:
                 selections.append(retained)
         if not selections:
-            return None
+            if not on_operation_path:
+                return None
+            # A composite operation needs a selection even when every response field is filtered.
+            selections.append(FieldNode(name=NameNode(value="__typename")))
         selections = tuple(selections)
         if selections == node.selection_set.selections:
             return node
         selection_set = replace_node(node.selection_set, selections=selections)
         return replace_node(node, selection_set=selection_set)
 
-    def input_value(self, value, type_name):
-        if isinstance(value, list):
-            return [self.input_value(item, type_name) for item in value]
-        if not isinstance(value, dict) or type_name not in self.input_fields:
-            return value
-        fields = self.input_fields[type_name]
-        result = {}
-        for name, item in value.items():
-            field = fields[name]
-            required = field["type"]["kind"] == "NON_NULL" and field["defaultValue"] is None
-            if required or name not in self.rollout_fields.get(type_name, ()):
-                result[name] = self.input_value(item, named_type(field["type"]))
-        return result
-
     def payload(self, payload, operation_name):
         document = parse(payload["query"])
         original = document.definitions[0]
-        # Only the parent fields in the dotted operation path are namespaces.
-        namespace_path = operation_name.split(".")[1:-1]
-        operation = self.selection(original, self.roots[original.operation], namespace_path)
+        # The dotted filename identifies the namespace fields and the operation itself.
+        operation_path = tuple(operation_name.split(".")[1:])
+        operation = self.selection(original, self.roots[original.operation], operation_path)
         if operation is None:
-            return None
+            raise ValueError(f"No selections remain in {operation_name}")
 
         query = payload["query"]
         variables = payload["variables"].copy()
@@ -135,14 +119,6 @@ class RolloutFilter:
             operation = replace_node(operation, variable_definitions=tuple(kept_definitions))
             query = print_ast(operation)
 
-        for definition in operation.variable_definitions or ():
-            name = definition.variable.name.value
-            if name in variables:
-                type_node = definition.type
-                while type_node.kind != "named_type":
-                    type_node = type_node.type
-                variables[name] = self.input_value(variables[name], type_node.name.value)
-
         return {**payload, "query": query, "variables": variables}
 
 
@@ -151,10 +127,7 @@ def filter_exports(introspection, rollout_fields):
     for json_path in sorted(Path("../queryPayloads").glob("*.json")):
         payload = json.loads(json_path.read_text(encoding="utf-8"))
         filtered = rollout_filter.payload(payload, json_path.stem)
-        if filtered is None:
-            json_path.unlink()
-            json_path.with_suffix(".txt").unlink()
-        elif filtered != payload:
+        if filtered != payload:
             json_path.write_text(json.dumps(filtered, indent=4, sort_keys=True), encoding="utf-8")
             if filtered["query"] != payload["query"]:
                 json_path.with_suffix(".txt").write_text(filtered["query"], encoding="utf-8")

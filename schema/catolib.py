@@ -70,7 +70,7 @@ def initParser():
                       help="importSchema.py: regenerate GraphQL artifacts only, skipping the "
                            "geonames site-location DB rebuild (fast schema/exclusion refresh)")
     parser.add_option("--include-rollout", action="store_true", default=False,
-                      help="Include @rollout fields in exported GraphQL payloads")
+                      help="Include @rollout response fields in exported GraphQL payloads")
     (options, args) = parser.parse_args()
     
     # Get credentials from profile

@@ -15,16 +15,12 @@ from schema_utils import load_test_schema
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "schema"))
 import catolib
-from rollout import RolloutFilter
 
 
 class ExampleVariablesTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.schema = load_test_schema()
-        snapshot = json.loads((ROOT / "schema/introspection.json").read_text())
-        fields = json.loads((ROOT / "schema/rollout_fields.json").read_text())
-        cls.rollout_filter = RolloutFilter(snapshot, fields)
 
     def test_generated_examples_match_schema_and_checked_in_payloads(self):
         paths = sorted((ROOT / "queryPayloads").glob("*.json"))
@@ -41,8 +37,7 @@ class ExampleVariablesTest(unittest.TestCase):
                     name: value for name, value in variables.items()
                     if name in payload["variables"] or name in declared
                 }
-                exported = self.rollout_filter.payload({**payload, "variables": variables}, path.stem)
-                self.assertEqual(payload["variables"], exported["variables"])
+                self.assertEqual(payload["variables"], variables)
                 # Account context is injected by the CLI profile.
                 variables = {**payload["variables"], "accountID": "12345", "accountId": "12345"}
                 # Operations without variables may expose None in graphql-core 3.3.

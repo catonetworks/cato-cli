@@ -1,0 +1,52 @@
+{
+    "operationName": "customAppDataAddCustomApplication",
+    "query": "mutation customAppDataAddCustomApplication ( $accountId:ID! $addCustomApplicationInput:AddCustomApplicationInput!) {\n\tcustomAppData ( accountId:$accountId ) {\n\t\taddCustomApplication ( input:$addCustomApplicationInput  )  {\n\t\t\tcustomApplication {\n\t\t\t\tid\n\t\t\t\tname\n\t\t\t\tdescription\n\t\t\t\tcategory {\n\t\t\t\t\tid\n\t\t\t\t\tname\n\t\t\t\t}\n\t\t\t\tcriteria {\n\t\t\t\t\tprotocol\n\t\t\t\t\tport\n\t\t\t\t\tportRange {\n\t\t\t\t\t\tfrom\n\t\t\t\t\t\tto\n\t\t\t\t\t}\n\t\t\t\t\tdestination {\n\t\t\t\t\t\tdomain\n\t\t\t\t\t\tfqdn\n\t\t\t\t\t\tdestinationIp {\n\t\t\t\t\t\t\tip\n\t\t\t\t\t\t\tsubnet\n\t\t\t\t\t\t\tipRange {\n\t\t\t\t\t\t\t\tfrom\n\t\t\t\t\t\t\t\tto\n\t\t\t\t\t\t\t}\n\t\t\t\t\t\t}\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t}\t\n}",
+    "variables": {
+        "addCustomApplicationInput": {
+            "category": [
+                {
+                    "by": "ID",
+                    "input": "string"
+                }
+            ],
+            "criteria": [
+                {
+                    "destination": {
+                        "destinationIp": {
+                            "ip": [
+                                "192.0.2.1"
+                            ],
+                            "ipRange": [
+                                {
+                                    "from": "192.0.2.1",
+                                    "to": "192.0.2.1"
+                                }
+                            ],
+                            "subnet": [
+                                "192.0.2.0/24"
+                            ]
+                        },
+                        "domain": [
+                            "internal.example.com"
+                        ],
+                        "fqdn": [
+                            "host.example.com"
+                        ]
+                    },
+                    "port": [
+                        443
+                    ],
+                    "portRange": [
+                        {
+                            "from": 443,
+                            "to": 443
+                        }
+                    ],
+                    "protocol": "ANY"
+                }
+            ],
+            "description": "string",
+            "name": "string"
+        }
+    }
+}

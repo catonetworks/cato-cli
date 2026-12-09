@@ -1,0 +1,20 @@
+mutation networkConfigDnsCreateServerSet ( $accountId:ID! $networkConfigDnsCreateServerSetInput:NetworkConfigDnsCreateServerSetInput!) {
+	networkConfig ( accountId:$accountId ) {
+		dns {
+			createServerSet ( input:$networkConfigDnsCreateServerSetInput   ) {
+				dnsServerSet {
+					id
+					name
+					server
+					audit {
+						updatedTime
+						updatedBy {
+							id
+							name
+						}
+					}
+				}
+			}
+		}
+	}	
+}

@@ -91,14 +91,15 @@ class GeneratedGraphQLPayloadTest(unittest.TestCase):
         self.assertEqual(document, body["query"])
 
         name = "mutation.site.updateSiteGeneralDetails"
-        model = json.loads((ROOT / "models" / f"{name}.json").read_text())
         body = json.loads((ROOT / "queryPayloads" / f"{name}.json").read_text())
-        self.assertIn("siteBandwidthLimit", model["variablesPayload"]["updateSiteGeneralDetailsInput"])
-        self.assertNotIn("siteBandwidthLimit", body["variables"]["updateSiteGeneralDetailsInput"])
+        self.assertIn("siteBandwidthLimit", body["variables"]["updateSiteGeneralDetailsInput"])
 
+    def test_every_operation_has_both_export_files(self):
+        operations = {path.stem for path in (ROOT / "models").glob("*.json")}
+        self.assertTrue(operations)
         for suffix in ("json", "txt"):
-            self.assertFalse((ROOT / "queryPayloads" / f"query.site.wifiSsidList.{suffix}").exists())
-            self.assertFalse((ROOT / "queryPayloads" / f"mutation.site.createWifiSsid.{suffix}").exists())
+            exports = {path.stem for path in (ROOT / "queryPayloads").glob(f"*.{suffix}")}
+            self.assertEqual(operations, exports)
 
     def test_ztna_connector_exports_keep_the_rollout_namespace(self):
         for name in (
@@ -124,7 +125,8 @@ class GeneratedGraphQLPayloadTest(unittest.TestCase):
             type Stable { flag: Boolean variant: Variant nested: Nested @rollout }
             union Variant = Early | Other
             type Early { flag(filter: Int): Boolean nested: Nested @rollout }
-            type Nested { get: Stable blocked: Stable @rollout }
+            type Nested { get: Stable blocked: GatedPayload @rollout }
+            type GatedPayload { gated(arg: Int): Boolean @rollout }
             extend type Early { available: Boolean @rollout }
             type Other { available: Boolean }
             input Input { keep: String early: String @rollout }
@@ -151,25 +153,25 @@ class GeneratedGraphQLPayloadTest(unittest.TestCase):
         self.assertNotIn("alias", filtered["query"])
         self.assertIn("... on Other", filtered["query"])
         self.assertEqual({}, filtered["variables"])
-        self.assertIsNone(rollout_filter.payload(
-            {"query": "{ early { flag } }", "variables": {}}, "query.early"
-        ))
+        payload = {"query": "{ early { flag } }", "variables": {}}
+        self.assertEqual(payload, rollout_filter.payload(payload, "query.early"))
 
         nested = "{ alias: early { nested { get { flag nested { get { flag } } } } } }"
         filtered = rollout_filter.payload({"query": nested, "variables": {}}, "query.early.nested.get")
         expected = "{ alias: early { nested { get { flag } } } }"
         self.assertEqual(parse(expected, no_location=True), parse(filtered["query"], no_location=True))
-        self.assertIsNone(rollout_filter.payload(
-            {"query": "{ early { nested { blocked { flag } } } }", "variables": {}},
-            "query.early.nested.blocked",
-        ))
+        gated = "query Test($arg: Int) { early { nested { blocked { gated(arg: $arg) } } } }"
+        filtered = rollout_filter.payload({"query": gated, "variables": {"arg": 1}},
+                                          "query.early.nested.blocked")
+        expected = "query Test { early { nested { blocked { __typename } } } }"
+        self.assertEqual(parse(expected, no_location=True), parse(filtered["query"], no_location=True))
+        self.assertEqual([], validate(schema, parse(filtered["query"])))
+        self.assertEqual({}, filtered["variables"])
 
         mutation = "mutation Update($input: Input!) { update(input: $input) { flag } }"
         payload = {"query": mutation, "variables": {"input": {"keep": "a", "early": "b"}}}
-        self.assertEqual(
-            {"query": mutation, "variables": {"input": {"keep": "a"}}},
-            rollout_filter.payload(payload, "mutation.update"),
-        )
+        self.assertEqual(payload, rollout_filter.payload(payload, "mutation.update"))
+        self.assertNotIn("Input", fields)
 
     def test_account_arguments_are_rendered(self):
         remove_account = generated_query("mutation.accountManagement.removeAccount")

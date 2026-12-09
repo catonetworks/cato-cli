@@ -1,0 +1,23 @@
+query networkConfigDnsServerSetList ( $accountId:ID! $networkConfigDnsServerSetListInput:NetworkConfigDnsServerSetListInput!) {
+	networkConfig ( accountId:$accountId ) {
+		dns {
+			serverSetList ( input:$networkConfigDnsServerSetListInput   ) {
+				items {
+					id
+					name
+					server
+					audit {
+						updatedTime
+						updatedBy {
+							id
+							name
+						}
+					}
+				}
+				paging {
+					total
+				}
+			}
+		}
+	}	
+}

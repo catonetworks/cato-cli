@@ -3,7 +3,7 @@ import sys
 import unittest
 from pathlib import Path
 
-from graphql import parse, validate
+from graphql import build_schema, introspection_from_schema, parse, validate
 from schema_utils import load_test_schema
 
 
@@ -12,6 +12,7 @@ sys.path.insert(0, str(ROOT / "schema"))
 sys.path.insert(0, str(ROOT))
 
 import catolib
+from rollout import RolloutFilter, rollout_fields_from_sdl
 from catocli.Utils.graphql_utils import generateGraphqlPayload, renderArgsAndFields
 
 
@@ -80,6 +81,119 @@ class GeneratedGraphQLPayloadTest(unittest.TestCase):
             )
 
         self.assertEqual([], failures, "\n" + "\n".join(failures))
+
+    def test_rollout_selections_are_omitted_from_checked_in_exports(self):
+        name = "query.site.siteGeneralDetails"
+        document = (ROOT / "queryPayloads" / f"{name}.txt").read_text()
+        body = json.loads((ROOT / "queryPayloads" / f"{name}.json").read_text())
+        self.assertIn("siteBandwidthLimit", generated_query(name))
+        self.assertNotIn("siteBandwidthLimit", document)
+        self.assertIn("\t\t\tworkingHours {\n", document)
+        self.assertEqual(document, body["query"])
+
+        name = "mutation.site.updateSiteGeneralDetails"
+        body = json.loads((ROOT / "queryPayloads" / f"{name}.json").read_text())
+        self.assertIn("siteBandwidthLimit", body["variables"]["updateSiteGeneralDetailsInput"])
+
+    def test_every_operation_has_both_export_files(self):
+        operations = {path.stem for path in (ROOT / "models").glob("*.json")}
+        self.assertTrue(operations)
+        for suffix in ("json", "txt"):
+            exports = {path.stem for path in (ROOT / "queryPayloads").glob(f"*.{suffix}")}
+            self.assertEqual(operations, exports)
+
+    def test_ztna_connector_exports_keep_the_rollout_namespace(self):
+        for name in (
+            "query.ztnaAppConnector.ztnaAppConnector",
+            "mutation.ztnaAppConnector.addZtnaAppConnector",
+        ):
+            with self.subTest(operation=name):
+                document = (ROOT / "queryPayloads" / f"{name}.txt").read_text()
+                body = json.loads((ROOT / "queryPayloads" / f"{name}.json").read_text())
+                self.assertIn("lanInterface", generated_query(name))
+                self.assertEqual(document, body["query"])
+                self.assertEqual(
+                    "ztnaAppConnector",
+                    parse(document).definitions[0].selection_set.selections[0].name.value,
+                )
+                self.assertNotIn("lanInterface", document)
+
+    def test_rollout_filter_respects_parent_types_and_prunes_empty_selections(self):
+        sdl = """
+            directive @rollout on FIELD_DEFINITION | INPUT_FIELD_DEFINITION
+            type Query { stable: Stable early: Early @rollout }
+            type Mutation { update(input: Input!): Stable }
+            type Stable { flag: Boolean variant: Variant nested: Nested @rollout }
+            union Variant = Early | Other
+            type Early { flag(filter: Int): Boolean nested: Nested @rollout }
+            type Nested { get: Stable blocked: GatedPayload @rollout }
+            type GatedPayload { gated(arg: Int): Boolean @rollout }
+            extend type Early { available: Boolean @rollout }
+            type Other { available: Boolean }
+            input Input { keep: String early: String @rollout }
+        """
+        schema = build_schema(sdl)
+        snapshot = {"data": introspection_from_schema(schema)}
+        fields = rollout_fields_from_sdl(sdl, snapshot)
+        rollout_filter = RolloutFilter(snapshot, fields)
+        query = """
+            query Test($filter: Int) {
+              early { flag(filter: $filter) }
+              stable {
+                flag
+                variant {
+                  ... on Early { alias: available }
+                  ... on Other { available }
+                }
+              }
+            }
+        """
+        filtered = rollout_filter.payload({"query": query, "variables": {"filter": 1}}, "query.stable")
+        self.assertEqual([], validate(schema, parse(filtered["query"])))
+        self.assertNotIn("$filter", filtered["query"])
+        self.assertNotIn("alias", filtered["query"])
+        self.assertIn("... on Other", filtered["query"])
+        self.assertEqual({}, filtered["variables"])
+        payload = {"query": "{ early { flag } }", "variables": {}}
+        self.assertEqual(payload, rollout_filter.payload(payload, "query.early"))
+
+        removed_line = "\t\t\t\tnested { get { flag } }\n"
+        nested = (
+            "{\n\talias: early {\n\t\tnested {\n\t\t\tget {\n\t\t\t\tflag\n"
+            + removed_line
+            + "\t\t\t}\n\t\t}\n\t}\n}"
+        )
+        filtered = rollout_filter.payload({"query": nested, "variables": {}}, "query.early.nested.get")
+        self.assertEqual(nested.replace(removed_line, ""), filtered["query"])
+        self.assertEqual([], validate(schema, parse(filtered["query"])))
+        gated = "query Test($arg: Int) { early { nested { blocked { gated(arg: $arg) } } } }"
+        filtered = rollout_filter.payload({"query": gated, "variables": {"arg": 1}},
+                                          "query.early.nested.blocked")
+        expected = "query Test { early { nested { blocked { __typename } } } }"
+        self.assertEqual(parse(expected, no_location=True), parse(filtered["query"], no_location=True))
+        self.assertEqual([], validate(schema, parse(filtered["query"])))
+        self.assertEqual({}, filtered["variables"])
+
+        mutation = "mutation Update($input: Input!) { update(input: $input) { flag } }"
+        payload = {"query": mutation, "variables": {"input": {"keep": "a", "early": "b"}}}
+        self.assertEqual(payload, rollout_filter.payload(payload, "mutation.update"))
+        self.assertNotIn("Input", fields)
+
+    def test_policy_generation_retains_section_ownership(self):
+        name = "query.policy.internetFirewall.policy"
+        query = generated_query(name)
+        self.assertEqual(2, query.count("subPolicyId"))
+        self.assertEqual([], validate(self.schema, parse(query)))
+        for suffix in ("json", "txt"):
+            path = ROOT / "queryPayloads" / f"{name}.{suffix}"
+            exported = json.loads(path.read_text())["query"] if suffix == "json" else path.read_text()
+            self.assertEqual(2, exported.count("subPolicyId"))
+
+    def test_copilot_keeps_supported_response_fields(self):
+        query = generated_query("query.copilot")
+        self.assertNotIn("getAccountAgentScope", query)
+        self.assertIn("aiAgentMode", query)
+        self.assertEqual([], validate(self.schema, parse(query)))
 
     def test_account_arguments_are_rendered(self):
         remove_account = generated_query("mutation.accountManagement.removeAccount")

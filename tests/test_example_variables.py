@@ -30,10 +30,16 @@ class ExampleVariablesTest(unittest.TestCase):
                 payload = json.loads(path.read_text())
                 model = json.loads((ROOT / "models" / path.name).read_text())
                 variables = catolib.generateExampleVariables(model)
+                definitions = parse(payload["query"]).definitions[0].variable_definitions or ()
+                # Rollout-only selections can remove declarations from the exported document.
+                declared = {definition.variable.name.value for definition in definitions}
+                variables = {
+                    name: value for name, value in variables.items()
+                    if name in payload["variables"] or name in declared
+                }
                 self.assertEqual(payload["variables"], variables)
                 # Account context is injected by the CLI profile.
-                variables.update(accountID="12345", accountId="12345")
-                definitions = parse(payload["query"]).definitions[0].variable_definitions
+                variables = {**payload["variables"], "accountID": "12345", "accountId": "12345"}
                 # Operations without variables may expose None in graphql-core 3.3.
                 result = get_variable_values(self.schema, definitions or (), variables)
                 # graphql-core 3.3 wraps successful coercion in VariableValues;

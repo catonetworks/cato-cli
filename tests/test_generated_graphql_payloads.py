@@ -179,6 +179,22 @@ class GeneratedGraphQLPayloadTest(unittest.TestCase):
         self.assertEqual(payload, rollout_filter.payload(payload, "mutation.update"))
         self.assertNotIn("Input", fields)
 
+    def test_policy_generation_retains_section_ownership(self):
+        name = "query.policy.internetFirewall.policy"
+        query = generated_query(name)
+        self.assertEqual(2, query.count("subPolicyId"))
+        self.assertEqual([], validate(self.schema, parse(query)))
+        for suffix in ("json", "txt"):
+            path = ROOT / "queryPayloads" / f"{name}.{suffix}"
+            exported = json.loads(path.read_text())["query"] if suffix == "json" else path.read_text()
+            self.assertEqual(2, exported.count("subPolicyId"))
+
+    def test_copilot_keeps_supported_response_fields(self):
+        query = generated_query("query.copilot")
+        self.assertNotIn("getAccountAgentScope", query)
+        self.assertIn("aiAgentMode", query)
+        self.assertEqual([], validate(self.schema, parse(query)))
+
     def test_account_arguments_are_rendered(self):
         remove_account = generated_query("mutation.accountManagement.removeAccount")
         account_snapshot = generated_query("query.accountSnapshot")

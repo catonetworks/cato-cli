@@ -46,6 +46,7 @@ PROJECT_ROOT = Path(__file__).parent.parent.absolute()
 TESTS_DIR = Path(__file__).parent.absolute()
 PYTHON_CMD = "python3" if sys.platform != "win32" else "python"
 REGRESSION_TEST_FILES = (
+    "test_export_sites_roundtrip.py",
     "test_generated_graphql_payloads.py",
     "test_example_variables.py",
     "test_generator_regressions.py",

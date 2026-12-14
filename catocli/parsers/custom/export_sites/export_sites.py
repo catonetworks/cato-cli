@@ -5,6 +5,7 @@ import traceback
 import sys
 import ipaddress
 import unicodedata
+from contextlib import closing
 import csv
 import shutil
 from datetime import datetime
@@ -27,7 +28,6 @@ def ascii_fold_city(name):
     return folded or name
 
 
-_LOC_DB_CONN = None
 _CITY_CACHE = {}
 
 
@@ -39,7 +39,6 @@ def resolve_canonical_city(raw_city, country_code, state_code):
     accented ones, so match on country(+state) with accent-insensitive comparison and return
     the DB's canonical city. Falls back to the raw value if there's no match or the DB is
     unavailable. Uses the same local siteLocation.db that `catocli query siteLocation` reads."""
-    global _LOC_DB_CONN
     if not raw_city:
         return raw_city
     key = (raw_city, country_code, state_code)
@@ -48,12 +47,10 @@ def resolve_canonical_city(raw_city, country_code, state_code):
     result = raw_city
     try:
         import sqlite3
-        if _LOC_DB_CONN is None:
-            db_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'query_siteLocation', 'siteLocation.db')
-            _LOC_DB_CONN = sqlite3.connect(db_path)
+        db_path = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', 'query_siteLocation', 'siteLocation.db'))
         folded = ascii_fold_city(raw_city).strip().lower()
-        cur = _LOC_DB_CONN.cursor()
-        rows = cur.execute("SELECT city, stateCode FROM locations WHERE countryCode=?", (country_code,)).fetchall() if country_code else []
+        with closing(sqlite3.connect("file:" + db_path + "?mode=ro", uri=True)) as connection:
+            rows = connection.execute("SELECT city, stateCode FROM locations WHERE countryCode=?", (country_code,)).fetchall() if country_code else []
         matches = [(c, sc) for (c, sc) in rows if ascii_fold_city(c or "").strip().lower() == folded]
         if matches:
             # Prefer a state match, but the snapshot's state-code scheme (e.g. IN-TG) can differ
@@ -718,10 +715,11 @@ def export_socket_site_to_json(args, configuration, bucket=None):
                     # The site's native range is identified by its API type/name (+ matching
                     # subnet), NOT by an interface-name match -- the native_range base often has
                     # no interface_name, so an interface match would miss it and local_ip is lost.
-                    is_native_range = (api_range_type == "Native" or range_name == "Native Range") and nr_subnet == site_native_range.get("subnet")
+                    is_native_range = (api_range_type == "Native" or range_name == "Native Range") and (not site_native_range.get("subnet") or nr_subnet == site_native_range["subnet"])
 
                     if is_native_range:
                         # Native range - populate the site_native_range object
+                        site_native_range['subnet'] = nr_subnet
                         site_native_range['range_name'] = range_name
                         site_native_range['range_id'] = range_id
                         site_native_range['vlan'] = nr_vlan
@@ -1290,14 +1288,17 @@ def get_processed_site_data(args, configuration):
                 # The site's native range is identified by its API type/name (+ matching subnet),
                 # NOT by an interface-name match -- the native_range base often has no interface_name,
                 # so an interface match would miss it and local_ip is lost.
-                is_native_range = (api_range_type == "Native" or range_name == "Native Range") and nr_subnet == site_native_range.get("subnet")
+                is_native_range = (api_range_type == "Native" or range_name == "Native Range") and (not site_native_range.get("subnet") or nr_subnet == site_native_range["subnet"])
 
                 if is_native_range:
                     # Native range - populate the site_native_range object (native IP coalesce only)
+                    site_native_range['subnet'] = nr_subnet
                     site_native_range['range_name'] = range_name
                     site_native_range['range_id'] = range_id
                     site_native_range['vlan'] = nr_vlan
                     site_native_range['mdns_reflector'] = nr_mdns_reflector
+                    site_native_range['gateway'] = nr_gateway
+                    site_native_range['internet_only'] = nr_internet_only
                     site_native_range['range_type'] = nr_range_type
                     site_native_range['translated_subnet'] = nr_translated_subnet
                     site_native_range['local_ip'] = nr_native_local_ip
@@ -2012,7 +2013,6 @@ def getNetworkRangeList(args, configuration, account_id, site_id):
                         localIp
                         primaryManagementIp
                         secondaryManagementIp
-                        azureFloatingIp
                         mdnsReflector
                         name
                         networkRangeId

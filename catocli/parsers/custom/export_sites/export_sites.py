@@ -4,6 +4,8 @@ import re
 import traceback
 import sys
 import ipaddress
+import unicodedata
+from contextlib import closing
 import csv
 import shutil
 from datetime import datetime
@@ -13,6 +15,52 @@ from ..customLib import writeDataToFile, makeCall, getAccountID, clean_csv_file
 from ....Utils.cliutils import load_cli_settings
 from ...utils.export_utils import parse_names_arg, filter_items_by_name, merge_items_into_file
 from ...utils.export_utils import format_export_filename_template
+
+
+def ascii_fold_city(name):
+    """The siteAddSocketSite API's city lookup uses the canonical ASCII spelling, but the
+    snapshot returns localized/diacritic forms (e.g. "Hyderabad" comes back as "Hyderābād",
+    "San Luis Potosi" as "San Luis Potosí"). Normalize to ASCII so the create API accepts
+    the city. Returns the name unchanged if it is None/empty or folds to empty."""
+    if not name:
+        return name
+    folded = unicodedata.normalize("NFKD", name).encode("ascii", "ignore").decode("ascii")
+    return folded or name
+
+
+_CITY_CACHE = {}
+
+
+def resolve_canonical_city(raw_city, country_code, state_code):
+    """Resolve a site's city to the canonical spelling in Cato's bundled location DB -- the
+    exact form siteAddSocketSite / updateSiteGeneralDetails accept. The snapshot returns
+    localized/diacritic variants that don't always match: 'Hyderabad' is stored ASCII, but
+    'San Luis Potosi' is stored accented as 'San Luis Potosí'. Blanket ASCII-folding breaks the
+    accented ones, so match on country(+state) with accent-insensitive comparison and return
+    the DB's canonical city. Falls back to the raw value if there's no match or the DB is
+    unavailable. Uses the same local siteLocation.db that `catocli query siteLocation` reads."""
+    if not raw_city:
+        return raw_city
+    key = (raw_city, country_code, state_code)
+    if key in _CITY_CACHE:
+        return _CITY_CACHE[key]
+    result = raw_city
+    try:
+        import sqlite3
+        db_path = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', 'query_siteLocation', 'siteLocation.db'))
+        folded = ascii_fold_city(raw_city).strip().lower()
+        with closing(sqlite3.connect("file:" + db_path + "?mode=ro", uri=True)) as connection:
+            rows = connection.execute("SELECT city, stateCode FROM locations WHERE countryCode=?", (country_code,)).fetchall() if country_code else []
+        matches = [(c, sc) for (c, sc) in rows if ascii_fold_city(c or "").strip().lower() == folded]
+        if matches:
+            # Prefer a state match, but the snapshot's state-code scheme (e.g. IN-TG) can differ
+            # from the DB's (IN-40) for the same state, so fall back to any city match in the country.
+            exact = [c for (c, sc) in matches if sc == state_code]
+            result = exact[0] if exact else matches[0][0]
+    except Exception:
+        result = raw_city
+    _CITY_CACHE[key] = result
+    return result
 
 
 def strip_socket_site_ids(data):
@@ -599,14 +647,38 @@ def export_socket_site_to_json(args, configuration, bucket=None):
                         range_name = range_name.split(" \\ ").pop()
 
                     nr_subnet = nr_item.get('subnet', None)
+                    # A single-host routed range (e.g. a route-server peer) is returned as a bare IP;
+                    # the provider requires CIDR, so normalize "x.x.x.x" -> "x.x.x.x/32".
+                    if nr_subnet and "/" not in nr_subnet:
+                        nr_subnet = nr_subnet + "/32"
                     nr_vlan = nr_item.get('vlan', None)
                     nr_mdns_reflector = nr_item.get('mdnsReflector', False)
                     nr_internet_only = nr_item.get('internetOnly', False)
                     nr_translated_subnet = nr_item.get('translatedSubnet', None)
+                    # A translated subnet equal to the real subnet is identity NAT (no translation).
+                    # The read API returns the subnet itself as translatedSubnet for no-NAT ranges, but
+                    # re-sending it on create fails "Real IP range and translated IP range must have the
+                    # exact same subnet size" when the API compares it against a differently-sized range
+                    # (e.g. a /24 VLAN interface vs the /23 native range), and is a rejected no-op on
+                    # tenants without Static Range Translation. Null identity translations so the provider
+                    # omits translatedSubnet entirely for no-NAT ranges. Mirrors the guard in 1-configs.tf.
+                    if nr_translated_subnet:
+                        _nr_t_norm = nr_translated_subnet if "/" in nr_translated_subnet else nr_translated_subnet + "/32"
+                        if _nr_t_norm == nr_subnet:
+                            nr_translated_subnet = None
 
-                    # Direct field mapping from networkRangeList API (no more gateway workaround!)
-                    nr_local_ip = nr_item.get('localIp', None)
+                    # Non-native ranges use their OWN localIp (null for routed ranges).
+                    nr_local_ip = nr_item.get('localIp')
+                    # Native range ONLY: when localIp is null (HA/cloud) the socket's IP is exposed
+                    # as a management / Azure floating IP. Mirrors the provider (localIp ?? primaryManagementIp).
+                    # Must NOT be applied to non-native ranges -- it would place the native IP outside
+                    # their subnet ("Local IP X is not within the Network Range").
+                    nr_native_local_ip = nr_local_ip or nr_item.get('primaryManagementIp') or nr_item.get('secondaryManagementIp') or nr_item.get('azureFloatingIp')
                     nr_gateway = nr_item.get('gateway', None)
+                    # "254.254.254.254" is the API's sentinel for an Automatic gateway; emit null so the
+                    # provider omits it and the API auto-assigns (sending it fails "Gateway must be within Native Range").
+                    if nr_gateway == "254.254.254.254":
+                        nr_gateway = None
 
                     # Map rangeType from API to export format
                     api_range_type = nr_item.get('rangeType', "")
@@ -614,7 +686,9 @@ def export_socket_site_to_json(args, configuration, bucket=None):
                         nr_range_type = "Routed"
                     elif api_range_type == "Direct":
                         nr_range_type = "Direct"
-                    else:  # "Native" or "VLAN"
+                    elif api_range_type in ("Native", "SecondaryNative"):
+                        nr_range_type = api_range_type  # pass native range types through (not VLAN)
+                    else:  # "VLAN" / unknown
                         nr_range_type = "VLAN"
 
                     # DHCP settings from nested object
@@ -630,58 +704,63 @@ def export_socket_site_to_json(args, configuration, bucket=None):
                     # Map relay group ID to name using the lookup
                     nr_relay_group_name = dhcp_relay_groups.get(nr_relay_group_id) if nr_relay_group_id else None
 
-                    # For Routed/Direct, dhcp_type should be None in export
+                    # For Routed/Direct, dhcp_type and vlan are not allowed by the provider
                     if nr_range_type in ("Routed", "Direct"):
                         nr_dhcp_type = None
+                        nr_vlan = None
 
                     # Get interface name from the range_to_interface mapping (from siteRange entityLookup)
                     nr_interface_name = range_to_interface.get(range_id, "")
 
-                    # Check if this is on the native range's interface
-                    if site_native_range.get("interface_name", "") == nr_interface_name:
-                        if range_name != "Native Range" and api_range_type != "Native":
-                            # Non-native range on the default interface
-                            nr_lan_interface_entry = next((lan_nic for lan_nic in nr_site_entry["lan_interfaces"] if 'default_lan' in lan_nic and lan_nic['default_lan']), None)
-                            if nr_lan_interface_entry:
-                                cur_range = {
-                                    'id': range_id,
-                                    'name': range_name,
-                                    'subnet': nr_subnet,
-                                    'vlan': nr_vlan,
-                                    'mdns_reflector': nr_mdns_reflector,
-                                    'gateway': nr_gateway,
-                                    'range_type': nr_range_type,
-                                    'translated_subnet': nr_translated_subnet,
-                                    'internet_only': nr_internet_only,
-                                    'local_ip': nr_local_ip,
-                                    'interface_index': site_native_range.get('index', ''),
-                                    'dhcp_settings': {
-                                        'dhcp_type': nr_dhcp_type,
-                                        'ip_range': nr_ip_range,
-                                        'relay_group_id': None,
-                                        'relay_group_name': nr_relay_group_name,
-                                        'dhcp_microsegmentation': nr_dhcp_microsegmentation if nr_dhcp_microsegmentation else None
-                                    }
+                    # The site's native range is identified by its API type/name (+ matching
+                    # subnet), NOT by an interface-name match -- the native_range base often has
+                    # no interface_name, so an interface match would miss it and local_ip is lost.
+                    is_native_range = (api_range_type == "Native" or range_name == "Native Range") and (not site_native_range.get("subnet") or nr_subnet == site_native_range["subnet"])
+
+                    if is_native_range:
+                        # Native range - populate the site_native_range object
+                        site_native_range['subnet'] = nr_subnet
+                        site_native_range['range_name'] = range_name
+                        site_native_range['range_id'] = range_id
+                        site_native_range['vlan'] = nr_vlan
+                        site_native_range['mdns_reflector'] = nr_mdns_reflector
+                        site_native_range['gateway'] = nr_gateway
+                        site_native_range['range_type'] = nr_range_type
+                        site_native_range['translated_subnet'] = nr_translated_subnet
+                        site_native_range['internet_only'] = nr_internet_only
+                        site_native_range['local_ip'] = nr_native_local_ip
+                        site_native_range['dhcp_settings'] = {
+                            'dhcp_type': nr_dhcp_type,
+                            'ip_range': nr_ip_range,
+                            'relay_group_id': None,
+                            'relay_group_name': nr_relay_group_name,
+                            'dhcp_microsegmentation': nr_dhcp_microsegmentation if nr_dhcp_microsegmentation else None
+                        }
+                    elif site_native_range.get("interface_name", "") == nr_interface_name:
+                        # Non-native range on the default interface
+                        nr_lan_interface_entry = next((lan_nic for lan_nic in nr_site_entry["lan_interfaces"] if 'default_lan' in lan_nic and lan_nic['default_lan']), None)
+                        if nr_lan_interface_entry:
+                            cur_range = {
+                                'id': range_id,
+                                'name': range_name,
+                                'subnet': nr_subnet,
+                                'vlan': nr_vlan,
+                                'mdns_reflector': nr_mdns_reflector,
+                                'gateway': nr_gateway,
+                                'range_type': nr_range_type,
+                                'translated_subnet': nr_translated_subnet,
+                                'internet_only': nr_internet_only,
+                                'local_ip': nr_local_ip,
+                                'interface_index': site_native_range.get('index', ''),
+                                'dhcp_settings': {
+                                    'dhcp_type': nr_dhcp_type,
+                                    'ip_range': nr_ip_range,
+                                    'relay_group_id': None,
+                                    'relay_group_name': nr_relay_group_name,
+                                    'dhcp_microsegmentation': nr_dhcp_microsegmentation if nr_dhcp_microsegmentation else None
                                 }
-                                nr_lan_interface_entry["network_ranges"].append(cur_range)
-                        else:
-                            # Native range - populate the site_native_range object
-                            site_native_range['range_name'] = range_name
-                            site_native_range['range_id'] = range_id
-                            site_native_range['vlan'] = nr_vlan
-                            site_native_range['mdns_reflector'] = nr_mdns_reflector
-                            site_native_range['gateway'] = nr_gateway
-                            site_native_range['range_type'] = nr_range_type
-                            site_native_range['translated_subnet'] = nr_translated_subnet
-                            site_native_range['internet_only'] = nr_internet_only
-                            site_native_range['local_ip'] = nr_local_ip
-                            site_native_range['dhcp_settings'] = {
-                                'dhcp_type': nr_dhcp_type,
-                                'ip_range': nr_ip_range,
-                                'relay_group_id': None,
-                                'relay_group_name': nr_relay_group_name,
-                                'dhcp_microsegmentation': nr_dhcp_microsegmentation if nr_dhcp_microsegmentation else None
                             }
+                            nr_lan_interface_entry["network_ranges"].append(cur_range)
                     else:
                         # Range on a non-default interface - match by interface name
                         nr_lan_interface_entry = next((lan_nic for lan_nic in nr_site_entry["lan_interfaces"] if ('default_lan' not in lan_nic or not lan_nic['default_lan']) and lan_nic.get('name') == nr_interface_name), None)
@@ -1139,14 +1218,35 @@ def get_processed_site_data(args, configuration):
                     range_name = range_name.split(" \\ ").pop()
 
                 nr_subnet = nr_item.get('subnet', None)
+                # Single-host routed range (e.g. route-server peer) comes back as a bare IP;
+                # the provider requires CIDR, so normalize "x.x.x.x" -> "x.x.x.x/32".
+                if nr_subnet and "/" not in nr_subnet:
+                    nr_subnet = nr_subnet + "/32"
                 nr_vlan = nr_item.get('vlan', None)
                 nr_mdns_reflector = nr_item.get('mdnsReflector', False)
                 nr_internet_only = nr_item.get('internetOnly', False)
                 nr_translated_subnet = nr_item.get('translatedSubnet', None)
+                # Identity NAT (translated == real subnet) is a no-op the read API returns for no-NAT
+                # ranges; re-sending it on create fails "Real IP range and translated IP range must have
+                # the exact same subnet size" (compared against a differently-sized range) and is rejected
+                # on tenants without Static Range Translation. Null it so translatedSubnet is omitted.
+                # Mirrors the guard in 1-configs.tf and the JSON export path above.
+                if nr_translated_subnet:
+                    _nr_t_norm = nr_translated_subnet if "/" in nr_translated_subnet else nr_translated_subnet + "/32"
+                    if _nr_t_norm == nr_subnet:
+                        nr_translated_subnet = None
 
-                # Direct field mapping from networkRangeList API (no more gateway workaround!)
-                nr_local_ip = nr_item.get('localIp', None)
+                # Non-native ranges use their OWN localIp (null for routed ranges).
+                nr_local_ip = nr_item.get('localIp')
+                # Native range ONLY: when localIp is null (HA/cloud) the socket's IP is exposed
+                # as a management / Azure floating IP. Must NOT be applied to non-native ranges --
+                # it would place the native IP outside their subnet.
+                nr_native_local_ip = nr_local_ip or nr_item.get('primaryManagementIp') or nr_item.get('secondaryManagementIp') or nr_item.get('azureFloatingIp')
                 nr_gateway = nr_item.get('gateway', None)
+                # "254.254.254.254" is the API's sentinel for an Automatic gateway; emit null so the
+                # provider omits it and the API auto-assigns (sending it fails "Gateway must be within Native Range").
+                if nr_gateway == "254.254.254.254":
+                    nr_gateway = None
 
                 # Map rangeType from API to export format
                 api_range_type = nr_item.get('rangeType', "")
@@ -1154,7 +1254,9 @@ def get_processed_site_data(args, configuration):
                     nr_range_type = "Routed"
                 elif api_range_type == "Direct":
                     nr_range_type = "Direct"
-                else:  # "Native" or "VLAN"
+                elif api_range_type in ("Native", "SecondaryNative"):
+                    nr_range_type = api_range_type  # pass native range types through (not VLAN)
+                else:  # "VLAN" / unknown
                     nr_range_type = "VLAN"
 
                 # DHCP settings from nested object
@@ -1170,9 +1272,10 @@ def get_processed_site_data(args, configuration):
                 # Map relay group ID to name using the lookup
                 nr_relay_group_name = dhcp_relay_groups.get(nr_relay_group_id) if nr_relay_group_id else None
 
-                # For Routed/Direct, dhcp_type should be None in export
+                # For Routed/Direct, dhcp_type and vlan are not allowed by the provider
                 if nr_range_type in ("Routed", "Direct"):
                     nr_dhcp_type = None
+                    nr_vlan = None
 
                 # Get interface name from the range_to_interface mapping (from siteRange entityLookup)
                 nr_interface_name = range_to_interface.get(range_id, "")
@@ -1182,52 +1285,54 @@ def get_processed_site_data(args, configuration):
                     print(f"DEBUG: api_range_type={api_range_type}, nr_range_type={nr_range_type}")
                     print(f"DEBUG: nr_local_ip={nr_local_ip}, nr_gateway={nr_gateway}")
 
-                # Check if this is on the native range's interface
-                if site_native_range.get("interface_name", "") == nr_interface_name:
-                    if range_name != "Native Range" and api_range_type != "Native":
-                        # Non-native range on the default interface
-                        nr_lan_interface_entry = next((lan_nic for lan_nic in nr_site_entry["lan_interfaces"] if 'default_lan' in lan_nic and lan_nic['default_lan']), None)
-                        if nr_lan_interface_entry:
-                            cur_range = {
-                                'id': range_id,
-                                'name': range_name,
-                                'subnet': nr_subnet,
-                                'vlan': nr_vlan,
-                                'mdns_reflector': nr_mdns_reflector,
-                                'gateway': nr_gateway,
-                                'range_type': nr_range_type,
-                                'translated_subnet': nr_translated_subnet,
-                                'internet_only': nr_internet_only,
-                                'local_ip': nr_local_ip,
-                                'dhcp_settings': {
-                                    'dhcp_type': nr_dhcp_type,
-                                    'ip_range': nr_ip_range,
-                                    'relay_group_id': None,
-                                    'relay_group_name': nr_relay_group_name,
-                                    'dhcp_microsegmentation': nr_dhcp_microsegmentation if nr_dhcp_microsegmentation else None
-                                }
-                            }
-                            nr_lan_interface_entry["network_ranges"].append(cur_range)
-                    else:
-                        # Native range - populate the site_native_range object
-                        if hasattr(args, 'verbose') and args.verbose:
-                            print(f"DEBUG: Populating native_range for site {nr_site_entry.get('name', '')}")
-                            print(f"DEBUG: vlan={nr_vlan}, local_ip={nr_local_ip}, range_type={nr_range_type}")
+                # The site's native range is identified by its API type/name (+ matching subnet),
+                # NOT by an interface-name match -- the native_range base often has no interface_name,
+                # so an interface match would miss it and local_ip is lost.
+                is_native_range = (api_range_type == "Native" or range_name == "Native Range") and (not site_native_range.get("subnet") or nr_subnet == site_native_range["subnet"])
 
-                        site_native_range['range_name'] = range_name
-                        site_native_range['range_id'] = range_id
-                        site_native_range['vlan'] = nr_vlan
-                        site_native_range['mdns_reflector'] = nr_mdns_reflector
-                        site_native_range['range_type'] = nr_range_type
-                        site_native_range['translated_subnet'] = nr_translated_subnet
-                        site_native_range['local_ip'] = nr_local_ip
-                        site_native_range['dhcp_settings'] = {
-                            'dhcp_type': nr_dhcp_type,
-                            'ip_range': nr_ip_range,
-                            'relay_group_id': None,
-                            'relay_group_name': nr_relay_group_name,
-                            'dhcp_microsegmentation': nr_dhcp_microsegmentation if nr_dhcp_microsegmentation else None
+                if is_native_range:
+                    # Native range - populate the site_native_range object (native IP coalesce only)
+                    site_native_range['subnet'] = nr_subnet
+                    site_native_range['range_name'] = range_name
+                    site_native_range['range_id'] = range_id
+                    site_native_range['vlan'] = nr_vlan
+                    site_native_range['mdns_reflector'] = nr_mdns_reflector
+                    site_native_range['gateway'] = nr_gateway
+                    site_native_range['internet_only'] = nr_internet_only
+                    site_native_range['range_type'] = nr_range_type
+                    site_native_range['translated_subnet'] = nr_translated_subnet
+                    site_native_range['local_ip'] = nr_native_local_ip
+                    site_native_range['dhcp_settings'] = {
+                        'dhcp_type': nr_dhcp_type,
+                        'ip_range': nr_ip_range,
+                        'relay_group_id': None,
+                        'relay_group_name': nr_relay_group_name,
+                        'dhcp_microsegmentation': nr_dhcp_microsegmentation if nr_dhcp_microsegmentation else None
+                    }
+                elif site_native_range.get("interface_name", "") == nr_interface_name:
+                    # Non-native range on the default interface
+                    nr_lan_interface_entry = next((lan_nic for lan_nic in nr_site_entry["lan_interfaces"] if 'default_lan' in lan_nic and lan_nic['default_lan']), None)
+                    if nr_lan_interface_entry:
+                        cur_range = {
+                            'id': range_id,
+                            'name': range_name,
+                            'subnet': nr_subnet,
+                            'vlan': nr_vlan,
+                            'mdns_reflector': nr_mdns_reflector,
+                            'gateway': nr_gateway,
+                            'range_type': nr_range_type,
+                            'translated_subnet': nr_translated_subnet,
+                            'internet_only': nr_internet_only,
+                            'local_ip': nr_local_ip,
+                            'dhcp_settings': {
+                                'dhcp_type': nr_dhcp_type,
+                                'ip_range': nr_ip_range,
+                                'relay_group_id': None,
+                                'relay_group_name': nr_relay_group_name,
+                                'dhcp_microsegmentation': nr_dhcp_microsegmentation if nr_dhcp_microsegmentation else None
+                            }
                         }
+                        nr_lan_interface_entry["network_ranges"].append(cur_range)
                 else:
                     # Range on a non-default interface - match by interface name
                     nr_lan_interface_entry = next((lan_nic for lan_nic in nr_site_entry["lan_interfaces"] if ('default_lan' not in lan_nic or not lan_nic['default_lan']) and lan_nic.get('name') == nr_interface_name), None)
@@ -1751,7 +1856,7 @@ def populateSiteLocationData(args, configuration, account_id, site_id, site_data
     cur_site['site_location']['timezone'] = site_location.get('timezone')
     cur_site['site_location']['stateCode'] = site_location.get('stateCode')
     cur_site['site_location']['countryCode'] = site_location.get('countryCode')
-    cur_site['site_location']['city'] = site_location.get('cityName')
+    cur_site['site_location']['city'] = resolve_canonical_city(site_location.get('cityName'), site_location.get('countryCode'), site_location.get('stateCode'))
     address = site_location.get('address')
     cur_site['site_location']['address'] = address if address != "" else None
 
@@ -1906,6 +2011,8 @@ def getNetworkRangeList(args, configuration, account_id, site_id):
                         gateway
                         internetOnly
                         localIp
+                        primaryManagementIp
+                        secondaryManagementIp
                         mdnsReflector
                         name
                         networkRangeId

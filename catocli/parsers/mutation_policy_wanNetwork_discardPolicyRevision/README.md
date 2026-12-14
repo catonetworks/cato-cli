@@ -28,5 +28,5 @@ catocli mutation policy wanNetwork discardPolicyRevision '{
 #### Operation Arguments for mutation.policy.wanNetwork.discardPolicyRevision ####
 
 `accountId` [ID] - (required) Identifier of the account whose policy configuration is changed.
-`policyDiscardRevisionInput` [PolicyDiscardRevisionInput] - (required) N/A
-`wanNetworkPolicyMutationInput` [WanNetworkPolicyMutationInput] - (required) N/A
+`policyDiscardRevisionInput` [PolicyDiscardRevisionInput] - (required) Parameters for this policy operation.
+`wanNetworkPolicyMutationInput` [WanNetworkPolicyMutationInput] - (required) Parameters for this policy operation.

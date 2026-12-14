@@ -32,5 +32,5 @@ catocli mutation policy wanNetwork moveRule '{
 #### Operation Arguments for mutation.policy.wanNetwork.moveRule ####
 
 `accountId` [ID] - (required) Identifier of the account whose policy configuration is changed.
-`policyMoveRuleInput` [PolicyMoveRuleInput] - (required) N/A
-`wanNetworkPolicyMutationInput` [WanNetworkPolicyMutationInput] - (required) N/A
+`policyMoveRuleInput` [PolicyMoveRuleInput] - (required) Parameters for this policy operation.
+`wanNetworkPolicyMutationInput` [WanNetworkPolicyMutationInput] - (required) Parameters for this policy operation.

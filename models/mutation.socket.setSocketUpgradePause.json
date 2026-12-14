@@ -1,0 +1,416 @@
+{
+    "args": {
+        "accountId": {
+            "defaultValue": null,
+            "description": "ID of the account that owns the sockets.",
+            "id_str": "accountId",
+            "name": "accountId",
+            "path": "accountId",
+            "requestStr": "$accountId:ID! ",
+            "required": true,
+            "responseStr": "accountId:$accountId ",
+            "type": {
+                "kind": [
+                    "NON_NULL",
+                    "SCALAR"
+                ],
+                "name": "ID",
+                "non_null": false
+            },
+            "varName": "accountId"
+        }
+    },
+    "childOperations": {
+        "setSocketUpgradePause": {
+            "args": {
+                "setSocketUpgradePause___input": {
+                    "defaultValue": null,
+                    "description": null,
+                    "id_str": "setSocketUpgradePause___input",
+                    "name": "input",
+                    "path": "setSocketUpgradePause.input",
+                    "requestStr": "$socketSetSocketUpgradePauseInput:SocketSetSocketUpgradePauseInput! ",
+                    "required": true,
+                    "responseStr": "input:$socketSetSocketUpgradePauseInput ",
+                    "type": {
+                        "definition": {
+                            "description": "Socket selection and desired automatic upgrade state.",
+                            "enumValues": null,
+                            "fields": null,
+                            "inputFields": {
+                                "paused": {
+                                    "defaultValue": null,
+                                    "description": "Whether automatic upgrades should be paused.",
+                                    "id_str": "setSocketUpgradePause___input___paused",
+                                    "name": "paused",
+                                    "path": "setSocketUpgradePause.input.paused",
+                                    "requestStr": "$paused:Boolean! ",
+                                    "required": true,
+                                    "responseStr": "paused:$paused ",
+                                    "type": {
+                                        "kind": [
+                                            "NON_NULL",
+                                            "SCALAR"
+                                        ],
+                                        "name": "Boolean",
+                                        "non_null": false
+                                    },
+                                    "varName": "paused"
+                                },
+                                "socketIdentifier": {
+                                    "defaultValue": null,
+                                    "description": "One to 100 socket identifiers from socketInventory, including unassigned sockets.\nEach string matches serialNumber first, then id.",
+                                    "id_str": "setSocketUpgradePause___input___socketIdentifier",
+                                    "name": "socketIdentifier",
+                                    "path": "setSocketUpgradePause.input.socketIdentifier",
+                                    "requestStr": "$socketIdentifier:[String!]! ",
+                                    "required": true,
+                                    "responseStr": "socketIdentifier:$socketIdentifier ",
+                                    "type": {
+                                        "kind": [
+                                            "NON_NULL",
+                                            "LIST",
+                                            "NON_NULL",
+                                            "SCALAR"
+                                        ],
+                                        "name": "String",
+                                        "non_null": false
+                                    },
+                                    "varName": "socketIdentifier"
+                                }
+                            },
+                            "interfaces": null,
+                            "kind": "INPUT_OBJECT",
+                            "name": "SocketSetSocketUpgradePauseInput",
+                            "possibleTypes": null
+                        },
+                        "indexType": "input_object",
+                        "kind": [
+                            "NON_NULL",
+                            "INPUT_OBJECT"
+                        ],
+                        "name": "SocketSetSocketUpgradePauseInput",
+                        "non_null": false
+                    },
+                    "varName": "socketSetSocketUpgradePauseInput"
+                }
+            },
+            "deprecationReason": null,
+            "description": "Pause or resume automatic upgrades for up to 100 sockets in one transaction.\nSite maintenance resumes when all HA peers are clear. Unassignment clears the\nflag and assignment as an HA secondary copies the primary's flag.",
+            "isDeprecated": false,
+            "name": "setSocketUpgradePause",
+            "type": {
+                "kind": "OBJECT",
+                "name": "SocketSetSocketUpgradePausePayload",
+                "ofType": null
+            }
+        }
+    },
+    "deprecationReason": null,
+    "description": "Socket management operations for an account.",
+    "fieldTypes": {},
+    "isDeprecated": false,
+    "name": "socket",
+    "operationArgs": {
+        "accountId": {
+            "defaultValue": null,
+            "description": "ID of the account that owns the sockets.",
+            "id_str": "accountId",
+            "name": "accountId",
+            "path": "accountId",
+            "requestStr": "$accountId:ID! ",
+            "required": true,
+            "responseStr": "accountId:$accountId ",
+            "type": {
+                "kind": [
+                    "NON_NULL",
+                    "SCALAR"
+                ],
+                "name": "ID",
+                "non_null": false
+            },
+            "varName": "accountId"
+        },
+        "socketSetSocketUpgradePauseInput": {
+            "defaultValue": null,
+            "description": null,
+            "id_str": "setSocketUpgradePause___input",
+            "name": "input",
+            "path": "setSocketUpgradePause.input",
+            "requestStr": "$socketSetSocketUpgradePauseInput:SocketSetSocketUpgradePauseInput! ",
+            "required": true,
+            "responseStr": "input:$socketSetSocketUpgradePauseInput ",
+            "type": {
+                "definition": {
+                    "description": "Socket selection and desired automatic upgrade state.",
+                    "enumValues": null,
+                    "fields": null,
+                    "inputFields": {
+                        "paused": {
+                            "defaultValue": null,
+                            "description": "Whether automatic upgrades should be paused.",
+                            "id_str": "setSocketUpgradePause___input___paused",
+                            "name": "paused",
+                            "path": "setSocketUpgradePause.input.paused",
+                            "requestStr": "$paused:Boolean! ",
+                            "required": true,
+                            "responseStr": "paused:$paused ",
+                            "type": {
+                                "kind": [
+                                    "NON_NULL",
+                                    "SCALAR"
+                                ],
+                                "name": "Boolean",
+                                "non_null": false
+                            },
+                            "varName": "paused"
+                        },
+                        "socketIdentifier": {
+                            "defaultValue": null,
+                            "description": "One to 100 socket identifiers from socketInventory, including unassigned sockets.\nEach string matches serialNumber first, then id.",
+                            "id_str": "setSocketUpgradePause___input___socketIdentifier",
+                            "name": "socketIdentifier",
+                            "path": "setSocketUpgradePause.input.socketIdentifier",
+                            "requestStr": "$socketIdentifier:[String!]! ",
+                            "required": true,
+                            "responseStr": "socketIdentifier:$socketIdentifier ",
+                            "type": {
+                                "kind": [
+                                    "NON_NULL",
+                                    "LIST",
+                                    "NON_NULL",
+                                    "SCALAR"
+                                ],
+                                "name": "String",
+                                "non_null": false
+                            },
+                            "varName": "socketIdentifier"
+                        }
+                    },
+                    "interfaces": null,
+                    "kind": "INPUT_OBJECT",
+                    "name": "SocketSetSocketUpgradePauseInput",
+                    "possibleTypes": null
+                },
+                "indexType": "input_object",
+                "kind": [
+                    "NON_NULL",
+                    "INPUT_OBJECT"
+                ],
+                "name": "SocketSetSocketUpgradePauseInput",
+                "non_null": false
+            },
+            "varName": "socketSetSocketUpgradePauseInput"
+        }
+    },
+    "path": "mutation.socket.setSocketUpgradePause",
+    "type": {
+        "definition": {
+            "description": "Account socket management operations.",
+            "enumValues": null,
+            "fields": {
+                "setSocketUpgradePause": {
+                    "args": {
+                        "setSocketUpgradePause___input": {
+                            "defaultValue": null,
+                            "description": null,
+                            "id_str": "setSocketUpgradePause___input",
+                            "name": "input",
+                            "path": "setSocketUpgradePause.input",
+                            "requestStr": "$socketSetSocketUpgradePauseInput:SocketSetSocketUpgradePauseInput! ",
+                            "required": true,
+                            "responseStr": "input:$socketSetSocketUpgradePauseInput ",
+                            "type": {
+                                "definition": {
+                                    "description": "Socket selection and desired automatic upgrade state.",
+                                    "enumValues": null,
+                                    "fields": null,
+                                    "inputFields": {
+                                        "paused": {
+                                            "defaultValue": null,
+                                            "description": "Whether automatic upgrades should be paused.",
+                                            "id_str": "setSocketUpgradePause___input___paused",
+                                            "name": "paused",
+                                            "path": "setSocketUpgradePause.input.paused",
+                                            "requestStr": "$paused:Boolean! ",
+                                            "required": true,
+                                            "responseStr": "paused:$paused ",
+                                            "type": {
+                                                "kind": [
+                                                    "NON_NULL",
+                                                    "SCALAR"
+                                                ],
+                                                "name": "Boolean",
+                                                "non_null": false
+                                            },
+                                            "varName": "paused"
+                                        },
+                                        "socketIdentifier": {
+                                            "defaultValue": null,
+                                            "description": "One to 100 socket identifiers from socketInventory, including unassigned sockets.\nEach string matches serialNumber first, then id.",
+                                            "id_str": "setSocketUpgradePause___input___socketIdentifier",
+                                            "name": "socketIdentifier",
+                                            "path": "setSocketUpgradePause.input.socketIdentifier",
+                                            "requestStr": "$socketIdentifier:[String!]! ",
+                                            "required": true,
+                                            "responseStr": "socketIdentifier:$socketIdentifier ",
+                                            "type": {
+                                                "kind": [
+                                                    "NON_NULL",
+                                                    "LIST",
+                                                    "NON_NULL",
+                                                    "SCALAR"
+                                                ],
+                                                "name": "String",
+                                                "non_null": false
+                                            },
+                                            "varName": "socketIdentifier"
+                                        }
+                                    },
+                                    "interfaces": null,
+                                    "kind": "INPUT_OBJECT",
+                                    "name": "SocketSetSocketUpgradePauseInput",
+                                    "possibleTypes": null
+                                },
+                                "indexType": "input_object",
+                                "kind": [
+                                    "NON_NULL",
+                                    "INPUT_OBJECT"
+                                ],
+                                "name": "SocketSetSocketUpgradePauseInput",
+                                "non_null": false
+                            },
+                            "varName": "socketSetSocketUpgradePauseInput"
+                        }
+                    },
+                    "deprecationReason": null,
+                    "description": "Pause or resume automatic upgrades for up to 100 sockets in one transaction.\nSite maintenance resumes when all HA peers are clear. Unassignment clears the\nflag and assignment as an HA secondary copies the primary's flag.",
+                    "id_str": "setSocketUpgradePause",
+                    "isDeprecated": false,
+                    "name": "setSocketUpgradePause",
+                    "path": "setSocketUpgradePause",
+                    "requestStr": "$socketSetSocketUpgradePausePayload:SocketSetSocketUpgradePausePayload ",
+                    "required": false,
+                    "responseStr": "setSocketUpgradePause:$socketSetSocketUpgradePausePayload ",
+                    "type": {
+                        "definition": {
+                            "description": "Automatic upgrade settings after the update.",
+                            "enumValues": null,
+                            "fields": {
+                                "socket": {
+                                    "args": {},
+                                    "deprecationReason": null,
+                                    "description": "Distinct sockets in the order of their first reference.",
+                                    "id_str": "setSocketUpgradePause___socket",
+                                    "isDeprecated": false,
+                                    "name": "socket",
+                                    "path": "setSocketUpgradePause.socket",
+                                    "requestStr": "$socketUpgradePauseState:[SocketUpgradePauseState!]! ",
+                                    "required": true,
+                                    "responseStr": "socket:$socketUpgradePauseState ",
+                                    "type": {
+                                        "definition": {
+                                            "description": "Automatic upgrade setting for one socket.",
+                                            "enumValues": null,
+                                            "fields": {
+                                                "id": {
+                                                    "args": {},
+                                                    "deprecationReason": null,
+                                                    "description": "Socket ID as returned by socketInventory.",
+                                                    "id_str": "setSocketUpgradePause___socket___id",
+                                                    "isDeprecated": false,
+                                                    "name": "id",
+                                                    "path": "setSocketUpgradePause.socket.id",
+                                                    "requestStr": "$id:ID! ",
+                                                    "required": true,
+                                                    "responseStr": "id:$id ",
+                                                    "type": {
+                                                        "kind": [
+                                                            "NON_NULL",
+                                                            "SCALAR"
+                                                        ],
+                                                        "name": "ID",
+                                                        "non_null": false
+                                                    },
+                                                    "varName": "id"
+                                                },
+                                                "paused": {
+                                                    "args": {},
+                                                    "deprecationReason": null,
+                                                    "description": "Whether automatic upgrades are paused on this socket.",
+                                                    "id_str": "setSocketUpgradePause___socket___paused",
+                                                    "isDeprecated": false,
+                                                    "name": "paused",
+                                                    "path": "setSocketUpgradePause.socket.paused",
+                                                    "requestStr": "$paused:Boolean! ",
+                                                    "required": true,
+                                                    "responseStr": "paused:$paused ",
+                                                    "type": {
+                                                        "kind": [
+                                                            "NON_NULL",
+                                                            "SCALAR"
+                                                        ],
+                                                        "name": "Boolean",
+                                                        "non_null": false
+                                                    },
+                                                    "varName": "paused"
+                                                }
+                                            },
+                                            "inputFields": null,
+                                            "interfaces": {},
+                                            "kind": "OBJECT",
+                                            "name": "SocketUpgradePauseState",
+                                            "possibleTypes": null
+                                        },
+                                        "indexType": "object",
+                                        "kind": [
+                                            "NON_NULL",
+                                            "LIST",
+                                            "NON_NULL",
+                                            "OBJECT"
+                                        ],
+                                        "name": "SocketUpgradePauseState",
+                                        "non_null": false
+                                    },
+                                    "varName": "socketUpgradePauseState"
+                                }
+                            },
+                            "inputFields": null,
+                            "interfaces": {},
+                            "kind": "OBJECT",
+                            "name": "SocketSetSocketUpgradePausePayload",
+                            "possibleTypes": null
+                        },
+                        "indexType": "object",
+                        "kind": [
+                            "OBJECT"
+                        ],
+                        "name": "SocketSetSocketUpgradePausePayload",
+                        "non_null": false
+                    },
+                    "varName": "socketSetSocketUpgradePausePayload"
+                }
+            },
+            "inputFields": null,
+            "interfaces": [],
+            "kind": "OBJECT",
+            "name": "SocketMutations",
+            "possibleTypes": null
+        },
+        "indexType": "object",
+        "kind": [
+            "OBJECT"
+        ],
+        "name": "SocketMutations",
+        "non_null": false
+    },
+    "variablesPayload": {
+        "socketSetSocketUpgradePauseInput": {
+            "paused": true,
+            "socketIdentifier": [
+                "string1",
+                "string2"
+            ]
+        }
+    }
+}

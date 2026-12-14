@@ -32,5 +32,5 @@ catocli mutation policy socketLan firewall moveRule '{
 #### Operation Arguments for mutation.policy.socketLan.firewall.moveRule ####
 
 `accountId` [ID] - (required) Identifier of the account whose policy configuration is changed.
-`policyMoveSubRuleInput` [PolicyMoveSubRuleInput] - (required) N/A
-`socketLanPolicyMutationInput` [SocketLanPolicyMutationInput] - (required) N/A
+`policyMoveSubRuleInput` [PolicyMoveSubRuleInput] - (required) Parameters for this policy operation.
+`socketLanPolicyMutationInput` [SocketLanPolicyMutationInput] - (required) Parameters for this policy operation.

@@ -193,5 +193,5 @@ catocli mutation policy socketLan addRule '{
 #### Operation Arguments for mutation.policy.socketLan.addRule ####
 
 `accountId` [ID] - (required) Identifier of the account whose policy configuration is changed.
-`socketLanAddRuleInput` [SocketLanAddRuleInput] - (required) N/A
-`socketLanPolicyMutationInput` [SocketLanPolicyMutationInput] - (required) N/A
+`socketLanAddRuleInput` [SocketLanAddRuleInput] - (required) Parameters for this policy operation.
+`socketLanPolicyMutationInput` [SocketLanPolicyMutationInput] - (required) Parameters for this policy operation.

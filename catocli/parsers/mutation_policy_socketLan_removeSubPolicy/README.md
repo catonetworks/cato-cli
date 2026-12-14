@@ -31,5 +31,5 @@ catocli mutation policy socketLan removeSubPolicy '{
 #### Operation Arguments for mutation.policy.socketLan.removeSubPolicy ####
 
 `accountId` [ID] - (required) Identifier of the account whose policy configuration is changed.
-`socketLanPolicyMutationInput` [SocketLanPolicyMutationInput] - (required) N/A
-`socketLanRemoveSubPolicyInput` [SocketLanRemoveSubPolicyInput] - (required) N/A
+`socketLanPolicyMutationInput` [SocketLanPolicyMutationInput] - (required) Parameters for this policy operation.
+`socketLanRemoveSubPolicyInput` [SocketLanRemoveSubPolicyInput] - (required) Parameters for this policy operation.

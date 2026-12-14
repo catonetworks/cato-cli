@@ -26,4 +26,4 @@ catocli query policy socketBypass policy '{
 #### Operation Arguments for query.policy.socketBypass.policy ####
 
 `accountId` [ID] - (required) Identifier of the account whose policy configuration is requested.
-`socketBypassPolicyInput` [SocketBypassPolicyInput] - (required) N/A
+`socketBypassPolicyInput` [SocketBypassPolicyInput] - (required) Parameters for this policy operation.

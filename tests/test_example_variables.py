@@ -11,6 +11,7 @@ from zoneinfo import ZoneInfo
 from graphql import parse
 from graphql.execution.values import get_variable_values
 from schema_utils import load_test_schema
+from test_utils import load_test_settings, load_test_payloads_tests
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "schema"))
@@ -46,6 +47,22 @@ class ExampleVariablesTest(unittest.TestCase):
                 # 3.2 returns the dictionary directly. Errors remain a list.
                 coerced = getattr(result, "coerced", result)
                 self.assertIsInstance(coerced, dict, result)
+
+    def test_refreshed_live_test_fixtures_match_schema(self):
+        settings = load_test_settings()
+        cases = load_test_payloads_tests(set(), settings["overrideOperationPayload"])
+        for name in ("query.hardware", "query.networkConfig.connectionSla.siteSettings",
+                     "query.site.socketAddOnCardList"):
+            with self.subTest(operation=name):
+                variables = {**cases[name]["payload"], "accountId": "12345"}
+                payload = json.loads((ROOT / "queryPayloads" / f"{name}.json").read_text())
+                definitions = parse(payload["query"]).definitions[0].variable_definitions or ()
+                result = get_variable_values(self.schema, definitions, variables)
+                self.assertIsInstance(getattr(result, "coerced", result), dict, result)
+                if name != "query.hardware":
+                    site = next(iter(cases[name]["payload"].values()))["site"]
+                    self.assertEqual("ID", site["by"])
+                    self.assertTrue(site["input"].isdigit(), site)
 
     def test_custom_scalar_formats(self):
         def example(name):

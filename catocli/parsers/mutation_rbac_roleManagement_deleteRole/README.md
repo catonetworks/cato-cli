@@ -22,5 +22,5 @@ catocli mutation rbac roleManagement deleteRole '{
 
 #### Operation Arguments for mutation.rbac.roleManagement.deleteRole ####
 
-`accountId` [ID] - (required) N/A
-`roleManagementDeleteRoleInput` [RoleManagementDeleteRoleInput] - (required) N/A
+`accountId` [ID] - (required) ID of the account whose custom roles and role assignments are modified.
+`roleManagementDeleteRoleInput` [RoleManagementDeleteRoleInput] - (required) The custom role to delete.

@@ -54,6 +54,7 @@ from ..parsers.mutation_reporting import mutation_reporting_parse
 from ..parsers.mutation_sandbox import mutation_sandbox_parse
 from ..parsers.mutation_site import mutation_site_parse
 from ..parsers.mutation_sites import mutation_sites_parse
+from ..parsers.mutation_socket import mutation_socket_parse
 from ..parsers.mutation_user import mutation_user_parse
 from ..parsers.mutation_webProxyConfig import mutation_webProxyConfig_parse
 from ..parsers.mutation_xdr import mutation_xdr_parse
@@ -269,6 +270,7 @@ mutation_reporting_parser = mutation_reporting_parse(mutation_subparsers)
 mutation_sandbox_parser = mutation_sandbox_parse(mutation_subparsers)
 mutation_site_parser = mutation_site_parse(mutation_subparsers)
 mutation_sites_parser = mutation_sites_parse(mutation_subparsers)
+mutation_socket_parser = mutation_socket_parse(mutation_subparsers)
 mutation_user_parser = mutation_user_parse(mutation_subparsers)
 mutation_webProxyConfig_parser = mutation_webProxyConfig_parse(mutation_subparsers)
 mutation_xdr_parser = mutation_xdr_parse(mutation_subparsers)

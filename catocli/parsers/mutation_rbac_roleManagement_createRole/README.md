@@ -29,5 +29,5 @@ catocli mutation rbac roleManagement createRole '{
 
 #### Operation Arguments for mutation.rbac.roleManagement.createRole ####
 
-`accountId` [ID] - (required) N/A
-`roleManagementCreateRoleInput` [RoleManagementCreateRoleInput] - (required) N/A
+`accountId` [ID] - (required) ID of the account whose custom roles and role assignments are modified.
+`roleManagementCreateRoleInput` [RoleManagementCreateRoleInput] - (required) Name, description, and permissions of the new custom role.

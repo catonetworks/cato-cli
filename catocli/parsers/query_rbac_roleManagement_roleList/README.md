@@ -61,5 +61,5 @@ catocli query rbac roleManagement roleList '{
 
 #### Operation Arguments for query.rbac.roleManagement.roleList ####
 
-`accountId` [ID] - (required) N/A
-`roleManagementRoleListInput` [RoleManagementRoleListInput] - (required) N/A
+`accountId` [ID] - (required) ID of the account whose roles, permissions, and role assignments are queried.
+`roleManagementRoleListInput` [RoleManagementRoleListInput] - (required) Filter, sort, and paging criteria. Omit to list all roles sorted by name.

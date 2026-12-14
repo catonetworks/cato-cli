@@ -11,11 +11,12 @@ catocli mutation ztnaAppConnector addZtnaAppConnector <json>
 
 catocli mutation ztnaAppConnector addZtnaAppConnector --json-file mutation.ztnaAppConnector.addZtnaAppConnector.json
 
-catocli mutation ztnaAppConnector addZtnaAppConnector '{"addZtnaAppConnectorInput":{"description":"string","groupName":"string","lanInterface":{"ipAssignment":"DHCP","staticAddress":{"gateway":"192.0.2.1","localIp":"192.0.2.1","primaryDnsServer":"192.0.2.1","secondaryDnsServer":"192.0.2.1","subnet":"192.0.2.0/24"}},"location":{"address":"string","city":"string","countryCode":"string","stateCode":"string","timezone":"America/New_York"},"name":"string","pooledBandwidthAllocation":[{"bw":1,"licenseId":"id"}],"preferredPopLocation":{"automatic":true,"preferredOnly":true,"primary":{"by":"ID","input":"string"},"secondary":{"by":"ID","input":"string"}},"type":"VIRTUAL"}}'
+catocli mutation ztnaAppConnector addZtnaAppConnector '{"addZtnaAppConnectorInput":{"description":"string","downstreamMaxBandwidthMbps":100,"groupName":"string","lanInterface":{"ipAssignment":"DHCP","staticAddress":{"gateway":"192.0.2.1","localIp":"192.0.2.1","primaryDnsServer":"192.0.2.1","secondaryDnsServer":"192.0.2.1","subnet":"192.0.2.0/24"}},"location":{"address":"string","city":"string","countryCode":"string","stateCode":"string","timezone":"America/New_York"},"name":"string","pooledBandwidthAllocation":[{"bw":1,"licenseId":"id"}],"preferredPopLocation":{"automatic":true,"preferredOnly":true,"primary":{"by":"ID","input":"string"},"secondary":{"by":"ID","input":"string"}},"type":"VIRTUAL","upstreamMaxBandwidthMbps":100}}'
 
 catocli mutation ztnaAppConnector addZtnaAppConnector '{
     "addZtnaAppConnectorInput": {
         "description": "string",
+        "downstreamMaxBandwidthMbps": 100,
         "groupName": "string",
         "lanInterface": {
             "ipAssignment": "DHCP",
@@ -53,7 +54,8 @@ catocli mutation ztnaAppConnector addZtnaAppConnector '{
                 "input": "string"
             }
         },
-        "type": "VIRTUAL"
+        "type": "VIRTUAL",
+        "upstreamMaxBandwidthMbps": 100
     }
 }'
 ```

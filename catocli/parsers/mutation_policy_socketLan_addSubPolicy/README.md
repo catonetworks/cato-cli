@@ -197,5 +197,5 @@ catocli mutation policy socketLan addSubPolicy '{
 #### Operation Arguments for mutation.policy.socketLan.addSubPolicy ####
 
 `accountId` [ID] - (required) Identifier of the account whose policy configuration is changed.
-`socketLanAddSubPolicyInput` [SocketLanAddSubPolicyInput] - (required) N/A
-`socketLanPolicyMutationInput` [SocketLanPolicyMutationInput] - (required) N/A
+`socketLanAddSubPolicyInput` [SocketLanAddSubPolicyInput] - (required) Parameters for this policy operation.
+`socketLanPolicyMutationInput` [SocketLanPolicyMutationInput] - (required) Parameters for this policy operation.

@@ -28,5 +28,5 @@ catocli mutation policy socketLan firewall removeRule '{
 #### Operation Arguments for mutation.policy.socketLan.firewall.removeRule ####
 
 `accountId` [ID] - (required) Identifier of the account whose policy configuration is changed.
-`socketLanFirewallRemoveRuleInput` [SocketLanFirewallRemoveRuleInput] - (required) N/A
-`socketLanPolicyMutationInput` [SocketLanPolicyMutationInput] - (required) N/A
+`socketLanFirewallRemoveRuleInput` [SocketLanFirewallRemoveRuleInput] - (required) Parameters for this policy operation.
+`socketLanPolicyMutationInput` [SocketLanPolicyMutationInput] - (required) Parameters for this policy operation.

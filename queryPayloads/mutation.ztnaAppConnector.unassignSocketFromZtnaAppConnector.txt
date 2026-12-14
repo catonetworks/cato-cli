@@ -8,6 +8,7 @@ mutation ztnaAppConnectorUnassignSocketFromZtnaAppConnector ( $accountId:ID! $un
 				description
 				serialNumber
 				socketId
+				managementIp
 				type
 				socketModel
 				isRegistered
@@ -43,12 +44,18 @@ mutation ztnaAppConnectorUnassignSocketFromZtnaAppConnector ( $accountId:ID! $un
 					versionUpdateTime
 					rollbackEligibleUntil
 					upgradesPaused
+					upgrade {
+						status
+						targetVersion
+					}
 				}
 				pooledBandwidthAllocation {
 					allocationId
 					licenseId
 					bw
 				}
+				upstreamMaxBandwidthMbps
+				downstreamMaxBandwidthMbps
 			}
 		}
 	}	

@@ -30,5 +30,5 @@ catocli mutation rbac roleManagement updateRole '{
 
 #### Operation Arguments for mutation.rbac.roleManagement.updateRole ####
 
-`accountId` [ID] - (required) N/A
-`roleManagementUpdateRoleInput` [RoleManagementUpdateRoleInput] - (required) N/A
+`accountId` [ID] - (required) ID of the account whose custom roles and role assignments are modified.
+`roleManagementUpdateRoleInput` [RoleManagementUpdateRoleInput] - (required) The custom role to update and its new name, description, and complete permission set.

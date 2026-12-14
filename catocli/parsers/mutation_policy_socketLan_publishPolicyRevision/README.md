@@ -29,5 +29,5 @@ catocli mutation policy socketLan publishPolicyRevision '{
 #### Operation Arguments for mutation.policy.socketLan.publishPolicyRevision ####
 
 `accountId` [ID] - (required) Identifier of the account whose policy configuration is changed.
-`policyPublishRevisionInput` [PolicyPublishRevisionInput] - (required) N/A
-`socketLanPolicyMutationInput` [SocketLanPolicyMutationInput] - (required) N/A
+`policyPublishRevisionInput` [PolicyPublishRevisionInput] - (required) Parameters for this policy operation.
+`socketLanPolicyMutationInput` [SocketLanPolicyMutationInput] - (required) Parameters for this policy operation.

@@ -292,5 +292,5 @@ catocli mutation policy socketBypass updateRule '{
 #### Operation Arguments for mutation.policy.socketBypass.updateRule ####
 
 `accountId` [ID] - (required) Identifier of the account whose policy configuration is changed.
-`socketBypassPolicyMutationInput` [SocketBypassPolicyMutationInput] - (required) N/A
-`socketBypassUpdateRuleInput` [SocketBypassUpdateRuleInput] - (required) N/A
+`socketBypassPolicyMutationInput` [SocketBypassPolicyMutationInput] - (required) Parameters for this policy operation.
+`socketBypassUpdateRuleInput` [SocketBypassUpdateRuleInput] - (required) Parameters for this policy operation.

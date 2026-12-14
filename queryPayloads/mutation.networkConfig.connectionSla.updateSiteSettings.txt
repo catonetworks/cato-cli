@@ -1,0 +1,42 @@
+mutation networkConfigConnectionSlaUpdateSiteSettings ( $accountId:ID! $networkConfigConnectionSlaUpdateSiteSettingsInput:NetworkConfigConnectionSlaUpdateSiteSettingsInput!) {
+	networkConfig ( accountId:$accountId ) {
+		connectionSla {
+			updateSiteSettings ( input:$networkConfigConnectionSlaUpdateSiteSettingsInput   ) {
+				siteSettings {
+					site {
+						id
+						name
+					}
+					activePassiveThresholds {
+						mode
+						evaluationPeriodSeconds
+						packetLossPercent
+						packetLossTimeWindowPercent
+						averageLatencyMs
+						averageLatencyTimeWindowPercent
+					}
+					activeActiveThresholds {
+						mode
+						packetLossPercent
+						latencyMs
+						jitterMs
+						excludeLink
+						exclusionDurationSeconds
+					}
+					keepalive {
+						primaryIntervalSeconds
+						secondaryIntervalSeconds
+						lastResortIntervalSeconds
+					}
+					lastResortLink {
+						activateAfterSeconds
+					}
+					reconnectToPreferredPop {
+						enabled
+						intervalMinutes
+					}
+				}
+			}
+		}
+	}	
+}

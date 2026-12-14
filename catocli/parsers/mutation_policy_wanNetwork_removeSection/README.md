@@ -28,5 +28,5 @@ catocli mutation policy wanNetwork removeSection '{
 #### Operation Arguments for mutation.policy.wanNetwork.removeSection ####
 
 `accountId` [ID] - (required) Identifier of the account whose policy configuration is changed.
-`policyRemoveSectionInput` [PolicyRemoveSectionInput] - (required) N/A
-`wanNetworkPolicyMutationInput` [WanNetworkPolicyMutationInput] - (required) N/A
+`policyRemoveSectionInput` [PolicyRemoveSectionInput] - (required) Parameters for this policy operation.
+`wanNetworkPolicyMutationInput` [WanNetworkPolicyMutationInput] - (required) Parameters for this policy operation.

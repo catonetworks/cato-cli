@@ -28,5 +28,5 @@ catocli mutation policy socketBypass removeRule '{
 #### Operation Arguments for mutation.policy.socketBypass.removeRule ####
 
 `accountId` [ID] - (required) Identifier of the account whose policy configuration is changed.
-`socketBypassPolicyMutationInput` [SocketBypassPolicyMutationInput] - (required) N/A
-`socketBypassRemoveRuleInput` [SocketBypassRemoveRuleInput] - (required) N/A
+`socketBypassPolicyMutationInput` [SocketBypassPolicyMutationInput] - (required) Parameters for this policy operation.
+`socketBypassRemoveRuleInput` [SocketBypassRemoveRuleInput] - (required) Parameters for this policy operation.

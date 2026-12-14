@@ -20,5 +20,5 @@ catocli query rbac roleManagement role '{
 
 #### Operation Arguments for query.rbac.roleManagement.role ####
 
-`accountId` [ID] - (required) N/A
-`id` [ID] - (required) N/A
+`accountId` [ID] - (required) ID of the account whose roles, permissions, and role assignments are queried.
+`id` [ID] - (required) Unique identifier of the role.

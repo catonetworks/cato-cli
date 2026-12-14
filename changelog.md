@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Preserve native-range addressing, routed host CIDRs, automatic gateways, and canonical city names in site exports for tenant replication.
+
 ## 3.6.0 (2026-12-10)
 
 - Omit rollout response fields from generated GraphQL exports by default. Both schema generation scripts accept `--include-rollout` to include them.

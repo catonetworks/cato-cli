@@ -23,5 +23,5 @@ catocli mutation popLocationMutations removeAllocatedIp '{
 
 #### Operation Arguments for mutation.popLocationMutations.removeAllocatedIp ####
 
-`accountId` [ID] - (required) N/A
-`popLocationRemoveAllocatedIpInput` [PopLocationRemoveAllocatedIpInput] - (required) N/A
+`accountId` [ID] - (required) ID of the account whose allocated IPs and BGP profiles are changed.
+`popLocationRemoveAllocatedIpInput` [PopLocationRemoveAllocatedIpInput] - (required) The allocated IP address to release.

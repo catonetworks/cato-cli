@@ -535,4 +535,4 @@ catocli mutation policy internetFirewall updateRule '{
 
 `accountId` [ID] - (required) Identifier of the account whose policy configuration is changed.
 `internetFirewallPolicyMutationInput` [InternetFirewallPolicyMutationInput] - (required) Parameters for this policy operation.
-`internetFirewallUpdateRuleInput` [InternetFirewallUpdateRuleInput] - (required) Parameters for this policy operation.
+`internetFirewallUpdateRuleInput` [InternetFirewallUpdateRuleInput] - (required) Configuration supplied when working with internet firewall update rule.

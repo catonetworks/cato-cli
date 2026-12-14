@@ -28,5 +28,5 @@ catocli mutation policy remotePortFwd discardPolicyRevision '{
 #### Operation Arguments for mutation.policy.remotePortFwd.discardPolicyRevision ####
 
 `accountId` [ID] - (required) Identifier of the account whose policy configuration is changed.
-`policyDiscardRevisionInput` [PolicyDiscardRevisionInput] - (required) Parameters for this policy operation.
+`policyDiscardRevisionInput` [PolicyDiscardRevisionInput] - (required) Configuration supplied when working with policy discard revision.
 `remotePortFwdPolicyMutationInput` [RemotePortFwdPolicyMutationInput] - (required) Parameters for this policy operation.

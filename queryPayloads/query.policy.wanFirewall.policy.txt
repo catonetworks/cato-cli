@@ -26,6 +26,7 @@ query policyWanFirewallPolicy ( $accountId:ID! $wanFirewallPolicyInput:WanFirewa
 						section {
 							id
 							name
+							subPolicyId
 						}
 						enabled
 						source {
@@ -172,6 +173,10 @@ query policyWanFirewallPolicy ( $accountId:ID! $wanFirewallPolicyInput:WanFirewa
 								to
 							}
 							globalIpRange {
+								id
+								name
+							}
+							group {
 								id
 								name
 							}
@@ -379,6 +384,10 @@ query policyWanFirewallPolicy ( $accountId:ID! $wanFirewallPolicyInput:WanFirewa
 									id
 									name
 								}
+								group {
+									id
+									name
+								}
 							}
 							service {
 								standard {
@@ -400,6 +409,10 @@ query policyWanFirewallPolicy ( $accountId:ID! $wanFirewallPolicyInput:WanFirewa
 						}
 						actionConfig {
 							userNotification {
+								id
+								name
+							}
+							rbiProfile {
 								id
 								name
 							}
@@ -431,6 +444,7 @@ query policyWanFirewallPolicy ( $accountId:ID! $wanFirewallPolicyInput:WanFirewa
 					section {
 						id
 						name
+						subPolicyId
 					}
 					properties
 				}

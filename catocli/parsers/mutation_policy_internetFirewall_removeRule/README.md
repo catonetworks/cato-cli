@@ -29,4 +29,4 @@ catocli mutation policy internetFirewall removeRule '{
 
 `accountId` [ID] - (required) Identifier of the account whose policy configuration is changed.
 `internetFirewallPolicyMutationInput` [InternetFirewallPolicyMutationInput] - (required) Parameters for this policy operation.
-`internetFirewallRemoveRuleInput` [InternetFirewallRemoveRuleInput] - (required) Parameters for this policy operation.
+`internetFirewallRemoveRuleInput` [InternetFirewallRemoveRuleInput] - (required) Configuration supplied when working with internet firewall remove rule.

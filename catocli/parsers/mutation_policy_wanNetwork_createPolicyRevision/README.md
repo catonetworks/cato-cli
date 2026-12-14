@@ -29,5 +29,5 @@ catocli mutation policy wanNetwork createPolicyRevision '{
 #### Operation Arguments for mutation.policy.wanNetwork.createPolicyRevision ####
 
 `accountId` [ID] - (required) Identifier of the account whose policy configuration is changed.
-`policyCreateRevisionInput` [PolicyCreateRevisionInput] - (required) N/A
-`wanNetworkPolicyMutationInput` [WanNetworkPolicyMutationInput] - (required) N/A
+`policyCreateRevisionInput` [PolicyCreateRevisionInput] - (required) Parameters for this policy operation.
+`wanNetworkPolicyMutationInput` [WanNetworkPolicyMutationInput] - (required) Parameters for this policy operation.

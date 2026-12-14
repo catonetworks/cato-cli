@@ -7,6 +7,7 @@ query ztnaAppConnectorZtnaAppConnector ( $accountId:ID! $ztnaAppConnectorRefInpu
 			description
 			serialNumber
 			socketId
+			managementIp
 			type
 			socketModel
 			isRegistered
@@ -42,22 +43,18 @@ query ztnaAppConnectorZtnaAppConnector ( $accountId:ID! $ztnaAppConnectorRefInpu
 				versionUpdateTime
 				rollbackEligibleUntil
 				upgradesPaused
+				upgrade {
+					status
+					targetVersion
+				}
 			}
 			pooledBandwidthAllocation {
 				allocationId
 				licenseId
 				bw
 			}
-			lanInterface {
-				ipAssignment
-				staticAddress {
-					localIp
-					subnet
-					gateway
-					primaryDnsServer
-					secondaryDnsServer
-				}
-			}
+			upstreamMaxBandwidthMbps
+			downstreamMaxBandwidthMbps
 		}
 	}	
 }

@@ -603,12 +603,8 @@ def createRequest(args, configuration):
                 return e
     else:
         print(f"ERROR: {message}")
-        try:
-            query_payload_file = f"queryPayloads/{operation_name}.json"
-            query_payload = loadJSON(query_payload_file)
-            print(f"\nExample: catocli {operation_name.replace('.', ' ')} {shlex.quote(json.dumps(query_payload['variables']))}")
-        except Exception as e:
-            print(f"ERROR: Could not load query example: {e}")
+        example = shlex.quote(json.dumps(operation.get("variablesPayload", {})))
+        print(f"\nExample: catocli {operation_name.replace('.', ' ')} {example}")
 
 
 def queryAppCategory(args, configuration):

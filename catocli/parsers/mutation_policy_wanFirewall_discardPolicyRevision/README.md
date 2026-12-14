@@ -28,5 +28,5 @@ catocli mutation policy wanFirewall discardPolicyRevision '{
 #### Operation Arguments for mutation.policy.wanFirewall.discardPolicyRevision ####
 
 `accountId` [ID] - (required) Identifier of the account whose policy configuration is changed.
-`policyDiscardRevisionInput` [PolicyDiscardRevisionInput] - (required) Parameters for this policy operation.
+`policyDiscardRevisionInput` [PolicyDiscardRevisionInput] - (required) Configuration supplied when working with policy discard revision.
 `wanFirewallPolicyMutationInput` [WanFirewallPolicyMutationInput] - (required) Parameters for this policy operation.

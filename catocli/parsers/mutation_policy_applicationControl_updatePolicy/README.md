@@ -32,4 +32,4 @@ catocli mutation policy applicationControl updatePolicy '{
 
 `accountId` [ID] - (required) Identifier of the account whose policy configuration is changed.
 `applicationControlPolicyMutationInput` [ApplicationControlPolicyMutationInput] - (required) Parameters for this policy operation.
-`applicationControlPolicyUpdateInput` [ApplicationControlPolicyUpdateInput] - (required) Parameters for this policy operation.
+`applicationControlPolicyUpdateInput` [ApplicationControlPolicyUpdateInput] - (required) Supplies the account-level Application Control policy settings to change.

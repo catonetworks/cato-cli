@@ -34,5 +34,5 @@ catocli mutation policy tlsInspect addSection '{
 #### Operation Arguments for mutation.policy.tlsInspect.addSection ####
 
 `accountId` [ID] - (required) Identifier of the account whose policy configuration is changed.
-`policyAddSectionInput` [PolicyAddSectionInput] - (required) Parameters for this policy operation.
+`policyAddSectionInput` [PolicyAddSectionInput] - (required) Defines the policy section and its placement.
 `tlsInspectPolicyMutationInput` [TlsInspectPolicyMutationInput] - (required) Parameters for this policy operation.

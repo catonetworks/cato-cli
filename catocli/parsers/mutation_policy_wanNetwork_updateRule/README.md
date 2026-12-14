@@ -505,5 +505,5 @@ catocli mutation policy wanNetwork updateRule '{
 #### Operation Arguments for mutation.policy.wanNetwork.updateRule ####
 
 `accountId` [ID] - (required) Identifier of the account whose policy configuration is changed.
-`wanNetworkPolicyMutationInput` [WanNetworkPolicyMutationInput] - (required) N/A
-`wanNetworkUpdateRuleInput` [WanNetworkUpdateRuleInput] - (required) N/A
+`wanNetworkPolicyMutationInput` [WanNetworkPolicyMutationInput] - (required) Parameters for this policy operation.
+`wanNetworkUpdateRuleInput` [WanNetworkUpdateRuleInput] - (required) Parameters for this policy operation.

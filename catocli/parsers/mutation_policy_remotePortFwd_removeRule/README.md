@@ -29,4 +29,4 @@ catocli mutation policy remotePortFwd removeRule '{
 
 `accountId` [ID] - (required) Identifier of the account whose policy configuration is changed.
 `remotePortFwdPolicyMutationInput` [RemotePortFwdPolicyMutationInput] - (required) Parameters for this policy operation.
-`remotePortFwdRemoveRuleInput` [RemotePortFwdRemoveRuleInput] - (required) Parameters for this policy operation.
+`remotePortFwdRemoveRuleInput` [RemotePortFwdRemoveRuleInput] - (required) Configuration supplied when working with remote port fwd remove rule.

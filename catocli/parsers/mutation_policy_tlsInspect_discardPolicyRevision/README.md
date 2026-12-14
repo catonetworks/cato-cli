@@ -28,5 +28,5 @@ catocli mutation policy tlsInspect discardPolicyRevision '{
 #### Operation Arguments for mutation.policy.tlsInspect.discardPolicyRevision ####
 
 `accountId` [ID] - (required) Identifier of the account whose policy configuration is changed.
-`policyDiscardRevisionInput` [PolicyDiscardRevisionInput] - (required) Parameters for this policy operation.
+`policyDiscardRevisionInput` [PolicyDiscardRevisionInput] - (required) Selects the working revision to discard.
 `tlsInspectPolicyMutationInput` [TlsInspectPolicyMutationInput] - (required) Parameters for this policy operation.

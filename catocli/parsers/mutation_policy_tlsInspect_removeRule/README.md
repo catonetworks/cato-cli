@@ -29,4 +29,4 @@ catocli mutation policy tlsInspect removeRule '{
 
 `accountId` [ID] - (required) Identifier of the account whose policy configuration is changed.
 `tlsInspectPolicyMutationInput` [TlsInspectPolicyMutationInput] - (required) Parameters for this policy operation.
-`tlsInspectRemoveRuleInput` [TlsInspectRemoveRuleInput] - (required) Parameters for this policy operation.
+`tlsInspectRemoveRuleInput` [TlsInspectRemoveRuleInput] - (required) Identifies the TLS Inspection rule to remove.

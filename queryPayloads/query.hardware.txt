@@ -1,4 +1,4 @@
-query hardware ( $accountId:ID! $hardwareSearchInput:HardwareSearchInput) {
+query hardware ( $accountId:ID! $hardwareSearchInput:HardwareSearchInput $hardwareEstimateShippingCostInput:HardwareEstimateShippingCostInput!) {
 	hardware ( accountId:$accountId ) {
 		hardware ( input:$hardwareSearchInput  )  {
 			items {
@@ -60,6 +60,21 @@ query hardware ( $accountId:ID! $hardwareSearchInput:HardwareSearchInput) {
 			CONFIRM_SHIPPING
 			IN_TRANSIT
 			DELIVERED
+		}
+		estimateShippingCost ( input:$hardwareEstimateShippingCostInput  )  {
+			cost
+			items {
+				productName
+				quantity
+				country
+				incoterm
+				price
+			}
+			numberOfCountries
+			hasUncalculatedCosts
+		}
+		productsForShippingCalculator {
+			productNames
 		}
 	}	
 }

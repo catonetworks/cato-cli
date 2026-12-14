@@ -29,5 +29,5 @@ catocli mutation policy tlsInspect publishPolicyRevision '{
 #### Operation Arguments for mutation.policy.tlsInspect.publishPolicyRevision ####
 
 `accountId` [ID] - (required) Identifier of the account whose policy configuration is changed.
-`policyPublishRevisionInput` [PolicyPublishRevisionInput] - (required) Parameters for this policy operation.
+`policyPublishRevisionInput` [PolicyPublishRevisionInput] - (required) Selects the working revision to publish.
 `tlsInspectPolicyMutationInput` [TlsInspectPolicyMutationInput] - (required) Parameters for this policy operation.

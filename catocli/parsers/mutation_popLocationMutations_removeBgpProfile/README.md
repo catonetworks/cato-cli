@@ -20,5 +20,5 @@ catocli mutation popLocationMutations removeBgpProfile '{
 
 #### Operation Arguments for mutation.popLocationMutations.removeBgpProfile ####
 
-`accountId` [ID] - (required) N/A
-`bgpProfileId` [ID] - (required) N/A
+`accountId` [ID] - (required) ID of the account whose allocated IPs and BGP profiles are changed.
+`bgpProfileId` [ID] - (required) ID of the BGP profile to delete.

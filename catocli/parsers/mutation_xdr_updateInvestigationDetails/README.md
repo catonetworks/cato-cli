@@ -24,5 +24,5 @@ catocli mutation xdr updateInvestigationDetails '{
 
 #### Operation Arguments for mutation.xdr.updateInvestigationDetails ####
 
-`accountId` [ID] - (required) N/A
-`updateInvestigationDetailsInput` [UpdateInvestigationDetailsInput] - (required) N/A
+`accountId` [ID] - (required) ID of the account whose stories to update.
+`updateInvestigationDetailsInput` [UpdateInvestigationDetailsInput] - (required) The story ID and investigation values to update.

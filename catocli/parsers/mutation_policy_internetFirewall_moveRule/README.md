@@ -33,4 +33,4 @@ catocli mutation policy internetFirewall moveRule '{
 
 `accountId` [ID] - (required) Identifier of the account whose policy configuration is changed.
 `internetFirewallPolicyMutationInput` [InternetFirewallPolicyMutationInput] - (required) Parameters for this policy operation.
-`policyMoveRuleInput` [PolicyMoveRuleInput] - (required) Parameters for this policy operation.
+`policyMoveRuleInput` [PolicyMoveRuleInput] - (required) Configuration supplied when working with policy move rule.

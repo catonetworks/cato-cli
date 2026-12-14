@@ -14,4 +14,4 @@ catocli query popLocations bgpProfileList --json-file query.popLocations.bgpProf
 
 #### Operation Arguments for query.popLocations.bgpProfileList ####
 
-`accountId` [ID] - (required) N/A
+`accountId` [ID] - (required) ID of the account to query PoP locations, allocated IPs and BGP profiles for.

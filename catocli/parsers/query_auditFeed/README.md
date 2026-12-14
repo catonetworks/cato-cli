@@ -63,6 +63,6 @@ Format: `"utc.YYYY-MM-{DD/HH:MM:SS--DD/HH:MM:SS}"`
 
 `accountIDs` [ID[]] - (required) List of Unique Account Identifiers.
 `auditFieldFilterInput` [AuditFieldFilterInput[]] - (required) Criteria used to select audit feed records.
-`fieldNames` [AuditFieldName[]] - (required) N/A Default Value: ['admin', 'apiKey', 'model_name', 'admin_id', 'module', 'audit_creation_type', 'insertion_date', 'change_type', 'creation_date', 'model_type', 'account', 'account_id']
+`fieldNames` [AuditFieldName[]] - (required) N/A Default Value: ['admin', 'apiKey', 'model_name', 'admin_id', 'module', 'audit_creation_type', 'insertion_date', 'change_type', 'creation_date', 'model_type', 'account', 'account_id', 'actor_type', 'scheduled_job_id', 'scheduled_job_name']
 `marker` [String] - (required) Marker to use to get results from
 `timeFrame` [TimeFrame] - (required) Time range covered by the requested data.

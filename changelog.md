@@ -1,5 +1,13 @@
 # Changelog
 
+## 3.6.0 (2026-12-10)
+
+- Omit rollout response fields from generated GraphQL exports by default. Both schema generation scripts accept `--include-rollout` to include them.
+- Preserve all operation exports and namespaces, retain example inputs, and remove variables used only by omitted selections.
+- Preserve `subPolicyId` in regenerated policy models and selections for section ownership.
+- Keep generated CLI failure exit codes and export output handling in sync with the driver template.
+- Remove the unavailable Copilot `getAccountAgentScope` selection and restore coverage of the supported query.
+
 ## 3.3.0 (2026-11-04)
 
 Adds bulk export for the `1-dependencies` object types and account-level notification objects, plus WiFi SSID support for socket sites.

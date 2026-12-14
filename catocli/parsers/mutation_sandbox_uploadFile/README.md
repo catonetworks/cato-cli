@@ -22,5 +22,5 @@ catocli mutation sandbox uploadFile '{
 
 #### Operation Arguments for mutation.sandbox.uploadFile ####
 
-`accountId` [ID] - (required) N/A
-`uploadFileInput` [UploadFileInput] - (required) N/A
+`accountId` [ID] - (required) Account whose sandbox reports are accessed.
+`uploadFileInput` [UploadFileInput] - (required) Name of the file to upload.

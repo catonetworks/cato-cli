@@ -46,4 +46,4 @@ catocli query policy wanNetwork policy | jq -r '.data.policy.wanNetwork.policy.r
 #### Operation Arguments for query.policy.wanNetwork.policy ####
 
 `accountId` [ID] - (required) Identifier of the account whose policy configuration is requested.
-`wanNetworkPolicyInput` [WanNetworkPolicyInput] - (required) N/A
+`wanNetworkPolicyInput` [WanNetworkPolicyInput] - (required) Parameters for this policy operation.

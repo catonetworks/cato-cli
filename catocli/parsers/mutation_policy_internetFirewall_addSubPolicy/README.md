@@ -541,5 +541,5 @@ catocli mutation policy internetFirewall addSubPolicy '{
 #### Operation Arguments for mutation.policy.internetFirewall.addSubPolicy ####
 
 `accountId` [ID] - (required) Identifier of the account whose policy configuration is changed.
-`internetFirewallAddSubPolicyInput` [InternetFirewallAddSubPolicyInput] - (required) Parameters for this policy operation.
+`internetFirewallAddSubPolicyInput` [InternetFirewallAddSubPolicyInput] - (required) Configuration supplied when working with internet firewall add sub policy.
 `internetFirewallPolicyMutationInput` [InternetFirewallPolicyMutationInput] - (required) Parameters for this policy operation.

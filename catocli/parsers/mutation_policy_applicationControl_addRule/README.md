@@ -832,5 +832,5 @@ catocli mutation policy applicationControl addRule '{
 #### Operation Arguments for mutation.policy.applicationControl.addRule ####
 
 `accountId` [ID] - (required) Identifier of the account whose policy configuration is changed.
-`applicationControlAddRuleInput` [ApplicationControlAddRuleInput] - (required) Parameters for this policy operation.
+`applicationControlAddRuleInput` [ApplicationControlAddRuleInput] - (required) Defines the Application Control rule and its placement in the policy.
 `applicationControlPolicyMutationInput` [ApplicationControlPolicyMutationInput] - (required) Parameters for this policy operation.

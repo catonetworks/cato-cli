@@ -29,4 +29,4 @@ catocli mutation policy appTenantRestriction removeRule '{
 
 `accountId` [ID] - (required) Identifier of the account whose policy configuration is changed.
 `appTenantRestrictionPolicyMutationInput` [AppTenantRestrictionPolicyMutationInput] - (required) Parameters for this policy operation.
-`appTenantRestrictionRemoveRuleInput` [AppTenantRestrictionRemoveRuleInput] - (required) Parameters for this policy operation.
+`appTenantRestrictionRemoveRuleInput` [AppTenantRestrictionRemoveRuleInput] - (required) Identifies the App Tenant Restriction rule to remove.

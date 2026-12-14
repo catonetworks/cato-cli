@@ -99,5 +99,5 @@ catocli query popLocations popLocationList '{
 
 #### Operation Arguments for query.popLocations.popLocationList ####
 
-`accountId` [ID] - (required) N/A
-`popLocationFilterInput` [PopLocationFilterInput] - (required) N/A
+`accountId` [ID] - (required) ID of the account to query PoP locations, allocated IPs and BGP profiles for.
+`popLocationFilterInput` [PopLocationFilterInput] - (required) Optional filter criteria for the returned PoP locations.

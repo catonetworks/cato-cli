@@ -1,0 +1,45 @@
+query networkConfigConnectionSlaSiteSettingsList ( $accountId:ID! $networkConfigConnectionSlaSiteSettingsListInput:NetworkConfigConnectionSlaSiteSettingsListInput!) {
+	networkConfig ( accountId:$accountId ) {
+		connectionSla {
+			siteSettingsList ( input:$networkConfigConnectionSlaSiteSettingsListInput   ) {
+				items {
+					site {
+						id
+						name
+					}
+					activePassiveThresholds {
+						mode
+						evaluationPeriodSeconds
+						packetLossPercent
+						packetLossTimeWindowPercent
+						averageLatencyMs
+						averageLatencyTimeWindowPercent
+					}
+					activeActiveThresholds {
+						mode
+						packetLossPercent
+						latencyMs
+						jitterMs
+						excludeLink
+						exclusionDurationSeconds
+					}
+					keepalive {
+						primaryIntervalSeconds
+						secondaryIntervalSeconds
+						lastResortIntervalSeconds
+					}
+					lastResortLink {
+						activateAfterSeconds
+					}
+					reconnectToPreferredPop {
+						enabled
+						intervalMinutes
+					}
+				}
+				paging {
+					total
+				}
+			}
+		}
+	}	
+}

@@ -69,6 +69,8 @@ def initParser():
     parser.add_option("--schema-only", dest="schema_only", action="store_true",
                       help="importSchema.py: regenerate GraphQL artifacts only, skipping the "
                            "geonames site-location DB rebuild (fast schema/exclusion refresh)")
+    parser.add_option("--include-rollout", action="store_true", default=False,
+                      help="Include @rollout response fields in exported GraphQL payloads")
     (options, args) = parser.parse_args()
     
     # Get credentials from profile
@@ -908,7 +910,33 @@ def main(args=None):
                     # Command line override takes precedence
                     configuration.accountID = args.accountID
                 # Otherwise use the account ID from the profile or --account-id override (already set in get_configuration)
-            response = args.func(args, configuration)
+            if getattr(args, 'stdout', False):
+                # Keep export progress/status prints off the real stdout so the
+                # data JSON (written to sys.__stdout__ by writeDataToFile) stays
+                # clean, parseable JSON. Restore stdout afterward.
+                _saved_stdout = sys.stdout
+                sys.stdout = sys.stderr
+                try:
+                    response = args.func(args, configuration)
+                finally:
+                    sys.stdout = _saved_stdout
+            else:
+                response = args.func(args, configuration)
+
+        summary = response[0] if isinstance(response, list) and response else response
+        failed = isinstance(response, ApiException) or (
+            isinstance(summary, dict) and summary.get("success") is False
+        )
+        exit_code = 1 if failed else 0
+
+        # --stdout exports already emitted the data JSON to stdout via
+        # writeDataToFile; send the run summary to stderr so stdout stays clean,
+        # parseable JSON for a caller to capture.
+        if getattr(args, 'stdout', False):
+            if response is not None and type(response) != ApiException:
+                summary = response[0] if isinstance(response, list) and response else response
+                print(json.dumps(summary, sort_keys=True, indent=4), file=sys.stderr)
+            return exit_code
 
         if type(response) == ApiException:
             print("ERROR! Status code: {}".format(response.status))
@@ -941,7 +969,8 @@ def main(args=None):
                             print(json.dumps(response[0], sort_keys=True, indent=4))
                         else:
                             print(json.dumps(response, sort_keys=True, indent=4))
-            return 0
+            return exit_code
+        return exit_code
     except KeyboardInterrupt:
         print('Operation cancelled by user (Ctrl+C).')
         exit(130)  # Standard exit code for SIGINT
@@ -1427,7 +1456,6 @@ def should_exclude_field(field_name, field_type, operation_path, parent_path):
     Excludes:
     - any field listed for the operation in the operationFieldExclusions config
       (clisettings.json), e.g. members from query.groups.groupList
-    - subPolicyId field (type: ID) from rules.rule.section and sections.section
     - access field from sections with EntityAccess type containing action field (enum: RBACAction)
     """
     # Config-driven exclusions (exact operation-path match, any nesting depth)
@@ -1437,18 +1465,6 @@ def should_exclude_field(field_name, field_type, operation_path, parent_path):
     # Only apply filtering to query.policy and mutation.policy operations
     if not operation_path or not (operation_path.startswith("query.policy") or operation_path.startswith("mutation.policy")):
         return False
-    
-    # Exclude subPolicyId field from specific sections (handles nested paths like firewall.rule.section)
-    if (field_name == "subPolicyId" and 
-        field_type.get("name") == "ID" and
-        parent_path and (
-            parent_path.endswith(".section.subPolicyId") and 
-            ("rules.rule" in parent_path or "sections.section" in parent_path or
-             "rule.rule.section" in parent_path or     # For mutations like addRule.rule.rule.section
-             "section.section" in parent_path or       # For mutations like addSection.section.section
-             "firewall.rule.section" in parent_path)   # For socketLan mutations like addRule.rule.rule.firewall.rule.section
-        )):
-        return True
     
     # Exclude access field from sections with EntityAccess type
     if (field_name == "access" and 

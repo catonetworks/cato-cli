@@ -78,4 +78,4 @@ catocli query policy wanFirewall policyList '{
 #### Operation Arguments for query.policy.wanFirewall.policyList ####
 
 `accountId` [ID] - (required) Identifier of the account whose policy configuration is requested.
-`wanFirewallPolicyListInput` [WanFirewallPolicyListInput] - (required) N/A
+`wanFirewallPolicyListInput` [WanFirewallPolicyListInput] - (required) Configuration supplied when working with wan firewall policy list.

@@ -28,5 +28,5 @@ catocli mutation policy remotePortFwd removeSection '{
 #### Operation Arguments for mutation.policy.remotePortFwd.removeSection ####
 
 `accountId` [ID] - (required) Identifier of the account whose policy configuration is changed.
-`policyRemoveSectionInput` [PolicyRemoveSectionInput] - (required) Parameters for this policy operation.
+`policyRemoveSectionInput` [PolicyRemoveSectionInput] - (required) Configuration supplied when working with policy remove section.
 `remotePortFwdPolicyMutationInput` [RemotePortFwdPolicyMutationInput] - (required) Parameters for this policy operation.

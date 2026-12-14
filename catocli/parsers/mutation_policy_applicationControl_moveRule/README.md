@@ -33,4 +33,4 @@ catocli mutation policy applicationControl moveRule '{
 
 `accountId` [ID] - (required) Identifier of the account whose policy configuration is changed.
 `applicationControlPolicyMutationInput` [ApplicationControlPolicyMutationInput] - (required) Parameters for this policy operation.
-`policyMoveRuleInput` [PolicyMoveRuleInput] - (required) Parameters for this policy operation.
+`policyMoveRuleInput` [PolicyMoveRuleInput] - (required) Identifies the rule and its destination in the policy ordering.

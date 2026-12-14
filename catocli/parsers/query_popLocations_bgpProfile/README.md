@@ -20,5 +20,5 @@ catocli query popLocations bgpProfile '{
 
 #### Operation Arguments for query.popLocations.bgpProfile ####
 
-`accountId` [ID] - (required) N/A
-`id` [ID] - (required) N/A
+`accountId` [ID] - (required) ID of the account to query PoP locations, allocated IPs and BGP profiles for.
+`id` [ID] - (required) ID of the BGP profile to return.

@@ -537,5 +537,5 @@ catocli mutation policy internetFirewall addRule '{
 #### Operation Arguments for mutation.policy.internetFirewall.addRule ####
 
 `accountId` [ID] - (required) Identifier of the account whose policy configuration is changed.
-`internetFirewallAddRuleInput` [InternetFirewallAddRuleInput] - (required) Parameters for this policy operation.
+`internetFirewallAddRuleInput` [InternetFirewallAddRuleInput] - (required) Configuration supplied when working with internet firewall add rule.
 `internetFirewallPolicyMutationInput` [InternetFirewallPolicyMutationInput] - (required) Parameters for this policy operation.

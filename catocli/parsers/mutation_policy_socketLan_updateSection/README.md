@@ -31,5 +31,5 @@ catocli mutation policy socketLan updateSection '{
 #### Operation Arguments for mutation.policy.socketLan.updateSection ####
 
 `accountId` [ID] - (required) Identifier of the account whose policy configuration is changed.
-`policyUpdateSectionInput` [PolicyUpdateSectionInput] - (required) N/A
-`socketLanPolicyMutationInput` [SocketLanPolicyMutationInput] - (required) N/A
+`policyUpdateSectionInput` [PolicyUpdateSectionInput] - (required) Parameters for this policy operation.
+`socketLanPolicyMutationInput` [SocketLanPolicyMutationInput] - (required) Parameters for this policy operation.

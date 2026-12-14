@@ -30,4 +30,4 @@ catocli mutation policy internetFirewall createPolicyRevision '{
 
 `accountId` [ID] - (required) Identifier of the account whose policy configuration is changed.
 `internetFirewallPolicyMutationInput` [InternetFirewallPolicyMutationInput] - (required) Parameters for this policy operation.
-`policyCreateRevisionInput` [PolicyCreateRevisionInput] - (required) Parameters for this policy operation.
+`policyCreateRevisionInput` [PolicyCreateRevisionInput] - (required) Configuration supplied when working with policy create revision.

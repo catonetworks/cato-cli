@@ -28,5 +28,5 @@ catocli mutation policy wanNetwork removeRule '{
 #### Operation Arguments for mutation.policy.wanNetwork.removeRule ####
 
 `accountId` [ID] - (required) Identifier of the account whose policy configuration is changed.
-`wanNetworkPolicyMutationInput` [WanNetworkPolicyMutationInput] - (required) N/A
-`wanNetworkRemoveRuleInput` [WanNetworkRemoveRuleInput] - (required) N/A
+`wanNetworkPolicyMutationInput` [WanNetworkPolicyMutationInput] - (required) Parameters for this policy operation.
+`wanNetworkRemoveRuleInput` [WanNetworkRemoveRuleInput] - (required) Parameters for this policy operation.

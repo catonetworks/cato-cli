@@ -1,0 +1,12 @@
+{
+    "operationName": "networkConfigConnectionSlaSiteSettings",
+    "query": "query networkConfigConnectionSlaSiteSettings ( $accountId:ID! $networkConfigConnectionSlaSiteSettingsInput:NetworkConfigConnectionSlaSiteSettingsInput!) {\n\tnetworkConfig ( accountId:$accountId ) {\n\t\tconnectionSla {\n\t\t\tsiteSettings ( input:$networkConfigConnectionSlaSiteSettingsInput   ) {\n\t\t\t\tsite {\n\t\t\t\t\tid\n\t\t\t\t\tname\n\t\t\t\t}\n\t\t\t\tactivePassiveThresholds {\n\t\t\t\t\tmode\n\t\t\t\t\tevaluationPeriodSeconds\n\t\t\t\t\tpacketLossPercent\n\t\t\t\t\tpacketLossTimeWindowPercent\n\t\t\t\t\taverageLatencyMs\n\t\t\t\t\taverageLatencyTimeWindowPercent\n\t\t\t\t}\n\t\t\t\tactiveActiveThresholds {\n\t\t\t\t\tmode\n\t\t\t\t\tpacketLossPercent\n\t\t\t\t\tlatencyMs\n\t\t\t\t\tjitterMs\n\t\t\t\t\texcludeLink\n\t\t\t\t\texclusionDurationSeconds\n\t\t\t\t}\n\t\t\t\tkeepalive {\n\t\t\t\t\tprimaryIntervalSeconds\n\t\t\t\t\tsecondaryIntervalSeconds\n\t\t\t\t\tlastResortIntervalSeconds\n\t\t\t\t}\n\t\t\t\tlastResortLink {\n\t\t\t\t\tactivateAfterSeconds\n\t\t\t\t}\n\t\t\t\treconnectToPreferredPop {\n\t\t\t\t\tenabled\n\t\t\t\t\tintervalMinutes\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t}\t\n}",
+    "variables": {
+        "networkConfigConnectionSlaSiteSettingsInput": {
+            "site": {
+                "by": "ID",
+                "input": "string"
+            }
+        }
+    }
+}

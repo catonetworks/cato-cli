@@ -29,5 +29,5 @@ catocli mutation popLocationMutations addBgpProfile '{
 
 #### Operation Arguments for mutation.popLocationMutations.addBgpProfile ####
 
-`accountId` [ID] - (required) N/A
-`popLocationAddBgpProfileInput` [PopLocationAddBgpProfileInput] - (required) N/A
+`accountId` [ID] - (required) ID of the account whose allocated IPs and BGP profiles are changed.
+`popLocationAddBgpProfileInput` [PopLocationAddBgpProfileInput] - (required) Name, description and BGP communities of the new profile.

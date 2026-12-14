@@ -14,4 +14,4 @@ catocli query rbac roleManagement permissionCatalog --json-file query.rbac.roleM
 
 #### Operation Arguments for query.rbac.roleManagement.permissionCatalog ####
 
-`accountId` [ID] - (required) N/A
+`accountId` [ID] - (required) ID of the account whose roles, permissions, and role assignments are queried.

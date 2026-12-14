@@ -1,0 +1,40 @@
+mutation networkConfigSocketWebUiUpdateLanAccess ( $accountId:ID! $networkConfigSocketWebUiUpdateLanAccessInput:NetworkConfigSocketWebUiUpdateLanAccessInput! $networkConfigSocketWebUiLanAccessSiteOverrideListInput:NetworkConfigSocketWebUiLanAccessSiteOverrideListInput!) {
+	networkConfig ( accountId:$accountId ) {
+		socketWebUi {
+			updateLanAccess ( input:$networkConfigSocketWebUiUpdateLanAccessInput   ) {
+				lanAccess {
+					blockAccess
+					siteOverrideList ( input:$networkConfigSocketWebUiLanAccessSiteOverrideListInput   ) {
+						items {
+							site {
+								id
+								name
+							}
+							blockAccess
+							allowedSources {
+								ip {
+									value
+									description
+								}
+								cidr {
+									value
+									description
+								}
+								ipRange {
+									value {
+										from
+										to
+									}
+									description
+								}
+							}
+						}
+						paging {
+							total
+						}
+					}
+				}
+			}
+		}
+	}	
+}

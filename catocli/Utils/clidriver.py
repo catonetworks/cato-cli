@@ -54,6 +54,7 @@ from ..parsers.mutation_reporting import mutation_reporting_parse
 from ..parsers.mutation_sandbox import mutation_sandbox_parse
 from ..parsers.mutation_site import mutation_site_parse
 from ..parsers.mutation_sites import mutation_sites_parse
+from ..parsers.mutation_socket import mutation_socket_parse
 from ..parsers.mutation_user import mutation_user_parse
 from ..parsers.mutation_webProxyConfig import mutation_webProxyConfig_parse
 from ..parsers.mutation_xdr import mutation_xdr_parse
@@ -269,6 +270,7 @@ mutation_reporting_parser = mutation_reporting_parse(mutation_subparsers)
 mutation_sandbox_parser = mutation_sandbox_parse(mutation_subparsers)
 mutation_site_parser = mutation_site_parse(mutation_subparsers)
 mutation_sites_parser = mutation_sites_parse(mutation_subparsers)
+mutation_socket_parser = mutation_socket_parse(mutation_subparsers)
 mutation_user_parser = mutation_user_parse(mutation_subparsers)
 mutation_webProxyConfig_parser = mutation_webProxyConfig_parse(mutation_subparsers)
 mutation_xdr_parser = mutation_xdr_parse(mutation_subparsers)
@@ -433,6 +435,12 @@ def main(args=None):
             else:
                 response = args.func(args, configuration)
 
+        summary = response[0] if isinstance(response, list) and response else response
+        failed = isinstance(response, ApiException) or (
+            isinstance(summary, dict) and summary.get("success") is False
+        )
+        exit_code = 1 if failed else 0
+
         # --stdout exports already emitted the data JSON to stdout via
         # writeDataToFile; send the run summary to stderr so stdout stays clean,
         # parseable JSON for a caller to capture.
@@ -440,7 +448,7 @@ def main(args=None):
             if response is not None and type(response) != ApiException:
                 summary = response[0] if isinstance(response, list) and response else response
                 print(json.dumps(summary, sort_keys=True, indent=4), file=sys.stderr)
-            return 0
+            return exit_code
 
         if type(response) == ApiException:
             print("ERROR! Status code: {}".format(response.status))
@@ -473,7 +481,8 @@ def main(args=None):
                             print(json.dumps(response[0], sort_keys=True, indent=4))
                         else:
                             print(json.dumps(response, sort_keys=True, indent=4))
-            return 0
+            return exit_code
+        return exit_code
     except KeyboardInterrupt:
         print('Operation cancelled by user (Ctrl+C).')
         exit(130)  # Standard exit code for SIGINT

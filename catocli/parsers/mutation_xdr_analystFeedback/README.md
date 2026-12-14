@@ -32,5 +32,5 @@ catocli mutation xdr analystFeedback '{
 
 #### Operation Arguments for mutation.xdr.analystFeedback ####
 
-`accountId` [ID] - (required) N/A
-`analystFeedbackInput` [AnalystFeedbackInput] - (required) N/A
+`accountId` [ID] - (required) ID of the account whose stories to update.
+`analystFeedbackInput` [AnalystFeedbackInput] - (required) The story ID and feedback values to save.

@@ -8,6 +8,7 @@ mutation ztnaAppConnectorAssignSocketToZtnaAppConnector ( $accountId:ID! $assign
 				description
 				serialNumber
 				socketId
+				managementIp
 				type
 				socketModel
 				isRegistered
@@ -43,22 +44,18 @@ mutation ztnaAppConnectorAssignSocketToZtnaAppConnector ( $accountId:ID! $assign
 					versionUpdateTime
 					rollbackEligibleUntil
 					upgradesPaused
+					upgrade {
+						status
+						targetVersion
+					}
 				}
 				pooledBandwidthAllocation {
 					allocationId
 					licenseId
 					bw
 				}
-				lanInterface {
-					ipAssignment
-					staticAddress {
-						localIp
-						subnet
-						gateway
-						primaryDnsServer
-						secondaryDnsServer
-					}
-				}
+				upstreamMaxBandwidthMbps
+				downstreamMaxBandwidthMbps
 			}
 		}
 	}	

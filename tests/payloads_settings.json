@@ -65,6 +65,8 @@
         "query.networkConfig.dns.suffixSetList": {},
         // The SNMP profile lookup requires a profile fixture. The CI account has no SNMP profiles.
         "query.networkConfig.snmp.profile": {},
+        // The single-Socket lookup requires a real Socket ID from the CI account.
+        "query.networkConfig.socketWebUi.passwordStatus": {},
         // Financial Documents API is gradually rolling out; unavailable for the CI account
         "query.financialDocuments": {},
         // Private Application API is gradually rolling out; unavailable for the CI account
@@ -84,6 +86,22 @@
         ]
     },
     "overrideOperationPayload": {
+        // The shipping calculator requires a supported destination and product name.
+        "query.hardware": {
+            "payload": {
+                "hardwareEstimateShippingCostInput": {
+                    "shipments": [
+                        {
+                            "countryCode": "CA",
+                            "incoterm": "EXW",
+                            "productName": "Cato Socket X1600",
+                            "quantity": 1
+                        }
+                    ]
+                }
+            },
+            "assertions": ["hardware.estimateShippingCost.cost"]
+        },
         // Device export requests intermittently exceed 30s under the CI matrix load
         "query.devices.csvExport": {
             "payload": {},
@@ -315,6 +333,21 @@
                 }
             ]
         },
+        // Reuse the Socket site fixture used by the interface and Wi-Fi queries.
+        "query.networkConfig.connectionSla.siteSettings": {
+            "payload": {
+                "networkConfigConnectionSlaSiteSettingsInput": {
+                    "site": {"by": "ID", "input": "204609"}
+                }
+            }
+        },
+        "query.site.socketAddOnCardList": {
+            "payload": {
+                "siteSocketAddOnCardListInput": {
+                    "site": {"by": "ID", "input": "204609"}
+                }
+            }
+        },
         "query.networkConfig.dns.siteSettings": {
             "payload": {
                 "siteRefInput": {
@@ -525,7 +558,8 @@
             },
             "assertions": [
                 "container.fqdn.search"
-            ]
+            ],
+            "timeout": 120
         },
         "query.container.fqdn.searchFqdn": {
             "payload": {

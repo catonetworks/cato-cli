@@ -1,0 +1,53 @@
+query rbacAdminRolesAssignmentList ( $accountId:ID! $rbacAdminRolesAssignmentListInput:RbacAdminRolesAssignmentListInput!) {
+	rbac ( accountId:$accountId ) {
+		adminRoles {
+			assignmentList ( input:$rbacAdminRolesAssignmentListInput   ) {
+				items {
+					id
+					admin {
+						id
+						name
+					}
+					role {
+						id
+						name
+						description
+						isPredefined
+					}
+					managedRole {
+						role {
+							id
+							name
+							description
+							isPredefined
+						}
+						allowedAccount {
+							id
+							name
+						}
+					}
+					allowedEntity {
+						id
+						type
+						name
+						action
+					}
+					allowAllSites
+					allowAllUsers
+					dataObfuscationStatus
+					audit {
+						updatedTime
+						updatedBy {
+							id
+							name
+						}
+					}
+					source
+				}
+				paging {
+					total
+				}
+			}
+		}
+	}	
+}

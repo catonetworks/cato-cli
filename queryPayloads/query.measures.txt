@@ -1,0 +1,16 @@
+query measures ( $accountID:ID! $timeFrame:TimeFrame! $measuresMeasure:[MeasuresMeasure] $measuresDimension:[MeasuresDimension] $measuresFilter:[[MeasuresFilter!]!] $contextTypes:[MeasuresContextType!]! $measuresPostAggFilter:[[MeasuresPostAggFilter!]!] $measuresSort:[MeasuresSort!] $limit:Int $from:Int) {
+	measures ( accountID:$accountID timeFrame:$timeFrame measures:$measuresMeasure dimensions:$measuresDimension advancedFilters:$measuresFilter contextTypes:$contextTypes advancedPostAggFilters:$measuresPostAggFilter sort:$measuresSort ) {
+		id
+		from
+		to
+		total
+		totalCount
+		totals
+		records ( limit:$limit  from:$from  )  {
+			fieldsUnitTypes
+			fieldsMap
+			trends
+			prevTimeFrame
+		}
+	}	
+}

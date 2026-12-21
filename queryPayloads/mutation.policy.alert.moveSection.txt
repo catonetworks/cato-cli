@@ -1,0 +1,45 @@
+mutation policyAlertMoveSection ( $accountId:ID! $alertPolicyMutationInput:AlertPolicyMutationInput $policyMoveSectionInput:PolicyMoveSectionInput!) {
+	policy ( accountId:$accountId ) {
+		alert ( input:$alertPolicyMutationInput  )  {
+			moveSection ( input:$policyMoveSectionInput   ) {
+				section {
+					audit {
+						updatedTime
+						updatedBy
+					}
+					metadata {
+						lock {
+							lockingAdminEmail
+							lockingTime
+							lockingRevisionId
+						}
+					}
+					section {
+						id
+						name
+						subPolicyId
+					}
+					properties
+				}
+				status
+				errors {
+					errorMessage
+					errorCode
+				}
+				revision {
+					id
+					name
+					description
+					changes
+					createdTime
+					updatedTime
+					state
+					audit {
+						publishedTime
+						publishedBy
+					}
+				}
+			}
+		}
+	}	
+}

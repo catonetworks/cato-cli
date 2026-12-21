@@ -1,0 +1,1264 @@
+{
+    "args": {
+        "accountId": {
+            "defaultValue": null,
+            "description": "ID of the account whose roles, permissions, and role assignments are queried.",
+            "id_str": "accountId",
+            "name": "accountId",
+            "path": "accountId",
+            "requestStr": "$accountId:ID! ",
+            "required": true,
+            "responseStr": "accountId:$accountId ",
+            "type": {
+                "kind": [
+                    "NON_NULL",
+                    "SCALAR"
+                ],
+                "name": "ID",
+                "non_null": false
+            },
+            "varName": "accountId"
+        }
+    },
+    "childOperations": {
+        "adminRoles": {
+            "args": {},
+            "deprecationReason": null,
+            "description": "Queries for the role assignments of the account's admins: the roles an admin holds on the account,\na reseller admin's managed roles, and the entities the admin's access is limited to.\nIAM is the system of record for them.",
+            "isDeprecated": false,
+            "name": "adminRoles",
+            "type": {
+                "kind": "NON_NULL",
+                "name": null,
+                "ofType": {
+                    "kind": "OBJECT",
+                    "name": "RbacAdminRolesQueries",
+                    "ofType": null
+                }
+            }
+        },
+        "assignment": {
+            "args": {
+                "assignment___adminId": {
+                    "defaultValue": null,
+                    "description": "Unique identifier of the admin.",
+                    "id_str": "assignment___adminId",
+                    "name": "adminId",
+                    "path": "assignment.adminId",
+                    "requestStr": "$adminId:ID! ",
+                    "required": true,
+                    "responseStr": "adminId:$adminId ",
+                    "type": {
+                        "kind": [
+                            "NON_NULL",
+                            "SCALAR"
+                        ],
+                        "name": "ID",
+                        "non_null": false
+                    },
+                    "varName": "adminId"
+                }
+            },
+            "deprecationReason": null,
+            "description": "The role assignment of one admin of the account. Null when no admin with that id is listed on the account,\nor when the id is a service principal's: the admins behind API keys and service-principal admins have no\nassignment here.",
+            "isDeprecated": false,
+            "name": "assignment",
+            "type": {
+                "kind": "OBJECT",
+                "name": "RbacAdminRolesAssignment",
+                "ofType": null
+            }
+        }
+    },
+    "deprecationReason": null,
+    "description": "Queries for roles, permissions, and role assignments.",
+    "fieldTypes": {},
+    "isDeprecated": false,
+    "name": "rbac",
+    "operationArgs": {
+        "accountId": {
+            "defaultValue": null,
+            "description": "ID of the account whose roles, permissions, and role assignments are queried.",
+            "id_str": "accountId",
+            "name": "accountId",
+            "path": "accountId",
+            "requestStr": "$accountId:ID! ",
+            "required": true,
+            "responseStr": "accountId:$accountId ",
+            "type": {
+                "kind": [
+                    "NON_NULL",
+                    "SCALAR"
+                ],
+                "name": "ID",
+                "non_null": false
+            },
+            "varName": "accountId"
+        },
+        "adminId": {
+            "defaultValue": null,
+            "description": "Unique identifier of the admin.",
+            "id_str": "assignment___adminId",
+            "name": "adminId",
+            "path": "assignment.adminId",
+            "requestStr": "$adminId:ID! ",
+            "required": true,
+            "responseStr": "adminId:$adminId ",
+            "type": {
+                "kind": [
+                    "NON_NULL",
+                    "SCALAR"
+                ],
+                "name": "ID",
+                "non_null": false
+            },
+            "varName": "adminId"
+        }
+    },
+    "path": "query.rbac.adminRoles.assignment",
+    "type": {
+        "definition": {
+            "description": null,
+            "enumValues": null,
+            "fields": {
+                "adminRoles": {
+                    "args": {},
+                    "deprecationReason": null,
+                    "description": "Queries for the role assignments of the account's admins: the roles an admin holds on the account,\na reseller admin's managed roles, and the entities the admin's access is limited to.\nIAM is the system of record for them.",
+                    "id_str": "adminRoles",
+                    "isDeprecated": false,
+                    "name": "adminRoles",
+                    "path": "adminRoles",
+                    "requestStr": "$rbacAdminRolesQueries:RbacAdminRolesQueries! ",
+                    "required": true,
+                    "responseStr": "adminRoles:$rbacAdminRolesQueries ",
+                    "type": {
+                        "definition": {
+                            "description": "Queries for the role assignments of the account's admins.",
+                            "enumValues": null,
+                            "fields": {
+                                "assignment": {
+                                    "args": {
+                                        "assignment___adminId": {
+                                            "defaultValue": null,
+                                            "description": "Unique identifier of the admin.",
+                                            "id_str": "assignment___adminId",
+                                            "name": "adminId",
+                                            "path": "assignment.adminId",
+                                            "requestStr": "$adminId:ID! ",
+                                            "required": true,
+                                            "responseStr": "adminId:$adminId ",
+                                            "type": {
+                                                "kind": [
+                                                    "NON_NULL",
+                                                    "SCALAR"
+                                                ],
+                                                "name": "ID",
+                                                "non_null": false
+                                            },
+                                            "varName": "adminId"
+                                        }
+                                    },
+                                    "deprecationReason": null,
+                                    "description": "The role assignment of one admin of the account. Null when no admin with that id is listed on the account,\nor when the id is a service principal's: the admins behind API keys and service-principal admins have no\nassignment here.",
+                                    "id_str": "adminRoles___assignment",
+                                    "isDeprecated": false,
+                                    "name": "assignment",
+                                    "path": "adminRoles.assignment",
+                                    "requestStr": "$rbacAdminRolesAssignment:RbacAdminRolesAssignment ",
+                                    "required": false,
+                                    "responseStr": "assignment:$rbacAdminRolesAssignment ",
+                                    "type": {
+                                        "definition": {
+                                            "description": "The role assignment of one admin on the account: the roles it holds here, a reseller admin's managed roles, and\nthe entity scope it carries. An admin has exactly one assignment per account it is listed on. The\nscope fields (`allowedEntity`, `allowAllSites`, `allowAllUsers`) are the assignment's scope on this account as\nthe platform projects it, the stored grants, those of a feature-gated policy type the account has disabled or\nwhose enablement the platform could not read left out, plus the \"All X\" EDIT grant each feature-gated policy type (LAN\nfirewall, TLS inspection, network rules and split tunnel sub-policies, AI security guards and homegrown agents)\nimplies while the account has it enabled, unless the assignment stores an entry for that \"All X\" group itself\n(VIEW is shown instead, NONE omits the entry; an entry for one policy of the type does not override it; the WAN\nand Internet firewall policy types imply no grant, their \"All\" groups are stored entries like any other), and\nnot the admin's effective access:\nan admin\nimported from another account has no entity scope on this account's assignment (an empty list and NONE twice)\nand is authorized on this account's entities through the roles it holds here and its home account's assignment,\nand the unrestricted scope is a set of \"All X\" EDIT entries (what `allowedEntity.set: []` stores), so an empty\n`allowedEntity` alone is no guarantee of unrestricted access. `dataObfuscationStatus` is the effective decision\nfor the admin on this account, an imported admin's home account policy included.",
+                                            "enumValues": null,
+                                            "fields": {
+                                                "admin": {
+                                                    "args": {},
+                                                    "deprecationReason": null,
+                                                    "description": "The admin the roles are assigned to.",
+                                                    "id_str": "adminRoles___assignment___admin",
+                                                    "isDeprecated": false,
+                                                    "name": "admin",
+                                                    "path": "adminRoles.assignment.admin",
+                                                    "requestStr": "$adminRef:AdminRef! ",
+                                                    "required": true,
+                                                    "responseStr": "admin:$adminRef ",
+                                                    "type": {
+                                                        "definition": {
+                                                            "description": "A reference identifying the Admin object. ID: Unique Admin Identifier, Name: The Admin Name",
+                                                            "enumValues": null,
+                                                            "fields": {
+                                                                "id": {
+                                                                    "args": {},
+                                                                    "deprecationReason": null,
+                                                                    "description": "Unique identifier of the administrator.",
+                                                                    "id_str": "adminRoles___assignment___admin___id",
+                                                                    "isDeprecated": false,
+                                                                    "name": "id",
+                                                                    "path": "adminRoles.assignment.admin.id",
+                                                                    "requestStr": "$id:ID! ",
+                                                                    "required": true,
+                                                                    "responseStr": "id:$id ",
+                                                                    "type": {
+                                                                        "kind": [
+                                                                            "NON_NULL",
+                                                                            "SCALAR"
+                                                                        ],
+                                                                        "name": "ID",
+                                                                        "non_null": false
+                                                                    },
+                                                                    "varName": "id"
+                                                                },
+                                                                "name": {
+                                                                    "args": {},
+                                                                    "deprecationReason": null,
+                                                                    "description": "Display name of the administrator.",
+                                                                    "id_str": "adminRoles___assignment___admin___name",
+                                                                    "isDeprecated": false,
+                                                                    "name": "name",
+                                                                    "path": "adminRoles.assignment.admin.name",
+                                                                    "requestStr": "$name:String! ",
+                                                                    "required": true,
+                                                                    "responseStr": "name:$name ",
+                                                                    "type": {
+                                                                        "kind": [
+                                                                            "NON_NULL",
+                                                                            "SCALAR"
+                                                                        ],
+                                                                        "name": "String",
+                                                                        "non_null": false
+                                                                    },
+                                                                    "varName": "name"
+                                                                }
+                                                            },
+                                                            "inputFields": null,
+                                                            "interfaces": {},
+                                                            "kind": "OBJECT",
+                                                            "name": "AdminRef",
+                                                            "possibleTypes": null
+                                                        },
+                                                        "indexType": "object",
+                                                        "kind": [
+                                                            "NON_NULL",
+                                                            "OBJECT"
+                                                        ],
+                                                        "name": "AdminRef",
+                                                        "non_null": false
+                                                    },
+                                                    "varName": "adminRef"
+                                                },
+                                                "allowAllSites": {
+                                                    "args": {},
+                                                    "deprecationReason": null,
+                                                    "description": "The access the assignment grants on every site of this account, including sites added later. NONE for an\nadmin imported from another account, whose assignment here carries no entity scope.",
+                                                    "id_str": "adminRoles___assignment___allowAllSites",
+                                                    "isDeprecated": false,
+                                                    "name": "allowAllSites",
+                                                    "path": "adminRoles.assignment.allowAllSites",
+                                                    "requestStr": "$allowAllSites:RBACAction! ",
+                                                    "required": true,
+                                                    "responseStr": "allowAllSites:$allowAllSites ",
+                                                    "type": {
+                                                        "definition": {
+                                                            "description": "Level of access granted to an entity.",
+                                                            "enumValues": [
+                                                                {
+                                                                    "deprecationReason": null,
+                                                                    "description": "No access to the resource or entity.",
+                                                                    "isDeprecated": false,
+                                                                    "name": "NONE"
+                                                                },
+                                                                {
+                                                                    "deprecationReason": null,
+                                                                    "description": "Permission to view the resource or entity.",
+                                                                    "isDeprecated": false,
+                                                                    "name": "VIEW"
+                                                                },
+                                                                {
+                                                                    "deprecationReason": null,
+                                                                    "description": "Permission to modify the resource or entity.",
+                                                                    "isDeprecated": false,
+                                                                    "name": "EDIT"
+                                                                }
+                                                            ],
+                                                            "fields": null,
+                                                            "inputFields": null,
+                                                            "interfaces": null,
+                                                            "kind": "ENUM",
+                                                            "name": "RBACAction",
+                                                            "possibleTypes": null
+                                                        },
+                                                        "indexType": "enum",
+                                                        "kind": [
+                                                            "NON_NULL",
+                                                            "ENUM"
+                                                        ],
+                                                        "name": "RBACAction",
+                                                        "non_null": false
+                                                    },
+                                                    "varName": "allowAllSites"
+                                                },
+                                                "allowAllUsers": {
+                                                    "args": {},
+                                                    "deprecationReason": null,
+                                                    "description": "The access the assignment grants on every user of this account, including users added later. NONE for an\nadmin imported from another account, whose assignment here carries no entity scope.",
+                                                    "id_str": "adminRoles___assignment___allowAllUsers",
+                                                    "isDeprecated": false,
+                                                    "name": "allowAllUsers",
+                                                    "path": "adminRoles.assignment.allowAllUsers",
+                                                    "requestStr": "$allowAllUsers:RBACAction! ",
+                                                    "required": true,
+                                                    "responseStr": "allowAllUsers:$allowAllUsers ",
+                                                    "type": {
+                                                        "definition": {
+                                                            "description": "Level of access granted to an entity.",
+                                                            "enumValues": [
+                                                                {
+                                                                    "deprecationReason": null,
+                                                                    "description": "No access to the resource or entity.",
+                                                                    "isDeprecated": false,
+                                                                    "name": "NONE"
+                                                                },
+                                                                {
+                                                                    "deprecationReason": null,
+                                                                    "description": "Permission to view the resource or entity.",
+                                                                    "isDeprecated": false,
+                                                                    "name": "VIEW"
+                                                                },
+                                                                {
+                                                                    "deprecationReason": null,
+                                                                    "description": "Permission to modify the resource or entity.",
+                                                                    "isDeprecated": false,
+                                                                    "name": "EDIT"
+                                                                }
+                                                            ],
+                                                            "fields": null,
+                                                            "inputFields": null,
+                                                            "interfaces": null,
+                                                            "kind": "ENUM",
+                                                            "name": "RBACAction",
+                                                            "possibleTypes": null
+                                                        },
+                                                        "indexType": "enum",
+                                                        "kind": [
+                                                            "NON_NULL",
+                                                            "ENUM"
+                                                        ],
+                                                        "name": "RBACAction",
+                                                        "non_null": false
+                                                    },
+                                                    "varName": "allowAllUsers"
+                                                },
+                                                "allowedEntity": {
+                                                    "args": {},
+                                                    "deprecationReason": null,
+                                                    "description": "The entities of this account the assignment grants the admin access to, as the platform projects them (see\nthe type: an implied \"All X\" EDIT grant appears here with no stored entry behind it), each with the access\ngranted on it. Empty when the assignment projects no entity grant, which says nothing about the admin's\neffective access by itself, and always for an admin imported from another account, whose assignment here\ncarries no entity scope.",
+                                                    "id_str": "adminRoles___assignment___allowedEntity",
+                                                    "isDeprecated": false,
+                                                    "name": "allowedEntity",
+                                                    "path": "adminRoles.assignment.allowedEntity",
+                                                    "requestStr": "$authorizedEntity:[AuthorizedEntity!]! ",
+                                                    "required": true,
+                                                    "responseStr": "allowedEntity:$authorizedEntity ",
+                                                    "type": {
+                                                        "definition": {
+                                                            "description": "An entity an admin's access is limited to, with the access granted on it.",
+                                                            "enumValues": null,
+                                                            "fields": {
+                                                                "action": {
+                                                                    "args": {},
+                                                                    "deprecationReason": null,
+                                                                    "description": "The access granted on the entity.",
+                                                                    "id_str": "adminRoles___assignment___allowedEntity___action",
+                                                                    "isDeprecated": false,
+                                                                    "name": "action",
+                                                                    "path": "adminRoles.assignment.allowedEntity.action",
+                                                                    "requestStr": "$action:RBACAction! ",
+                                                                    "required": true,
+                                                                    "responseStr": "action:$action ",
+                                                                    "type": {
+                                                                        "definition": {
+                                                                            "description": "Level of access granted to an entity.",
+                                                                            "enumValues": [
+                                                                                {
+                                                                                    "deprecationReason": null,
+                                                                                    "description": "No access to the resource or entity.",
+                                                                                    "isDeprecated": false,
+                                                                                    "name": "NONE"
+                                                                                },
+                                                                                {
+                                                                                    "deprecationReason": null,
+                                                                                    "description": "Permission to view the resource or entity.",
+                                                                                    "isDeprecated": false,
+                                                                                    "name": "VIEW"
+                                                                                },
+                                                                                {
+                                                                                    "deprecationReason": null,
+                                                                                    "description": "Permission to modify the resource or entity.",
+                                                                                    "isDeprecated": false,
+                                                                                    "name": "EDIT"
+                                                                                }
+                                                                            ],
+                                                                            "fields": null,
+                                                                            "inputFields": null,
+                                                                            "interfaces": null,
+                                                                            "kind": "ENUM",
+                                                                            "name": "RBACAction",
+                                                                            "possibleTypes": null
+                                                                        },
+                                                                        "indexType": "enum",
+                                                                        "kind": [
+                                                                            "NON_NULL",
+                                                                            "ENUM"
+                                                                        ],
+                                                                        "name": "RBACAction",
+                                                                        "non_null": false
+                                                                    },
+                                                                    "varName": "action"
+                                                                },
+                                                                "id": {
+                                                                    "args": {},
+                                                                    "deprecationReason": null,
+                                                                    "description": "Unique identifier of the entity.",
+                                                                    "id_str": "adminRoles___assignment___allowedEntity___id",
+                                                                    "isDeprecated": false,
+                                                                    "name": "id",
+                                                                    "path": "adminRoles.assignment.allowedEntity.id",
+                                                                    "requestStr": "$id:ID! ",
+                                                                    "required": true,
+                                                                    "responseStr": "id:$id ",
+                                                                    "type": {
+                                                                        "kind": [
+                                                                            "NON_NULL",
+                                                                            "SCALAR"
+                                                                        ],
+                                                                        "name": "ID",
+                                                                        "non_null": false
+                                                                    },
+                                                                    "varName": "id"
+                                                                },
+                                                                "name": {
+                                                                    "args": {},
+                                                                    "deprecationReason": null,
+                                                                    "description": "Name of the entity. When the name cannot be resolved, null or a placeholder naming the entity's type and id,\nsuch as `Wan Firewall Policy: 1234`.",
+                                                                    "id_str": "adminRoles___assignment___allowedEntity___name",
+                                                                    "isDeprecated": false,
+                                                                    "name": "name",
+                                                                    "path": "adminRoles.assignment.allowedEntity.name",
+                                                                    "requestStr": "$name:String ",
+                                                                    "required": false,
+                                                                    "responseStr": "name:$name ",
+                                                                    "type": {
+                                                                        "kind": [
+                                                                            "SCALAR"
+                                                                        ],
+                                                                        "name": "String",
+                                                                        "non_null": false
+                                                                    },
+                                                                    "varName": "name"
+                                                                },
+                                                                "type": {
+                                                                    "args": {},
+                                                                    "deprecationReason": null,
+                                                                    "description": "The kind of entity.",
+                                                                    "id_str": "adminRoles___assignment___allowedEntity___type",
+                                                                    "isDeprecated": false,
+                                                                    "name": "type",
+                                                                    "path": "adminRoles.assignment.allowedEntity.type",
+                                                                    "requestStr": "$type:AuthorizedEntityType! ",
+                                                                    "required": true,
+                                                                    "responseStr": "type:$type ",
+                                                                    "type": {
+                                                                        "definition": {
+                                                                            "description": "The kinds of entity an admin's access can be limited to.",
+                                                                            "enumValues": [
+                                                                                {
+                                                                                    "deprecationReason": null,
+                                                                                    "description": "A site of the account.",
+                                                                                    "isDeprecated": false,
+                                                                                    "name": "SITE"
+                                                                                },
+                                                                                {
+                                                                                    "deprecationReason": null,
+                                                                                    "description": "A group of users.",
+                                                                                    "isDeprecated": false,
+                                                                                    "name": "USERSGROUP"
+                                                                                },
+                                                                                {
+                                                                                    "deprecationReason": null,
+                                                                                    "description": "A group of sites, users, or other entities.",
+                                                                                    "isDeprecated": false,
+                                                                                    "name": "GROUP"
+                                                                                },
+                                                                                {
+                                                                                    "deprecationReason": null,
+                                                                                    "description": "A predefined system group, such as All Sites or All Users.",
+                                                                                    "isDeprecated": false,
+                                                                                    "name": "SYSTEMGROUP"
+                                                                                },
+                                                                                {
+                                                                                    "deprecationReason": null,
+                                                                                    "description": "The WAN Firewall policy.",
+                                                                                    "isDeprecated": false,
+                                                                                    "name": "WAN_FIREWALL_POLICY"
+                                                                                },
+                                                                                {
+                                                                                    "deprecationReason": null,
+                                                                                    "description": "The Internet Firewall policy.",
+                                                                                    "isDeprecated": false,
+                                                                                    "name": "INTERNET_FIREWALL_POLICY"
+                                                                                },
+                                                                                {
+                                                                                    "deprecationReason": null,
+                                                                                    "description": "The LAN Firewall policy.",
+                                                                                    "isDeprecated": false,
+                                                                                    "name": "LAN_FIREWALL_POLICY"
+                                                                                },
+                                                                                {
+                                                                                    "deprecationReason": null,
+                                                                                    "description": "The TLS Inspection policy.",
+                                                                                    "isDeprecated": false,
+                                                                                    "name": "TLS_INSPECT_POLICY"
+                                                                                },
+                                                                                {
+                                                                                    "deprecationReason": null,
+                                                                                    "description": "An AI Security guard.",
+                                                                                    "isDeprecated": false,
+                                                                                    "name": "AI_SECURITY_GUARD"
+                                                                                },
+                                                                                {
+                                                                                    "deprecationReason": null,
+                                                                                    "description": "An AI Security homegrown agent.",
+                                                                                    "isDeprecated": false,
+                                                                                    "name": "AI_SECURITY_HOMEGROWN_AGENT"
+                                                                                },
+                                                                                {
+                                                                                    "deprecationReason": null,
+                                                                                    "description": "The Network Rules sub-policy.",
+                                                                                    "isDeprecated": false,
+                                                                                    "name": "WAN_NETWORK_POLICY"
+                                                                                },
+                                                                                {
+                                                                                    "deprecationReason": null,
+                                                                                    "description": "The Split Tunnel sub-policy.",
+                                                                                    "isDeprecated": false,
+                                                                                    "name": "SPLIT_TUNNEL_POLICY"
+                                                                                }
+                                                                            ],
+                                                                            "fields": null,
+                                                                            "inputFields": null,
+                                                                            "interfaces": null,
+                                                                            "kind": "ENUM",
+                                                                            "name": "AuthorizedEntityType",
+                                                                            "possibleTypes": null
+                                                                        },
+                                                                        "indexType": "enum",
+                                                                        "kind": [
+                                                                            "NON_NULL",
+                                                                            "ENUM"
+                                                                        ],
+                                                                        "name": "AuthorizedEntityType",
+                                                                        "non_null": false
+                                                                    },
+                                                                    "varName": "type"
+                                                                }
+                                                            },
+                                                            "inputFields": null,
+                                                            "interfaces": {},
+                                                            "kind": "OBJECT",
+                                                            "name": "AuthorizedEntity",
+                                                            "possibleTypes": null
+                                                        },
+                                                        "indexType": "object",
+                                                        "kind": [
+                                                            "NON_NULL",
+                                                            "LIST",
+                                                            "NON_NULL",
+                                                            "OBJECT"
+                                                        ],
+                                                        "name": "AuthorizedEntity",
+                                                        "non_null": false
+                                                    },
+                                                    "varName": "authorizedEntity"
+                                                },
+                                                "audit": {
+                                                    "args": {},
+                                                    "deprecationReason": null,
+                                                    "description": "Who last changed the assignment and when. Null for an assignment that has not changed since change\nrecords were introduced.",
+                                                    "id_str": "adminRoles___assignment___audit",
+                                                    "isDeprecated": false,
+                                                    "name": "audit",
+                                                    "path": "adminRoles.assignment.audit",
+                                                    "requestStr": "$auditingMetadata:AuditingMetadata ",
+                                                    "required": false,
+                                                    "responseStr": "audit:$auditingMetadata ",
+                                                    "type": {
+                                                        "definition": {
+                                                            "description": "Information about the most recent update to an object.",
+                                                            "enumValues": null,
+                                                            "fields": {
+                                                                "updatedBy": {
+                                                                    "args": {},
+                                                                    "deprecationReason": null,
+                                                                    "description": "Administrator or API key that last updated the object.",
+                                                                    "id_str": "adminRoles___assignment___audit___updatedBy",
+                                                                    "isDeprecated": false,
+                                                                    "name": "updatedBy",
+                                                                    "path": "adminRoles.assignment.audit.updatedBy",
+                                                                    "requestStr": "$actorRef:ActorRef! ",
+                                                                    "required": true,
+                                                                    "responseStr": "updatedBy:$actorRef ",
+                                                                    "type": {
+                                                                        "definition": {
+                                                                            "description": "Identifies the administrator or API key that performed an action.",
+                                                                            "enumValues": null,
+                                                                            "fields": {
+                                                                                "id": {
+                                                                                    "args": {},
+                                                                                    "deprecationReason": null,
+                                                                                    "description": "ID of the administrator or API key.",
+                                                                                    "id_str": "adminRoles___assignment___audit___updatedBy___id",
+                                                                                    "isDeprecated": false,
+                                                                                    "name": "id",
+                                                                                    "path": "adminRoles.assignment.audit.updatedBy.id",
+                                                                                    "requestStr": "$id:ID! ",
+                                                                                    "required": true,
+                                                                                    "responseStr": "id:$id ",
+                                                                                    "type": {
+                                                                                        "kind": [
+                                                                                            "NON_NULL",
+                                                                                            "SCALAR"
+                                                                                        ],
+                                                                                        "name": "ID",
+                                                                                        "non_null": false
+                                                                                    },
+                                                                                    "varName": "id"
+                                                                                },
+                                                                                "name": {
+                                                                                    "args": {},
+                                                                                    "deprecationReason": null,
+                                                                                    "description": "Display name of the administrator or API key.",
+                                                                                    "id_str": "adminRoles___assignment___audit___updatedBy___name",
+                                                                                    "isDeprecated": false,
+                                                                                    "name": "name",
+                                                                                    "path": "adminRoles.assignment.audit.updatedBy.name",
+                                                                                    "requestStr": "$name:String! ",
+                                                                                    "required": true,
+                                                                                    "responseStr": "name:$name ",
+                                                                                    "type": {
+                                                                                        "kind": [
+                                                                                            "NON_NULL",
+                                                                                            "SCALAR"
+                                                                                        ],
+                                                                                        "name": "String",
+                                                                                        "non_null": false
+                                                                                    },
+                                                                                    "varName": "name"
+                                                                                }
+                                                                            },
+                                                                            "inputFields": null,
+                                                                            "interfaces": [
+                                                                                {
+                                                                                    "kind": "INTERFACE",
+                                                                                    "name": "ObjectRef",
+                                                                                    "ofType": null
+                                                                                }
+                                                                            ],
+                                                                            "kind": "INTERFACE",
+                                                                            "name": "ActorRef",
+                                                                            "possibleTypes": {
+                                                                                "AdminRef": {
+                                                                                    "description": "A reference identifying the Admin object. ID: Unique Admin Identifier, Name: The Admin Name",
+                                                                                    "enumValues": null,
+                                                                                    "fields": {},
+                                                                                    "inputFields": null,
+                                                                                    "interfaces": {},
+                                                                                    "kind": "OBJECT",
+                                                                                    "name": "AdminRef",
+                                                                                    "possibleTypes": null
+                                                                                },
+                                                                                "ApiKeyRef": {
+                                                                                    "description": "A reference identifying the ApiKey object. ID: Unique ApiKey Identifier, Name: The ApiKey Name",
+                                                                                    "enumValues": null,
+                                                                                    "fields": {},
+                                                                                    "inputFields": null,
+                                                                                    "interfaces": {},
+                                                                                    "kind": "OBJECT",
+                                                                                    "name": "ApiKeyRef",
+                                                                                    "possibleTypes": null
+                                                                                },
+                                                                                "SplitTunnelProfileSystemActorRef": {
+                                                                                    "description": "Cato as the system actor that publishes ready-made templates.",
+                                                                                    "enumValues": null,
+                                                                                    "fields": {},
+                                                                                    "inputFields": null,
+                                                                                    "interfaces": {},
+                                                                                    "kind": "OBJECT",
+                                                                                    "name": "SplitTunnelProfileSystemActorRef",
+                                                                                    "possibleTypes": null
+                                                                                }
+                                                                            }
+                                                                        },
+                                                                        "indexType": "interface",
+                                                                        "kind": [
+                                                                            "NON_NULL",
+                                                                            "INTERFACE"
+                                                                        ],
+                                                                        "name": "ActorRef",
+                                                                        "non_null": false
+                                                                    },
+                                                                    "varName": "actorRef"
+                                                                },
+                                                                "updatedTime": {
+                                                                    "args": {},
+                                                                    "deprecationReason": null,
+                                                                    "description": "Date and time the object was last updated.",
+                                                                    "id_str": "adminRoles___assignment___audit___updatedTime",
+                                                                    "isDeprecated": false,
+                                                                    "name": "updatedTime",
+                                                                    "path": "adminRoles.assignment.audit.updatedTime",
+                                                                    "requestStr": "$updatedTime:DateTime! ",
+                                                                    "required": true,
+                                                                    "responseStr": "updatedTime:$updatedTime ",
+                                                                    "type": {
+                                                                        "kind": [
+                                                                            "NON_NULL",
+                                                                            "SCALAR"
+                                                                        ],
+                                                                        "name": "DateTime",
+                                                                        "non_null": false
+                                                                    },
+                                                                    "varName": "updatedTime"
+                                                                }
+                                                            },
+                                                            "inputFields": null,
+                                                            "interfaces": {},
+                                                            "kind": "OBJECT",
+                                                            "name": "AuditingMetadata",
+                                                            "possibleTypes": null
+                                                        },
+                                                        "indexType": "object",
+                                                        "kind": [
+                                                            "OBJECT"
+                                                        ],
+                                                        "name": "AuditingMetadata",
+                                                        "non_null": false
+                                                    },
+                                                    "varName": "auditingMetadata"
+                                                },
+                                                "dataObfuscationStatus": {
+                                                    "args": {},
+                                                    "deprecationReason": null,
+                                                    "description": "Whether the admin sees data the account's obfuscation settings hide from admins: the effective decision for\nthis admin on this account, not the admin's exception entry alone. DISABLED while the account does not\nobfuscate data; for an admin imported from another account, UNOBFUSCATED also when its home account does not\nobfuscate data or exempts it there.",
+                                                    "id_str": "adminRoles___assignment___dataObfuscationStatus",
+                                                    "isDeprecated": false,
+                                                    "name": "dataObfuscationStatus",
+                                                    "path": "adminRoles.assignment.dataObfuscationStatus",
+                                                    "requestStr": "$dataObfuscationStatus:AdminDataObfuscationStatus! ",
+                                                    "required": true,
+                                                    "responseStr": "dataObfuscationStatus:$dataObfuscationStatus ",
+                                                    "type": {
+                                                        "definition": {
+                                                            "description": "Whether an admin sees the data the account's obfuscation settings hide from admins.",
+                                                            "enumValues": [
+                                                                {
+                                                                    "deprecationReason": null,
+                                                                    "description": "The admin sees the obfuscated data.",
+                                                                    "isDeprecated": false,
+                                                                    "name": "OBFUSCATED"
+                                                                },
+                                                                {
+                                                                    "deprecationReason": null,
+                                                                    "description": "The admin is exempt and sees the data unobfuscated.",
+                                                                    "isDeprecated": false,
+                                                                    "name": "UNOBFUSCATED"
+                                                                },
+                                                                {
+                                                                    "deprecationReason": null,
+                                                                    "description": "The account does not obfuscate data.",
+                                                                    "isDeprecated": false,
+                                                                    "name": "DISABLED"
+                                                                }
+                                                            ],
+                                                            "fields": null,
+                                                            "inputFields": null,
+                                                            "interfaces": null,
+                                                            "kind": "ENUM",
+                                                            "name": "AdminDataObfuscationStatus",
+                                                            "possibleTypes": null
+                                                        },
+                                                        "indexType": "enum",
+                                                        "kind": [
+                                                            "NON_NULL",
+                                                            "ENUM"
+                                                        ],
+                                                        "name": "AdminDataObfuscationStatus",
+                                                        "non_null": false
+                                                    },
+                                                    "varName": "dataObfuscationStatus"
+                                                },
+                                                "id": {
+                                                    "args": {},
+                                                    "deprecationReason": null,
+                                                    "description": "Unique identifier of the assignment. Opaque and stable; not the admin's id, since an admin imported from a\nreseller has one assignment on each account it is listed on.",
+                                                    "id_str": "adminRoles___assignment___id",
+                                                    "isDeprecated": false,
+                                                    "name": "id",
+                                                    "path": "adminRoles.assignment.id",
+                                                    "requestStr": "$id:ID! ",
+                                                    "required": true,
+                                                    "responseStr": "id:$id ",
+                                                    "type": {
+                                                        "kind": [
+                                                            "NON_NULL",
+                                                            "SCALAR"
+                                                        ],
+                                                        "name": "ID",
+                                                        "non_null": false
+                                                    },
+                                                    "varName": "id"
+                                                },
+                                                "managedRole": {
+                                                    "args": {},
+                                                    "deprecationReason": null,
+                                                    "description": "A reseller admin's managed roles: the roles it holds on the accounts the reseller manages, each with the\nmanaged accounts it applies to. Empty for an admin of a customer account.",
+                                                    "id_str": "adminRoles___assignment___managedRole",
+                                                    "isDeprecated": false,
+                                                    "name": "managedRole",
+                                                    "path": "adminRoles.assignment.managedRole",
+                                                    "requestStr": "$rbacAdminRolesManagedRole:[RbacAdminRolesManagedRole!]! ",
+                                                    "required": true,
+                                                    "responseStr": "managedRole:$rbacAdminRolesManagedRole ",
+                                                    "type": {
+                                                        "definition": {
+                                                            "description": "A managed role of a reseller admin: a role held on the reseller's managed accounts.",
+                                                            "enumValues": null,
+                                                            "fields": {
+                                                                "allowedAccount": {
+                                                                    "args": {},
+                                                                    "deprecationReason": null,
+                                                                    "description": "The managed accounts the role applies to. Empty when it applies to every account the reseller manages.",
+                                                                    "id_str": "adminRoles___assignment___managedRole___allowedAccount",
+                                                                    "isDeprecated": false,
+                                                                    "name": "allowedAccount",
+                                                                    "path": "adminRoles.assignment.managedRole.allowedAccount",
+                                                                    "requestStr": "$accountRef:[AccountRef!]! ",
+                                                                    "required": true,
+                                                                    "responseStr": "allowedAccount:$accountRef ",
+                                                                    "type": {
+                                                                        "definition": {
+                                                                            "description": "A reference identifying the Account object. ID: Unique Account Identifier, Name: The Account Name",
+                                                                            "enumValues": null,
+                                                                            "fields": {
+                                                                                "id": {
+                                                                                    "args": {},
+                                                                                    "deprecationReason": null,
+                                                                                    "description": "ID of the account.",
+                                                                                    "id_str": "adminRoles___assignment___managedRole___allowedAccount___id",
+                                                                                    "isDeprecated": false,
+                                                                                    "name": "id",
+                                                                                    "path": "adminRoles.assignment.managedRole.allowedAccount.id",
+                                                                                    "requestStr": "$id:ID! ",
+                                                                                    "required": true,
+                                                                                    "responseStr": "id:$id ",
+                                                                                    "type": {
+                                                                                        "kind": [
+                                                                                            "NON_NULL",
+                                                                                            "SCALAR"
+                                                                                        ],
+                                                                                        "name": "ID",
+                                                                                        "non_null": false
+                                                                                    },
+                                                                                    "varName": "id"
+                                                                                },
+                                                                                "name": {
+                                                                                    "args": {},
+                                                                                    "deprecationReason": null,
+                                                                                    "description": "Name of the account.",
+                                                                                    "id_str": "adminRoles___assignment___managedRole___allowedAccount___name",
+                                                                                    "isDeprecated": false,
+                                                                                    "name": "name",
+                                                                                    "path": "adminRoles.assignment.managedRole.allowedAccount.name",
+                                                                                    "requestStr": "$name:String! ",
+                                                                                    "required": true,
+                                                                                    "responseStr": "name:$name ",
+                                                                                    "type": {
+                                                                                        "kind": [
+                                                                                            "NON_NULL",
+                                                                                            "SCALAR"
+                                                                                        ],
+                                                                                        "name": "String",
+                                                                                        "non_null": false
+                                                                                    },
+                                                                                    "varName": "name"
+                                                                                }
+                                                                            },
+                                                                            "inputFields": null,
+                                                                            "interfaces": {},
+                                                                            "kind": "OBJECT",
+                                                                            "name": "AccountRef",
+                                                                            "possibleTypes": null
+                                                                        },
+                                                                        "indexType": "object",
+                                                                        "kind": [
+                                                                            "NON_NULL",
+                                                                            "LIST",
+                                                                            "NON_NULL",
+                                                                            "OBJECT"
+                                                                        ],
+                                                                        "name": "AccountRef",
+                                                                        "non_null": false
+                                                                    },
+                                                                    "varName": "accountRef"
+                                                                },
+                                                                "role": {
+                                                                    "args": {},
+                                                                    "deprecationReason": null,
+                                                                    "description": "The role held on the managed accounts.",
+                                                                    "id_str": "adminRoles___assignment___managedRole___role",
+                                                                    "isDeprecated": false,
+                                                                    "name": "role",
+                                                                    "path": "adminRoles.assignment.managedRole.role",
+                                                                    "requestStr": "$rBACRole:RBACRole! ",
+                                                                    "required": true,
+                                                                    "responseStr": "role:$rBACRole ",
+                                                                    "type": {
+                                                                        "definition": {
+                                                                            "description": null,
+                                                                            "enumValues": null,
+                                                                            "fields": {
+                                                                                "description": {
+                                                                                    "args": {},
+                                                                                    "deprecationReason": null,
+                                                                                    "description": null,
+                                                                                    "id_str": "adminRoles___assignment___managedRole___role___description",
+                                                                                    "isDeprecated": false,
+                                                                                    "name": "description",
+                                                                                    "path": "adminRoles.assignment.managedRole.role.description",
+                                                                                    "requestStr": "$description:String ",
+                                                                                    "required": false,
+                                                                                    "responseStr": "description:$description ",
+                                                                                    "type": {
+                                                                                        "kind": [
+                                                                                            "SCALAR"
+                                                                                        ],
+                                                                                        "name": "String",
+                                                                                        "non_null": false
+                                                                                    },
+                                                                                    "varName": "description"
+                                                                                },
+                                                                                "id": {
+                                                                                    "args": {},
+                                                                                    "deprecationReason": null,
+                                                                                    "description": null,
+                                                                                    "id_str": "adminRoles___assignment___managedRole___role___id",
+                                                                                    "isDeprecated": false,
+                                                                                    "name": "id",
+                                                                                    "path": "adminRoles.assignment.managedRole.role.id",
+                                                                                    "requestStr": "$id:ID! ",
+                                                                                    "required": true,
+                                                                                    "responseStr": "id:$id ",
+                                                                                    "type": {
+                                                                                        "kind": [
+                                                                                            "NON_NULL",
+                                                                                            "SCALAR"
+                                                                                        ],
+                                                                                        "name": "ID",
+                                                                                        "non_null": false
+                                                                                    },
+                                                                                    "varName": "id"
+                                                                                },
+                                                                                "isPredefined": {
+                                                                                    "args": {},
+                                                                                    "deprecationReason": null,
+                                                                                    "description": null,
+                                                                                    "id_str": "adminRoles___assignment___managedRole___role___isPredefined",
+                                                                                    "isDeprecated": false,
+                                                                                    "name": "isPredefined",
+                                                                                    "path": "adminRoles.assignment.managedRole.role.isPredefined",
+                                                                                    "requestStr": "$isPredefined:Boolean! ",
+                                                                                    "required": true,
+                                                                                    "responseStr": "isPredefined:$isPredefined ",
+                                                                                    "type": {
+                                                                                        "kind": [
+                                                                                            "NON_NULL",
+                                                                                            "SCALAR"
+                                                                                        ],
+                                                                                        "name": "Boolean",
+                                                                                        "non_null": false
+                                                                                    },
+                                                                                    "varName": "isPredefined"
+                                                                                },
+                                                                                "name": {
+                                                                                    "args": {},
+                                                                                    "deprecationReason": null,
+                                                                                    "description": null,
+                                                                                    "id_str": "adminRoles___assignment___managedRole___role___name",
+                                                                                    "isDeprecated": false,
+                                                                                    "name": "name",
+                                                                                    "path": "adminRoles.assignment.managedRole.role.name",
+                                                                                    "requestStr": "$name:String! ",
+                                                                                    "required": true,
+                                                                                    "responseStr": "name:$name ",
+                                                                                    "type": {
+                                                                                        "kind": [
+                                                                                            "NON_NULL",
+                                                                                            "SCALAR"
+                                                                                        ],
+                                                                                        "name": "String",
+                                                                                        "non_null": false
+                                                                                    },
+                                                                                    "varName": "name"
+                                                                                }
+                                                                            },
+                                                                            "inputFields": null,
+                                                                            "interfaces": {},
+                                                                            "kind": "OBJECT",
+                                                                            "name": "RBACRole",
+                                                                            "possibleTypes": null
+                                                                        },
+                                                                        "indexType": "object",
+                                                                        "kind": [
+                                                                            "NON_NULL",
+                                                                            "OBJECT"
+                                                                        ],
+                                                                        "name": "RBACRole",
+                                                                        "non_null": false
+                                                                    },
+                                                                    "varName": "rBACRole"
+                                                                }
+                                                            },
+                                                            "inputFields": null,
+                                                            "interfaces": {},
+                                                            "kind": "OBJECT",
+                                                            "name": "RbacAdminRolesManagedRole",
+                                                            "possibleTypes": null
+                                                        },
+                                                        "indexType": "object",
+                                                        "kind": [
+                                                            "NON_NULL",
+                                                            "LIST",
+                                                            "NON_NULL",
+                                                            "OBJECT"
+                                                        ],
+                                                        "name": "RbacAdminRolesManagedRole",
+                                                        "non_null": false
+                                                    },
+                                                    "varName": "rbacAdminRolesManagedRole"
+                                                },
+                                                "role": {
+                                                    "args": {},
+                                                    "deprecationReason": null,
+                                                    "description": "The roles the admin holds on the account.",
+                                                    "id_str": "adminRoles___assignment___role",
+                                                    "isDeprecated": false,
+                                                    "name": "role",
+                                                    "path": "adminRoles.assignment.role",
+                                                    "requestStr": "$rBACRole:[RBACRole!]! ",
+                                                    "required": true,
+                                                    "responseStr": "role:$rBACRole ",
+                                                    "type": {
+                                                        "definition": {
+                                                            "description": null,
+                                                            "enumValues": null,
+                                                            "fields": {
+                                                                "description": {
+                                                                    "args": {},
+                                                                    "deprecationReason": null,
+                                                                    "description": null,
+                                                                    "id_str": "adminRoles___assignment___role___description",
+                                                                    "isDeprecated": false,
+                                                                    "name": "description",
+                                                                    "path": "adminRoles.assignment.role.description",
+                                                                    "requestStr": "$description:String ",
+                                                                    "required": false,
+                                                                    "responseStr": "description:$description ",
+                                                                    "type": {
+                                                                        "kind": [
+                                                                            "SCALAR"
+                                                                        ],
+                                                                        "name": "String",
+                                                                        "non_null": false
+                                                                    },
+                                                                    "varName": "description"
+                                                                },
+                                                                "id": {
+                                                                    "args": {},
+                                                                    "deprecationReason": null,
+                                                                    "description": null,
+                                                                    "id_str": "adminRoles___assignment___role___id",
+                                                                    "isDeprecated": false,
+                                                                    "name": "id",
+                                                                    "path": "adminRoles.assignment.role.id",
+                                                                    "requestStr": "$id:ID! ",
+                                                                    "required": true,
+                                                                    "responseStr": "id:$id ",
+                                                                    "type": {
+                                                                        "kind": [
+                                                                            "NON_NULL",
+                                                                            "SCALAR"
+                                                                        ],
+                                                                        "name": "ID",
+                                                                        "non_null": false
+                                                                    },
+                                                                    "varName": "id"
+                                                                },
+                                                                "isPredefined": {
+                                                                    "args": {},
+                                                                    "deprecationReason": null,
+                                                                    "description": null,
+                                                                    "id_str": "adminRoles___assignment___role___isPredefined",
+                                                                    "isDeprecated": false,
+                                                                    "name": "isPredefined",
+                                                                    "path": "adminRoles.assignment.role.isPredefined",
+                                                                    "requestStr": "$isPredefined:Boolean! ",
+                                                                    "required": true,
+                                                                    "responseStr": "isPredefined:$isPredefined ",
+                                                                    "type": {
+                                                                        "kind": [
+                                                                            "NON_NULL",
+                                                                            "SCALAR"
+                                                                        ],
+                                                                        "name": "Boolean",
+                                                                        "non_null": false
+                                                                    },
+                                                                    "varName": "isPredefined"
+                                                                },
+                                                                "name": {
+                                                                    "args": {},
+                                                                    "deprecationReason": null,
+                                                                    "description": null,
+                                                                    "id_str": "adminRoles___assignment___role___name",
+                                                                    "isDeprecated": false,
+                                                                    "name": "name",
+                                                                    "path": "adminRoles.assignment.role.name",
+                                                                    "requestStr": "$name:String! ",
+                                                                    "required": true,
+                                                                    "responseStr": "name:$name ",
+                                                                    "type": {
+                                                                        "kind": [
+                                                                            "NON_NULL",
+                                                                            "SCALAR"
+                                                                        ],
+                                                                        "name": "String",
+                                                                        "non_null": false
+                                                                    },
+                                                                    "varName": "name"
+                                                                }
+                                                            },
+                                                            "inputFields": null,
+                                                            "interfaces": {},
+                                                            "kind": "OBJECT",
+                                                            "name": "RBACRole",
+                                                            "possibleTypes": null
+                                                        },
+                                                        "indexType": "object",
+                                                        "kind": [
+                                                            "NON_NULL",
+                                                            "LIST",
+                                                            "NON_NULL",
+                                                            "OBJECT"
+                                                        ],
+                                                        "name": "RBACRole",
+                                                        "non_null": false
+                                                    },
+                                                    "varName": "rBACRole"
+                                                },
+                                                "source": {
+                                                    "args": {},
+                                                    "deprecationReason": null,
+                                                    "description": "How the assignment is managed. A DIRECTORY_SYNC assignment is read-only here.",
+                                                    "id_str": "adminRoles___assignment___source",
+                                                    "isDeprecated": false,
+                                                    "name": "source",
+                                                    "path": "adminRoles.assignment.source",
+                                                    "requestStr": "$source:RbacAdminRolesAssignmentSource! ",
+                                                    "required": true,
+                                                    "responseStr": "source:$source ",
+                                                    "type": {
+                                                        "definition": {
+                                                            "description": "Who manages an admin's role assignment.",
+                                                            "enumValues": [
+                                                                {
+                                                                    "deprecationReason": null,
+                                                                    "description": "Set by an admin or an API key through the Cato Management Application or this API.",
+                                                                    "isDeprecated": false,
+                                                                    "name": "MANUAL"
+                                                                },
+                                                                {
+                                                                    "deprecationReason": null,
+                                                                    "description": "Set by the account's directory sync from the user's group memberships; not editable here.",
+                                                                    "isDeprecated": false,
+                                                                    "name": "DIRECTORY_SYNC"
+                                                                }
+                                                            ],
+                                                            "fields": null,
+                                                            "inputFields": null,
+                                                            "interfaces": null,
+                                                            "kind": "ENUM",
+                                                            "name": "RbacAdminRolesAssignmentSource",
+                                                            "possibleTypes": null
+                                                        },
+                                                        "indexType": "enum",
+                                                        "kind": [
+                                                            "NON_NULL",
+                                                            "ENUM"
+                                                        ],
+                                                        "name": "RbacAdminRolesAssignmentSource",
+                                                        "non_null": false
+                                                    },
+                                                    "varName": "source"
+                                                }
+                                            },
+                                            "inputFields": null,
+                                            "interfaces": {},
+                                            "kind": "OBJECT",
+                                            "name": "RbacAdminRolesAssignment",
+                                            "possibleTypes": null
+                                        },
+                                        "indexType": "object",
+                                        "kind": [
+                                            "OBJECT"
+                                        ],
+                                        "name": "RbacAdminRolesAssignment",
+                                        "non_null": false
+                                    },
+                                    "varName": "rbacAdminRolesAssignment"
+                                }
+                            },
+                            "inputFields": null,
+                            "interfaces": {},
+                            "kind": "OBJECT",
+                            "name": "RbacAdminRolesQueries",
+                            "possibleTypes": null
+                        },
+                        "indexType": "object",
+                        "kind": [
+                            "NON_NULL",
+                            "OBJECT"
+                        ],
+                        "name": "RbacAdminRolesQueries",
+                        "non_null": false
+                    },
+                    "varName": "rbacAdminRolesQueries"
+                }
+            },
+            "inputFields": null,
+            "interfaces": [],
+            "kind": "OBJECT",
+            "name": "RBACQueries",
+            "possibleTypes": null
+        },
+        "indexType": "object",
+        "kind": [
+            "NON_NULL",
+            "OBJECT"
+        ],
+        "name": "RBACQueries",
+        "non_null": false
+    },
+    "variablesPayload": {
+        "adminId": "id"
+    }
+}

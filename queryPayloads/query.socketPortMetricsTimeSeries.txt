@@ -1,10 +1,11 @@
-query socketPortMetricsTimeSeries ( $accountID:ID! $timeFrame:TimeFrame! $socketPortMetricsMeasure:[SocketPortMetricsMeasure] $socketPortMetricsDimension:[SocketPortMetricsDimension] $socketPortMetricsFilter:[[SocketPortMetricsFilter!]!] $buckets:Int! $perSecond:Boolean $withMissingData:Boolean $useDefaultSizeBucket:Boolean) {
+query socketPortMetricsTimeSeries ( $accountID:ID! $timeFrame:TimeFrame! $socketPortMetricsMeasure:[SocketPortMetricsMeasure] $socketPortMetricsDimension:[SocketPortMetricsDimension] $socketPortMetricsFilter:[[SocketPortMetricsFilter!]!] $buckets:Int! $paginated:Boolean $cursor:String $perSecond:Boolean $withMissingData:Boolean $useDefaultSizeBucket:Boolean) {
 	socketPortMetricsTimeSeries ( accountID:$accountID timeFrame:$timeFrame measures:$socketPortMetricsMeasure dimensions:$socketPortMetricsDimension advancedFilters:$socketPortMetricsFilter ) {
 		id
 		from
 		to
 		granularity
-		timeseries ( buckets:$buckets  )  {
+		nextCursor
+		timeseries ( buckets:$buckets  paginated:$paginated  cursor:$cursor  )  {
 			data ( perSecond:$perSecond  withMissingData:$withMissingData  useDefaultSizeBucket:$useDefaultSizeBucket   )
 			label
 			dimensions {

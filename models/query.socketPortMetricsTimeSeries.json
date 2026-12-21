@@ -348,7 +348,7 @@
         },
         "dimensions": {
             "defaultValue": null,
-            "description": null,
+            "description": "Fields used to group the result.",
             "id_str": "dimensions",
             "name": "dimensions",
             "path": "dimensions",
@@ -548,7 +548,7 @@
         },
         "measures": {
             "defaultValue": null,
-            "description": null,
+            "description": "Calculations to include in the result.",
             "id_str": "measures",
             "name": "measures",
             "path": "measures",
@@ -875,7 +875,7 @@
         },
         "timeFrame": {
             "defaultValue": null,
-            "description": null,
+            "description": "Time range covered by the requested data.",
             "id_str": "timeFrame",
             "name": "timeFrame",
             "path": "timeFrame",
@@ -920,7 +920,7 @@
         },
         "buckets": {
             "defaultValue": null,
-            "description": null,
+            "description": "Number of time buckets to return.",
             "id_str": "timeseries___buckets",
             "name": "buckets",
             "path": "timeseries.buckets",
@@ -936,6 +936,42 @@
                 "non_null": false
             },
             "varName": "buckets"
+        },
+        "cursor": {
+            "defaultValue": null,
+            "description": "nextCursor of the previous page, sent with the same arguments; omit it for the first page.",
+            "id_str": "timeseries___cursor",
+            "name": "cursor",
+            "path": "timeseries.cursor",
+            "requestStr": "$cursor:String ",
+            "required": false,
+            "responseStr": "cursor:$cursor ",
+            "type": {
+                "kind": [
+                    "SCALAR"
+                ],
+                "name": "String",
+                "non_null": false
+            },
+            "varName": "cursor"
+        },
+        "paginated": {
+            "defaultValue": "false",
+            "description": "Returns the result in pages, keeping all the buckets of each dimension value on the same page.",
+            "id_str": "timeseries___paginated",
+            "name": "paginated",
+            "path": "timeseries.paginated",
+            "requestStr": "$paginated:Boolean ",
+            "required": false,
+            "responseStr": "paginated:$paginated ",
+            "type": {
+                "kind": [
+                    "SCALAR"
+                ],
+                "name": "Boolean",
+                "non_null": false
+            },
+            "varName": "paginated"
         },
         "perSecond": {
             "defaultValue": "true",
@@ -957,7 +993,7 @@
         },
         "socketPortMetricsDimension": {
             "defaultValue": null,
-            "description": null,
+            "description": "Fields used to group the result.",
             "id_str": "dimensions",
             "name": "dimensions",
             "path": "dimensions",
@@ -1484,7 +1520,7 @@
         },
         "socketPortMetricsMeasure": {
             "defaultValue": null,
-            "description": null,
+            "description": "Calculations to include in the result.",
             "id_str": "measures",
             "name": "measures",
             "path": "measures",
@@ -1811,7 +1847,7 @@
         },
         "timeFrame": {
             "defaultValue": null,
-            "description": null,
+            "description": "Time range covered by the requested data.",
             "id_str": "timeFrame",
             "name": "timeFrame",
             "path": "timeFrame",
@@ -1868,13 +1904,13 @@
     "path": "query.socketPortMetricsTimeSeries",
     "type": {
         "definition": {
-            "description": null,
+            "description": "Socket port metrics time series details returned by the API.",
             "enumValues": null,
             "fields": {
                 "from": {
                     "args": {},
                     "deprecationReason": null,
-                    "description": null,
+                    "description": "Start of the represented range.",
                     "id_str": "from",
                     "isDeprecated": false,
                     "name": "from",
@@ -1894,7 +1930,7 @@
                 "granularity": {
                     "args": {},
                     "deprecationReason": null,
-                    "description": null,
+                    "description": "Duration represented by each bucket in this socket port metrics time series.",
                     "id_str": "granularity",
                     "isDeprecated": false,
                     "name": "granularity",
@@ -1914,7 +1950,7 @@
                 "id": {
                     "args": {},
                     "deprecationReason": null,
-                    "description": null,
+                    "description": "Unique identifier of the socket port metrics time series.",
                     "id_str": "id",
                     "isDeprecated": false,
                     "name": "id",
@@ -1931,11 +1967,31 @@
                     },
                     "varName": "id"
                 },
+                "nextCursor": {
+                    "args": {},
+                    "deprecationReason": null,
+                    "description": "Cursor of the next page of timeseries; null on the last page and when timeseries is not paged.",
+                    "id_str": "nextCursor",
+                    "isDeprecated": false,
+                    "name": "nextCursor",
+                    "path": "nextCursor",
+                    "requestStr": "$nextCursor:String ",
+                    "required": false,
+                    "responseStr": "nextCursor:$nextCursor ",
+                    "type": {
+                        "kind": [
+                            "SCALAR"
+                        ],
+                        "name": "String",
+                        "non_null": false
+                    },
+                    "varName": "nextCursor"
+                },
                 "timeseries": {
                     "args": {
                         "timeseries___buckets": {
                             "defaultValue": null,
-                            "description": null,
+                            "description": "Number of time buckets to return.",
                             "id_str": "timeseries___buckets",
                             "name": "buckets",
                             "path": "timeseries.buckets",
@@ -1951,10 +2007,46 @@
                                 "non_null": false
                             },
                             "varName": "buckets"
+                        },
+                        "timeseries___cursor": {
+                            "defaultValue": null,
+                            "description": "nextCursor of the previous page, sent with the same arguments; omit it for the first page.",
+                            "id_str": "timeseries___cursor",
+                            "name": "cursor",
+                            "path": "timeseries.cursor",
+                            "requestStr": "$cursor:String ",
+                            "required": false,
+                            "responseStr": "cursor:$cursor ",
+                            "type": {
+                                "kind": [
+                                    "SCALAR"
+                                ],
+                                "name": "String",
+                                "non_null": false
+                            },
+                            "varName": "cursor"
+                        },
+                        "timeseries___paginated": {
+                            "defaultValue": "false",
+                            "description": "Returns the result in pages, keeping all the buckets of each dimension value on the same page.",
+                            "id_str": "timeseries___paginated",
+                            "name": "paginated",
+                            "path": "timeseries.paginated",
+                            "requestStr": "$paginated:Boolean ",
+                            "required": false,
+                            "responseStr": "paginated:$paginated ",
+                            "type": {
+                                "kind": [
+                                    "SCALAR"
+                                ],
+                                "name": "Boolean",
+                                "non_null": false
+                            },
+                            "varName": "paginated"
                         }
                     },
                     "deprecationReason": null,
-                    "description": null,
+                    "description": "Time-bucketed values returned for this socket port metrics time series.",
                     "id_str": "timeseries",
                     "isDeprecated": false,
                     "name": "timeseries",
@@ -2430,7 +2522,7 @@
                 "to": {
                     "args": {},
                     "deprecationReason": null,
-                    "description": null,
+                    "description": "End of the represented range.",
                     "id_str": "to",
                     "isDeprecated": false,
                     "name": "to",
@@ -2463,6 +2555,8 @@
     },
     "variablesPayload": {
         "buckets": 1,
+        "cursor": "string",
+        "paginated": true,
         "perSecond": true,
         "socketPortMetricsDimension": [
             {

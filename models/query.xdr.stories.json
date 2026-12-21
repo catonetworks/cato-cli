@@ -10282,7 +10282,7 @@
                                                                                 "id": {
                                                                                     "args": {},
                                                                                     "deprecationReason": null,
-                                                                                    "description": null,
+                                                                                    "description": "Unique identifier of the user.",
                                                                                     "id_str": "stories___items___incident___user___id",
                                                                                     "isDeprecated": false,
                                                                                     "name": "id",
@@ -10303,7 +10303,7 @@
                                                                                 "name": {
                                                                                     "args": {},
                                                                                     "deprecationReason": null,
-                                                                                    "description": null,
+                                                                                    "description": "Name of the user.",
                                                                                     "id_str": "stories___items___incident___user___name",
                                                                                     "isDeprecated": false,
                                                                                     "name": "name",
@@ -24537,7 +24537,7 @@
                                                                         "ilmmOnboardingStatus": {
                                                                             "args": {},
                                                                             "deprecationReason": null,
-                                                                            "description": "ILMM onboarding status of the story's link, or of the site for a Site Down story (COMPLETE when at least one licensed link is onboarded)",
+                                                                            "description": "ILMM onboarding status from Lemming. For a link story, from the first enabled Lemming row of the link: COMPLETE when its onboarding is complete and it has an active ILMM license; PENDING or FAILED as in Lemming; otherwise MISSING (complete without an active license, no onboarding status, or no enabled row). For a Site Down story, COMPLETE when any enabled link of the site completed onboarding and has an active ILMM license, otherwise MISSING",
                                                                             "id_str": "stories___items___incident___NetworkXDRIncident___ilmmOnboardingStatus",
                                                                             "isDeprecated": false,
                                                                             "name": "ilmmOnboardingStatus",
@@ -24589,6 +24589,62 @@
                                                                                 "non_null": false
                                                                             },
                                                                             "varName": "ilmmOnboardingStatus"
+                                                                        },
+                                                                        "ilmmOnboardingStatusReason": {
+                                                                            "args": {},
+                                                                            "deprecationReason": null,
+                                                                            "description": "Why ilmmOnboardingStatus is not COMPLETE. Set only when xdr-story derived the status from Lemming; not set when the status is COMPLETE or unknown",
+                                                                            "id_str": "stories___items___incident___NetworkXDRIncident___ilmmOnboardingStatusReason",
+                                                                            "isDeprecated": false,
+                                                                            "name": "ilmmOnboardingStatusReason",
+                                                                            "path": "stories.items.incident.NetworkXDRIncident.ilmmOnboardingStatusReason",
+                                                                            "requestStr": "$ilmmOnboardingStatusReason:XdrIlmmOnboardingStatusReason ",
+                                                                            "required": false,
+                                                                            "responseStr": "ilmmOnboardingStatusReason:$ilmmOnboardingStatusReason ",
+                                                                            "type": {
+                                                                                "definition": {
+                                                                                    "description": "Why a story's ILMM onboarding status is not COMPLETE",
+                                                                                    "enumValues": [
+                                                                                        {
+                                                                                            "deprecationReason": null,
+                                                                                            "description": "Lemming has no row for the link, or no row for the site for a Site Down story",
+                                                                                            "isDeprecated": false,
+                                                                                            "name": "NOT_IN_LEMMING"
+                                                                                        },
+                                                                                        {
+                                                                                            "deprecationReason": null,
+                                                                                            "description": "The link's Lemming rows, or every row of the site for a Site Down story, are disabled",
+                                                                                            "isDeprecated": false,
+                                                                                            "name": "LINK_DISABLED"
+                                                                                        },
+                                                                                        {
+                                                                                            "deprecationReason": null,
+                                                                                            "description": "The link's onboarding is pending, failed or missing, or no enabled link of the site has completed onboarding for a Site Down story",
+                                                                                            "isDeprecated": false,
+                                                                                            "name": "NOT_ONBOARDED"
+                                                                                        },
+                                                                                        {
+                                                                                            "deprecationReason": null,
+                                                                                            "description": "The link completed onboarding but has no active ILMM license; for a Site Down story, enabled links completed onboarding but none of them has an active ILMM license",
+                                                                                            "isDeprecated": false,
+                                                                                            "name": "NO_ACTIVE_LICENSE"
+                                                                                        }
+                                                                                    ],
+                                                                                    "fields": null,
+                                                                                    "inputFields": null,
+                                                                                    "interfaces": null,
+                                                                                    "kind": "ENUM",
+                                                                                    "name": "XdrIlmmOnboardingStatusReason",
+                                                                                    "possibleTypes": null
+                                                                                },
+                                                                                "indexType": "enum",
+                                                                                "kind": [
+                                                                                    "ENUM"
+                                                                                ],
+                                                                                "name": "XdrIlmmOnboardingStatusReason",
+                                                                                "non_null": false
+                                                                            },
+                                                                            "varName": "ilmmOnboardingStatusReason"
                                                                         },
                                                                         "isp": {
                                                                             "args": {},

@@ -11,7 +11,7 @@ catocli query socketPortMetrics <json>
 
 catocli query socketPortMetrics --json-file query.socketPortMetrics.json
 
-catocli query socketPortMetrics '{"from":1,"limit":1,"socketPortMetricsDimension":[{"fieldName":"account_id"}],"socketPortMetricsFilter":[[{"fieldName":"account_id","operator":"is","values":["string1","string2"]}]],"socketPortMetricsMeasure":[{"aggType":"sum","alias":"string","fieldName":"account_id","trend":true}],"socketPortMetricsPostAggFilter":[{"aggType":"sum","filter":{"fieldName":"account_id","operator":"is","values":["string1","string2"]}}],"socketPortMetricsSort":[{"alias":"string","fieldName":"account_id","order":"asc"}],"timeFrame":"last.P1D"}'
+catocli query socketPortMetrics '{"from":1,"limit":1,"socketPortMetricsDimension":[{"fieldName":"account_id"}],"socketPortMetricsFilter":[[{"fieldName":"account_id","operator":"is","values":["string1","string2"]}]],"socketPortMetricsMeasure":[{"aggType":"sum","alias":"string","fieldName":"account_id","trend":true}],"socketPortMetricsPostAggFilter":[[{"aggType":"sum","filter":{"fieldName":"account_id","operator":"is","values":["string1","string2"]}}]],"socketPortMetricsSort":[{"alias":"string","fieldName":"account_id","order":"asc"}],"timeFrame":"last.P1D"}'
 
 catocli query socketPortMetrics '{
     "from": 1,
@@ -42,17 +42,19 @@ catocli query socketPortMetrics '{
         }
     ],
     "socketPortMetricsPostAggFilter": [
-        {
-            "aggType": "sum",
-            "filter": {
-                "fieldName": "account_id",
-                "operator": "is",
-                "values": [
-                    "string1",
-                    "string2"
-                ]
+        [
+            {
+                "aggType": "sum",
+                "filter": {
+                    "fieldName": "account_id",
+                    "operator": "is",
+                    "values": [
+                        "string1",
+                        "string2"
+                    ]
+                }
             }
-        }
+        ]
     ],
     "socketPortMetricsSort": [
         {
@@ -202,11 +204,11 @@ Format: `"utc.YYYY-MM-{DD/HH:MM:SS--DD/HH:MM:SS}"`
 #### Operation Arguments for query.socketPortMetrics ####
 
 `accountID` [ID] - (required) Account ID
-`from` [Int] - (required) N/A
-`limit` [Int] - (required) N/A
-`socketPortMetricsDimension` [SocketPortMetricsDimension[]] - (required) N/A
+`from` [Int] - (required) Zero-based offset of the first record to return.
+`limit` [Int] - (required) Maximum number of records to return.
+`socketPortMetricsDimension` [SocketPortMetricsDimension[]] - (required) Fields used to group the result.
 `socketPortMetricsFilter` [SocketPortMetricsFilter[]] - (required) Defines groups of conditions. A row matches if it meets every condition in at least one group. Note: Use instead of legacy filters field.
-`socketPortMetricsMeasure` [SocketPortMetricsMeasure[]] - (required) N/A
-`socketPortMetricsPostAggFilter` [SocketPortMetricsPostAggFilter[]] - (required) N/A
-`socketPortMetricsSort` [SocketPortMetricsSort[]] - (required) N/A
-`timeFrame` [TimeFrame] - (required) N/A
+`socketPortMetricsMeasure` [SocketPortMetricsMeasure[]] - (required) Calculations to include in the result.
+`socketPortMetricsPostAggFilter` [SocketPortMetricsPostAggFilter[]] - (required) Defines groups of post-aggregation conditions. A result row matches if it meets every condition in at least one group. Note: Use instead of legacy postAggFilters field.
+`socketPortMetricsSort` [SocketPortMetricsSort[]] - (required) Sort criteria for the returned socket port metric records.
+`timeFrame` [TimeFrame] - (required) Time range covered by the requested data.

@@ -1,6 +1,6 @@
 {
     "operationName": "financialDocuments",
-    "query": "query financialDocuments ( $accountId:ID! $invoiceSummaryListInput:InvoiceSummaryListInput! $invoiceAccountListInput:InvoiceAccountListInput! $invoiceChargeItemListInput:InvoiceChargeItemListInput!) {\n\tfinancialDocuments ( accountId:$accountId ) {\n\t\tinvoiceSummaryList ( input:$invoiceSummaryListInput  )  {\n\t\t\titems {\n\t\t\t\tinvoice {\n\t\t\t\t\tid\n\t\t\t\t\tname\n\t\t\t\t}\n\t\t\t\tissuedDate\n\t\t\t\tdueDate\n\t\t\t\tcurrency\n\t\t\t\tsubtotal\n\t\t\t\ttaxTotal\n\t\t\t\ttotal\n\t\t\t\taccount {\n\t\t\t\t\taccount {\n\t\t\t\t\t\tid\n\t\t\t\t\t\tname\n\t\t\t\t\t}\n\t\t\t\t\tstartDate\n\t\t\t\t\tendDate\n\t\t\t\t\tamount\n\t\t\t\t}\n\t\t\t\tdownloadPath\n\t\t\t}\n\t\t\tpageInfo {\n\t\t\t\ttotal\n\t\t\t}\n\t\t}\n\t\tinvoiceAccountList ( input:$invoiceAccountListInput  )  {\n\t\t\titems {\n\t\t\t\taccount {\n\t\t\t\t\tid\n\t\t\t\t\tname\n\t\t\t\t}\n\t\t\t\tstartDate\n\t\t\t\tendDate\n\t\t\t\tamount\n\t\t\t}\n\t\t\tpageInfo {\n\t\t\t\ttotal\n\t\t\t}\n\t\t}\n\t\tinvoiceChargeItemList ( input:$invoiceChargeItemListInput  )  {\n\t\t\titems {\n\t\t\t\taccount {\n\t\t\t\t\tid\n\t\t\t\t\tname\n\t\t\t\t}\n\t\t\t\tname\n\t\t\t\tdescription\n\t\t\t\tquantity\n\t\t\t\tstartDate\n\t\t\t\tendDate\n\t\t\t\tamount\n\t\t\t\tposition\n\t\t\t}\n\t\t\tpageInfo {\n\t\t\t\ttotal\n\t\t\t}\n\t\t}\n\t}\t\n}",
+    "query": "query financialDocuments ( $accountId:ID! $invoiceSummaryListInput:InvoiceSummaryListInput! $invoiceAccountListInput:InvoiceAccountListInput! $invoiceChargeItemListInput:InvoiceChargeItemListInput!) {\n\tfinancialDocuments ( accountId:$accountId ) {\n\t\tinvoiceSummaryList ( input:$invoiceSummaryListInput  )  {\n\t\t\titems {\n\t\t\t\tinvoice {\n\t\t\t\t\tid\n\t\t\t\t\tname\n\t\t\t\t}\n\t\t\t\tissuedDate\n\t\t\t\tdueDate\n\t\t\t\tcurrency\n\t\t\t\tsubtotal\n\t\t\t\ttaxTotal\n\t\t\t\ttotal\n\t\t\t\taccount {\n\t\t\t\t\taccount {\n\t\t\t\t\t\tid\n\t\t\t\t\t\tname\n\t\t\t\t\t}\n\t\t\t\t\tstartDate\n\t\t\t\t\tendDate\n\t\t\t\t\tamount\n\t\t\t\t}\n\t\t\t\tdownloadPath\n\t\t\t\tpricingModel\n\t\t\t\tpoNum\n\t\t\t}\n\t\t\tpageInfo {\n\t\t\t\ttotal\n\t\t\t}\n\t\t}\n\t\tinvoiceAccountList ( input:$invoiceAccountListInput  )  {\n\t\t\titems {\n\t\t\t\taccount {\n\t\t\t\t\tid\n\t\t\t\t\tname\n\t\t\t\t}\n\t\t\t\tstartDate\n\t\t\t\tendDate\n\t\t\t\tamount\n\t\t\t}\n\t\t\tpageInfo {\n\t\t\t\ttotal\n\t\t\t}\n\t\t}\n\t\tinvoiceChargeItemList ( input:$invoiceChargeItemListInput  )  {\n\t\t\titems {\n\t\t\t\taccount {\n\t\t\t\t\tid\n\t\t\t\t\tname\n\t\t\t\t}\n\t\t\t\tname\n\t\t\t\tdescription\n\t\t\t\tquantity\n\t\t\t\tunitOfMeasure\n\t\t\t\tpoNum\n\t\t\t\tstartDate\n\t\t\t\tendDate\n\t\t\t\tamount\n\t\t\t\tposition\n\t\t\t}\n\t\t\tpageInfo {\n\t\t\t\ttotal\n\t\t\t}\n\t\t}\n\t}\t\n}",
     "variables": {
         "invoiceAccountListInput": {
             "filter": {
@@ -244,6 +244,11 @@
                         "nin": [
                             "2026-01-02"
                         ]
+                    }
+                ],
+                "poNum": [
+                    {
+                        "search": "string"
                     }
                 ],
                 "total": [

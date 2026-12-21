@@ -1,0 +1,132 @@
+mutation policyAlertPublishPolicyRevision ( $accountId:ID! $alertPolicyMutationInput:AlertPolicyMutationInput $policyPublishRevisionInput:PolicyPublishRevisionInput) {
+	policy ( accountId:$accountId ) {
+		alert ( input:$alertPolicyMutationInput  )  {
+			publishPolicyRevision ( input:$policyPublishRevisionInput   ) {
+				policy {
+					enabled
+					rules {
+						audit {
+							updatedTime
+							updatedBy
+						}
+						metadata {
+							lock {
+								lockingAdminEmail
+								lockingTime
+								lockingRevisionId
+							}
+						}
+						rule {
+							id
+							name
+							description
+							index
+							section {
+								id
+								name
+								subPolicyId
+							}
+							enabled
+							dimensions {
+								fieldName
+							}
+							advancedFilters {
+								fieldName
+								operator
+								values
+							}
+							advancedPostAggFilters {
+								aggType
+								filter {
+									fieldName
+									operator
+									values
+								}
+							}
+							source
+							aggregationConfig {
+								window {
+									type
+									windowDuration {
+										value
+										unit
+									}
+								}
+								clear {
+									clearAfter {
+										value
+										unit
+									}
+									unconditionally
+								}
+							}
+							severity
+							tracking {
+								alert {
+									enabled
+									frequency
+									subscriptionGroup {
+										id
+										name
+									}
+									webhook {
+										id
+										name
+									}
+									mailingList {
+										id
+										name
+									}
+								}
+							}
+							labels
+							templateId
+						}
+						properties
+					}
+					sections {
+						audit {
+							updatedTime
+							updatedBy
+						}
+						metadata {
+							lock {
+								lockingAdminEmail
+								lockingTime
+								lockingRevisionId
+							}
+						}
+						section {
+							id
+							name
+							subPolicyId
+						}
+						properties
+					}
+					audit {
+						publishedTime
+						publishedBy
+					}
+					revision {
+						id
+						name
+						description
+						changes
+						createdTime
+						updatedTime
+						state
+						audit {
+							publishedTime
+							publishedBy
+						}
+					}
+				}
+				status
+				errors {
+					errorMessage
+					errorCode
+				}
+			}
+		}
+	}	
+}

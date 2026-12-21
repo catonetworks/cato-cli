@@ -46,6 +46,7 @@ from ..parsers.mutation_networkConfig import mutation_networkConfig_parse
 from ..parsers.mutation_notification import mutation_notification_parse
 from ..parsers.mutation_object import mutation_object_parse
 from ..parsers.mutation_policy import mutation_policy_parse
+from ..parsers.mutation_policyCatalog import mutation_policyCatalog_parse
 from ..parsers.mutation_popLocationMutations import mutation_popLocationMutations_parse
 from ..parsers.mutation_posture import mutation_posture_parse
 from ..parsers.mutation_privateApplication import mutation_privateApplication_parse
@@ -88,10 +89,13 @@ from ..parsers.query_groups import query_groups_parse
 from ..parsers.query_hardware import query_hardware_parse
 from ..parsers.query_hardwareManagement import query_hardwareManagement_parse
 from ..parsers.query_licensing import query_licensing_parse
+from ..parsers.query_measures import query_measures_parse
+from ..parsers.query_measuresTimeSeries import query_measuresTimeSeries_parse
 from ..parsers.query_networkConfig import query_networkConfig_parse
 from ..parsers.query_notification import query_notification_parse
 from ..parsers.query_object import query_object_parse
 from ..parsers.query_policy import query_policy_parse
+from ..parsers.query_policyCatalog import query_policyCatalog_parse
 from ..parsers.query_popLocations import query_popLocations_parse
 from ..parsers.query_posture import query_posture_parse
 from ..parsers.query_privateApplication import query_privateApplication_parse
@@ -262,6 +266,7 @@ mutation_networkConfig_parser = mutation_networkConfig_parse(mutation_subparsers
 mutation_notification_parser = mutation_notification_parse(mutation_subparsers)
 mutation_object_parser = mutation_object_parse(mutation_subparsers)
 mutation_policy_parser = mutation_policy_parse(mutation_subparsers)
+mutation_policyCatalog_parser = mutation_policyCatalog_parse(mutation_subparsers)
 mutation_popLocationMutations_parser = mutation_popLocationMutations_parse(mutation_subparsers)
 mutation_posture_parser = mutation_posture_parse(mutation_subparsers)
 mutation_privateApplication_parser = mutation_privateApplication_parse(mutation_subparsers)
@@ -304,10 +309,13 @@ query_groups_parser = query_groups_parse(query_subparsers)
 query_hardware_parser = query_hardware_parse(query_subparsers)
 query_hardwareManagement_parser = query_hardwareManagement_parse(query_subparsers)
 query_licensing_parser = query_licensing_parse(query_subparsers)
+query_measures_parser = query_measures_parse(query_subparsers)
+query_measuresTimeSeries_parser = query_measuresTimeSeries_parse(query_subparsers)
 query_networkConfig_parser = query_networkConfig_parse(query_subparsers)
 query_notification_parser = query_notification_parse(query_subparsers)
 query_object_parser = query_object_parse(query_subparsers)
 query_policy_parser = query_policy_parse(query_subparsers)
+query_policyCatalog_parser = query_policyCatalog_parse(query_subparsers)
 query_popLocations_parser = query_popLocations_parse(query_subparsers)
 query_posture_parser = query_posture_parse(query_subparsers)
 query_privateApplication_parser = query_privateApplication_parse(query_subparsers)

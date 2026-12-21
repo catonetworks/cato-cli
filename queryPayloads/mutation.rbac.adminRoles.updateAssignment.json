@@ -1,0 +1,112 @@
+{
+    "operationName": "rbacAdminRolesUpdateAssignment",
+    "query": "mutation rbacAdminRolesUpdateAssignment ( $accountId:ID! $rbacAdminRolesUpdateAssignmentInput:RbacAdminRolesUpdateAssignmentInput!) {\n\trbac ( accountId:$accountId ) {\n\t\tadminRoles {\n\t\t\tupdateAssignment ( input:$rbacAdminRolesUpdateAssignmentInput   ) {\n\t\t\t\tassignment {\n\t\t\t\t\tid\n\t\t\t\t\tadmin {\n\t\t\t\t\t\tid\n\t\t\t\t\t\tname\n\t\t\t\t\t}\n\t\t\t\t\trole {\n\t\t\t\t\t\tid\n\t\t\t\t\t\tname\n\t\t\t\t\t\tdescription\n\t\t\t\t\t\tisPredefined\n\t\t\t\t\t}\n\t\t\t\t\tmanagedRole {\n\t\t\t\t\t\trole {\n\t\t\t\t\t\t\tid\n\t\t\t\t\t\t\tname\n\t\t\t\t\t\t\tdescription\n\t\t\t\t\t\t\tisPredefined\n\t\t\t\t\t\t}\n\t\t\t\t\t\tallowedAccount {\n\t\t\t\t\t\t\tid\n\t\t\t\t\t\t\tname\n\t\t\t\t\t\t}\n\t\t\t\t\t}\n\t\t\t\t\tallowedEntity {\n\t\t\t\t\t\tid\n\t\t\t\t\t\ttype\n\t\t\t\t\t\tname\n\t\t\t\t\t\taction\n\t\t\t\t\t}\n\t\t\t\t\tallowAllSites\n\t\t\t\t\tallowAllUsers\n\t\t\t\t\tdataObfuscationStatus\n\t\t\t\t\taudit {\n\t\t\t\t\t\tupdatedTime\n\t\t\t\t\t\tupdatedBy {\n\t\t\t\t\t\t\tid\n\t\t\t\t\t\t\tname\n\t\t\t\t\t\t}\n\t\t\t\t\t}\n\t\t\t\t\tsource\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t}\t\n}",
+    "variables": {
+        "rbacAdminRolesUpdateAssignmentInput": {
+            "admin": {
+                "by": "ID",
+                "input": "string"
+            },
+            "allowAllSites": "NONE",
+            "allowAllUsers": "NONE",
+            "allowViewingUnobfuscatedData": true,
+            "allowedEntity": {
+                "add": [
+                    {
+                        "action": "NONE",
+                        "ref": {
+                            "by": "ID",
+                            "input": "string"
+                        },
+                        "type": "SITE"
+                    }
+                ],
+                "remove": [
+                    {
+                        "ref": {
+                            "by": "ID",
+                            "input": "string"
+                        },
+                        "type": "SITE"
+                    }
+                ],
+                "set": [
+                    {
+                        "action": "NONE",
+                        "ref": {
+                            "by": "ID",
+                            "input": "string"
+                        },
+                        "type": "SITE"
+                    }
+                ],
+                "update": [
+                    {
+                        "action": "NONE",
+                        "ref": {
+                            "by": "ID",
+                            "input": "string"
+                        },
+                        "type": "SITE"
+                    }
+                ]
+            },
+            "managedRole": {
+                "add": [
+                    {
+                        "allowedAccount": [
+                            {
+                                "by": "ID",
+                                "input": "string"
+                            }
+                        ],
+                        "role": {
+                            "by": "ID",
+                            "input": "string"
+                        }
+                    }
+                ],
+                "remove": [
+                    {
+                        "by": "ID",
+                        "input": "string"
+                    }
+                ],
+                "set": [
+                    {
+                        "allowedAccount": [
+                            {
+                                "by": "ID",
+                                "input": "string"
+                            }
+                        ],
+                        "role": {
+                            "by": "ID",
+                            "input": "string"
+                        }
+                    }
+                ],
+                "update": [
+                    {
+                        "allowedAccount": [
+                            {
+                                "by": "ID",
+                                "input": "string"
+                            }
+                        ],
+                        "role": {
+                            "by": "ID",
+                            "input": "string"
+                        }
+                    }
+                ]
+            },
+            "role": [
+                {
+                    "by": "ID",
+                    "input": "string"
+                }
+            ]
+        }
+    }
+}

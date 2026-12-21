@@ -1,10 +1,11 @@
-query appStatsTimeSeries ( $accountID:ID! $timeFrame:TimeFrame! $measure:[Measure] $dimension:[Dimension] $appStatsFilter:[[AppStatsFilter!]!] $includeEmptyDimension:Boolean $buckets:Int! $perSecond:Boolean $withMissingData:Boolean $useDefaultSizeBucket:Boolean) {
+query appStatsTimeSeries ( $accountID:ID! $timeFrame:TimeFrame! $measure:[Measure] $dimension:[Dimension] $appStatsFilter:[[AppStatsFilter!]!] $includeEmptyDimension:Boolean $buckets:Int! $paginated:Boolean $cursor:String $perSecond:Boolean $withMissingData:Boolean $useDefaultSizeBucket:Boolean) {
 	appStatsTimeSeries ( accountID:$accountID timeFrame:$timeFrame measures:$measure dimensions:$dimension advancedFilters:$appStatsFilter includeEmptyDimension:$includeEmptyDimension ) {
 		id
 		from
 		to
 		granularity
-		timeseries ( buckets:$buckets  )  {
+		nextCursor
+		timeseries ( buckets:$buckets  paginated:$paginated  cursor:$cursor  )  {
 			data ( perSecond:$perSecond  withMissingData:$withMissingData  useDefaultSizeBucket:$useDefaultSizeBucket   )
 			label
 			dimensions {

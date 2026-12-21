@@ -1111,7 +1111,7 @@
                                                     "responseStr": "id:$idFilterInput ",
                                                     "type": {
                                                         "definition": {
-                                                            "description": "Filter conditions for ID values.",
+                                                            "description": "Filter conditions for ID values. Operator combination and empty-list behavior depend on the operation.",
                                                             "enumValues": null,
                                                             "fields": null,
                                                             "inputFields": {
@@ -1135,7 +1135,7 @@
                                                                 },
                                                                 "in": {
                                                                     "defaultValue": null,
-                                                                    "description": "Matches values equal to any of the specified IDs.",
+                                                                    "description": "Matches any of the listed IDs. Empty-list behavior depends on the operation.",
                                                                     "id_str": "csvExport___input___filter___id___in",
                                                                     "name": "in",
                                                                     "path": "csvExport.input.filter.id.in",
@@ -1173,7 +1173,7 @@
                                                                 },
                                                                 "nin": {
                                                                     "defaultValue": null,
-                                                                    "description": "Excludes all of the specified IDs.",
+                                                                    "description": "Matches IDs outside the list. Behavior for empty lists and combined operators depends on the operation.",
                                                                     "id_str": "csvExport___input___filter___id___nin",
                                                                     "name": "nin",
                                                                     "path": "csvExport.input.filter.id.nin",
@@ -1383,7 +1383,7 @@
                                                     "responseStr": "isCrownJewel:$booleanFilterInput ",
                                                     "type": {
                                                         "definition": {
-                                                            "description": "Filter conditions for Boolean values.",
+                                                            "description": "Filter conditions for Boolean values. Operator precedence depends on the operation.",
                                                             "enumValues": null,
                                                             "fields": null,
                                                             "inputFields": {
@@ -1407,7 +1407,7 @@
                                                                 },
                                                                 "neq": {
                                                                     "defaultValue": null,
-                                                                    "description": "Excludes the specified Boolean.",
+                                                                    "description": "Matches values different from the specified Boolean. Operator precedence depends on the operation.",
                                                                     "id_str": "csvExport___input___filter___isCrownJewel___neq",
                                                                     "name": "neq",
                                                                     "path": "csvExport.input.filter.isCrownJewel.neq",
@@ -1451,7 +1451,7 @@
                                                     "responseStr": "isManaged:$booleanFilterInput ",
                                                     "type": {
                                                         "definition": {
-                                                            "description": "Filter conditions for Boolean values.",
+                                                            "description": "Filter conditions for Boolean values. Operator precedence depends on the operation.",
                                                             "enumValues": null,
                                                             "fields": null,
                                                             "inputFields": {
@@ -1475,7 +1475,7 @@
                                                                 },
                                                                 "neq": {
                                                                     "defaultValue": null,
-                                                                    "description": "Excludes the specified Boolean.",
+                                                                    "description": "Matches values different from the specified Boolean. Operator precedence depends on the operation.",
                                                                     "id_str": "csvExport___input___filter___isManaged___neq",
                                                                     "name": "neq",
                                                                     "path": "csvExport.input.filter.isManaged.neq",
@@ -3636,13 +3636,13 @@
                                                                     "responseStr": "eq:$userRefInput ",
                                                                     "type": {
                                                                         "definition": {
-                                                                            "description": null,
+                                                                            "description": "Identifies a user by ID or name.",
                                                                             "enumValues": null,
                                                                             "fields": null,
                                                                             "inputFields": {
                                                                                 "by": {
                                                                                     "defaultValue": "ID",
-                                                                                    "description": null,
+                                                                                    "description": "Whether input contains the user ID or name.",
                                                                                     "id_str": "csvExport___input___filter___user___eq___by",
                                                                                     "name": "by",
                                                                                     "path": "csvExport.input.filter.user.eq.by",
@@ -3685,7 +3685,7 @@
                                                                                 },
                                                                                 "input": {
                                                                                     "defaultValue": null,
-                                                                                    "description": null,
+                                                                                    "description": "User ID or name, according to by.",
                                                                                     "id_str": "csvExport___input___filter___user___eq___input",
                                                                                     "name": "input",
                                                                                     "path": "csvExport.input.filter.user.eq.input",
@@ -3728,13 +3728,13 @@
                                                                     "responseStr": "in:$userRefInput ",
                                                                     "type": {
                                                                         "definition": {
-                                                                            "description": null,
+                                                                            "description": "Identifies a user by ID or name.",
                                                                             "enumValues": null,
                                                                             "fields": null,
                                                                             "inputFields": {
                                                                                 "by": {
                                                                                     "defaultValue": "ID",
-                                                                                    "description": null,
+                                                                                    "description": "Whether input contains the user ID or name.",
                                                                                     "id_str": "csvExport___input___filter___user___in___by",
                                                                                     "name": "by",
                                                                                     "path": "csvExport.input.filter.user.in.by",
@@ -3777,7 +3777,7 @@
                                                                                 },
                                                                                 "input": {
                                                                                     "defaultValue": null,
-                                                                                    "description": null,
+                                                                                    "description": "User ID or name, according to by.",
                                                                                     "id_str": "csvExport___input___filter___user___in___input",
                                                                                     "name": "input",
                                                                                     "path": "csvExport.input.filter.user.in.input",
@@ -3822,13 +3822,13 @@
                                                                     "responseStr": "neq:$userRefInput ",
                                                                     "type": {
                                                                         "definition": {
-                                                                            "description": null,
+                                                                            "description": "Identifies a user by ID or name.",
                                                                             "enumValues": null,
                                                                             "fields": null,
                                                                             "inputFields": {
                                                                                 "by": {
                                                                                     "defaultValue": "ID",
-                                                                                    "description": null,
+                                                                                    "description": "Whether input contains the user ID or name.",
                                                                                     "id_str": "csvExport___input___filter___user___neq___by",
                                                                                     "name": "by",
                                                                                     "path": "csvExport.input.filter.user.neq.by",
@@ -3871,7 +3871,7 @@
                                                                                 },
                                                                                 "input": {
                                                                                     "defaultValue": null,
-                                                                                    "description": null,
+                                                                                    "description": "User ID or name, according to by.",
                                                                                     "id_str": "csvExport___input___filter___user___neq___input",
                                                                                     "name": "input",
                                                                                     "path": "csvExport.input.filter.user.neq.input",
@@ -3914,13 +3914,13 @@
                                                                     "responseStr": "nin:$userRefInput ",
                                                                     "type": {
                                                                         "definition": {
-                                                                            "description": null,
+                                                                            "description": "Identifies a user by ID or name.",
                                                                             "enumValues": null,
                                                                             "fields": null,
                                                                             "inputFields": {
                                                                                 "by": {
                                                                                     "defaultValue": "ID",
-                                                                                    "description": null,
+                                                                                    "description": "Whether input contains the user ID or name.",
                                                                                     "id_str": "csvExport___input___filter___user___nin___by",
                                                                                     "name": "by",
                                                                                     "path": "csvExport.input.filter.user.nin.by",
@@ -3963,7 +3963,7 @@
                                                                                 },
                                                                                 "input": {
                                                                                     "defaultValue": null,
-                                                                                    "description": null,
+                                                                                    "description": "User ID or name, according to by.",
                                                                                     "id_str": "csvExport___input___filter___user___nin___input",
                                                                                     "name": "input",
                                                                                     "path": "csvExport.input.filter.user.nin.input",
@@ -5243,7 +5243,7 @@
                                             "responseStr": "id:$idFilterInput ",
                                             "type": {
                                                 "definition": {
-                                                    "description": "Filter conditions for ID values.",
+                                                    "description": "Filter conditions for ID values. Operator combination and empty-list behavior depend on the operation.",
                                                     "enumValues": null,
                                                     "fields": null,
                                                     "inputFields": {
@@ -5267,7 +5267,7 @@
                                                         },
                                                         "in": {
                                                             "defaultValue": null,
-                                                            "description": "Matches values equal to any of the specified IDs.",
+                                                            "description": "Matches any of the listed IDs. Empty-list behavior depends on the operation.",
                                                             "id_str": "csvExport___input___filter___id___in",
                                                             "name": "in",
                                                             "path": "csvExport.input.filter.id.in",
@@ -5305,7 +5305,7 @@
                                                         },
                                                         "nin": {
                                                             "defaultValue": null,
-                                                            "description": "Excludes all of the specified IDs.",
+                                                            "description": "Matches IDs outside the list. Behavior for empty lists and combined operators depends on the operation.",
                                                             "id_str": "csvExport___input___filter___id___nin",
                                                             "name": "nin",
                                                             "path": "csvExport.input.filter.id.nin",
@@ -5515,7 +5515,7 @@
                                             "responseStr": "isCrownJewel:$booleanFilterInput ",
                                             "type": {
                                                 "definition": {
-                                                    "description": "Filter conditions for Boolean values.",
+                                                    "description": "Filter conditions for Boolean values. Operator precedence depends on the operation.",
                                                     "enumValues": null,
                                                     "fields": null,
                                                     "inputFields": {
@@ -5539,7 +5539,7 @@
                                                         },
                                                         "neq": {
                                                             "defaultValue": null,
-                                                            "description": "Excludes the specified Boolean.",
+                                                            "description": "Matches values different from the specified Boolean. Operator precedence depends on the operation.",
                                                             "id_str": "csvExport___input___filter___isCrownJewel___neq",
                                                             "name": "neq",
                                                             "path": "csvExport.input.filter.isCrownJewel.neq",
@@ -5583,7 +5583,7 @@
                                             "responseStr": "isManaged:$booleanFilterInput ",
                                             "type": {
                                                 "definition": {
-                                                    "description": "Filter conditions for Boolean values.",
+                                                    "description": "Filter conditions for Boolean values. Operator precedence depends on the operation.",
                                                     "enumValues": null,
                                                     "fields": null,
                                                     "inputFields": {
@@ -5607,7 +5607,7 @@
                                                         },
                                                         "neq": {
                                                             "defaultValue": null,
-                                                            "description": "Excludes the specified Boolean.",
+                                                            "description": "Matches values different from the specified Boolean. Operator precedence depends on the operation.",
                                                             "id_str": "csvExport___input___filter___isManaged___neq",
                                                             "name": "neq",
                                                             "path": "csvExport.input.filter.isManaged.neq",
@@ -7768,13 +7768,13 @@
                                                             "responseStr": "eq:$userRefInput ",
                                                             "type": {
                                                                 "definition": {
-                                                                    "description": null,
+                                                                    "description": "Identifies a user by ID or name.",
                                                                     "enumValues": null,
                                                                     "fields": null,
                                                                     "inputFields": {
                                                                         "by": {
                                                                             "defaultValue": "ID",
-                                                                            "description": null,
+                                                                            "description": "Whether input contains the user ID or name.",
                                                                             "id_str": "csvExport___input___filter___user___eq___by",
                                                                             "name": "by",
                                                                             "path": "csvExport.input.filter.user.eq.by",
@@ -7817,7 +7817,7 @@
                                                                         },
                                                                         "input": {
                                                                             "defaultValue": null,
-                                                                            "description": null,
+                                                                            "description": "User ID or name, according to by.",
                                                                             "id_str": "csvExport___input___filter___user___eq___input",
                                                                             "name": "input",
                                                                             "path": "csvExport.input.filter.user.eq.input",
@@ -7860,13 +7860,13 @@
                                                             "responseStr": "in:$userRefInput ",
                                                             "type": {
                                                                 "definition": {
-                                                                    "description": null,
+                                                                    "description": "Identifies a user by ID or name.",
                                                                     "enumValues": null,
                                                                     "fields": null,
                                                                     "inputFields": {
                                                                         "by": {
                                                                             "defaultValue": "ID",
-                                                                            "description": null,
+                                                                            "description": "Whether input contains the user ID or name.",
                                                                             "id_str": "csvExport___input___filter___user___in___by",
                                                                             "name": "by",
                                                                             "path": "csvExport.input.filter.user.in.by",
@@ -7909,7 +7909,7 @@
                                                                         },
                                                                         "input": {
                                                                             "defaultValue": null,
-                                                                            "description": null,
+                                                                            "description": "User ID or name, according to by.",
                                                                             "id_str": "csvExport___input___filter___user___in___input",
                                                                             "name": "input",
                                                                             "path": "csvExport.input.filter.user.in.input",
@@ -7954,13 +7954,13 @@
                                                             "responseStr": "neq:$userRefInput ",
                                                             "type": {
                                                                 "definition": {
-                                                                    "description": null,
+                                                                    "description": "Identifies a user by ID or name.",
                                                                     "enumValues": null,
                                                                     "fields": null,
                                                                     "inputFields": {
                                                                         "by": {
                                                                             "defaultValue": "ID",
-                                                                            "description": null,
+                                                                            "description": "Whether input contains the user ID or name.",
                                                                             "id_str": "csvExport___input___filter___user___neq___by",
                                                                             "name": "by",
                                                                             "path": "csvExport.input.filter.user.neq.by",
@@ -8003,7 +8003,7 @@
                                                                         },
                                                                         "input": {
                                                                             "defaultValue": null,
-                                                                            "description": null,
+                                                                            "description": "User ID or name, according to by.",
                                                                             "id_str": "csvExport___input___filter___user___neq___input",
                                                                             "name": "input",
                                                                             "path": "csvExport.input.filter.user.neq.input",
@@ -8046,13 +8046,13 @@
                                                             "responseStr": "nin:$userRefInput ",
                                                             "type": {
                                                                 "definition": {
-                                                                    "description": null,
+                                                                    "description": "Identifies a user by ID or name.",
                                                                     "enumValues": null,
                                                                     "fields": null,
                                                                     "inputFields": {
                                                                         "by": {
                                                                             "defaultValue": "ID",
-                                                                            "description": null,
+                                                                            "description": "Whether input contains the user ID or name.",
                                                                             "id_str": "csvExport___input___filter___user___nin___by",
                                                                             "name": "by",
                                                                             "path": "csvExport.input.filter.user.nin.by",
@@ -8095,7 +8095,7 @@
                                                                         },
                                                                         "input": {
                                                                             "defaultValue": null,
-                                                                            "description": null,
+                                                                            "description": "User ID or name, according to by.",
                                                                             "id_str": "csvExport___input___filter___user___nin___input",
                                                                             "name": "input",
                                                                             "path": "csvExport.input.filter.user.nin.input",
@@ -9343,7 +9343,7 @@
                                                             "responseStr": "id:$idFilterInput ",
                                                             "type": {
                                                                 "definition": {
-                                                                    "description": "Filter conditions for ID values.",
+                                                                    "description": "Filter conditions for ID values. Operator combination and empty-list behavior depend on the operation.",
                                                                     "enumValues": null,
                                                                     "fields": null,
                                                                     "inputFields": {
@@ -9367,7 +9367,7 @@
                                                                         },
                                                                         "in": {
                                                                             "defaultValue": null,
-                                                                            "description": "Matches values equal to any of the specified IDs.",
+                                                                            "description": "Matches any of the listed IDs. Empty-list behavior depends on the operation.",
                                                                             "id_str": "csvExport___input___filter___id___in",
                                                                             "name": "in",
                                                                             "path": "csvExport.input.filter.id.in",
@@ -9405,7 +9405,7 @@
                                                                         },
                                                                         "nin": {
                                                                             "defaultValue": null,
-                                                                            "description": "Excludes all of the specified IDs.",
+                                                                            "description": "Matches IDs outside the list. Behavior for empty lists and combined operators depends on the operation.",
                                                                             "id_str": "csvExport___input___filter___id___nin",
                                                                             "name": "nin",
                                                                             "path": "csvExport.input.filter.id.nin",
@@ -9615,7 +9615,7 @@
                                                             "responseStr": "isCrownJewel:$booleanFilterInput ",
                                                             "type": {
                                                                 "definition": {
-                                                                    "description": "Filter conditions for Boolean values.",
+                                                                    "description": "Filter conditions for Boolean values. Operator precedence depends on the operation.",
                                                                     "enumValues": null,
                                                                     "fields": null,
                                                                     "inputFields": {
@@ -9639,7 +9639,7 @@
                                                                         },
                                                                         "neq": {
                                                                             "defaultValue": null,
-                                                                            "description": "Excludes the specified Boolean.",
+                                                                            "description": "Matches values different from the specified Boolean. Operator precedence depends on the operation.",
                                                                             "id_str": "csvExport___input___filter___isCrownJewel___neq",
                                                                             "name": "neq",
                                                                             "path": "csvExport.input.filter.isCrownJewel.neq",
@@ -9683,7 +9683,7 @@
                                                             "responseStr": "isManaged:$booleanFilterInput ",
                                                             "type": {
                                                                 "definition": {
-                                                                    "description": "Filter conditions for Boolean values.",
+                                                                    "description": "Filter conditions for Boolean values. Operator precedence depends on the operation.",
                                                                     "enumValues": null,
                                                                     "fields": null,
                                                                     "inputFields": {
@@ -9707,7 +9707,7 @@
                                                                         },
                                                                         "neq": {
                                                                             "defaultValue": null,
-                                                                            "description": "Excludes the specified Boolean.",
+                                                                            "description": "Matches values different from the specified Boolean. Operator precedence depends on the operation.",
                                                                             "id_str": "csvExport___input___filter___isManaged___neq",
                                                                             "name": "neq",
                                                                             "path": "csvExport.input.filter.isManaged.neq",
@@ -11868,13 +11868,13 @@
                                                                             "responseStr": "eq:$userRefInput ",
                                                                             "type": {
                                                                                 "definition": {
-                                                                                    "description": null,
+                                                                                    "description": "Identifies a user by ID or name.",
                                                                                     "enumValues": null,
                                                                                     "fields": null,
                                                                                     "inputFields": {
                                                                                         "by": {
                                                                                             "defaultValue": "ID",
-                                                                                            "description": null,
+                                                                                            "description": "Whether input contains the user ID or name.",
                                                                                             "id_str": "csvExport___input___filter___user___eq___by",
                                                                                             "name": "by",
                                                                                             "path": "csvExport.input.filter.user.eq.by",
@@ -11917,7 +11917,7 @@
                                                                                         },
                                                                                         "input": {
                                                                                             "defaultValue": null,
-                                                                                            "description": null,
+                                                                                            "description": "User ID or name, according to by.",
                                                                                             "id_str": "csvExport___input___filter___user___eq___input",
                                                                                             "name": "input",
                                                                                             "path": "csvExport.input.filter.user.eq.input",
@@ -11960,13 +11960,13 @@
                                                                             "responseStr": "in:$userRefInput ",
                                                                             "type": {
                                                                                 "definition": {
-                                                                                    "description": null,
+                                                                                    "description": "Identifies a user by ID or name.",
                                                                                     "enumValues": null,
                                                                                     "fields": null,
                                                                                     "inputFields": {
                                                                                         "by": {
                                                                                             "defaultValue": "ID",
-                                                                                            "description": null,
+                                                                                            "description": "Whether input contains the user ID or name.",
                                                                                             "id_str": "csvExport___input___filter___user___in___by",
                                                                                             "name": "by",
                                                                                             "path": "csvExport.input.filter.user.in.by",
@@ -12009,7 +12009,7 @@
                                                                                         },
                                                                                         "input": {
                                                                                             "defaultValue": null,
-                                                                                            "description": null,
+                                                                                            "description": "User ID or name, according to by.",
                                                                                             "id_str": "csvExport___input___filter___user___in___input",
                                                                                             "name": "input",
                                                                                             "path": "csvExport.input.filter.user.in.input",
@@ -12054,13 +12054,13 @@
                                                                             "responseStr": "neq:$userRefInput ",
                                                                             "type": {
                                                                                 "definition": {
-                                                                                    "description": null,
+                                                                                    "description": "Identifies a user by ID or name.",
                                                                                     "enumValues": null,
                                                                                     "fields": null,
                                                                                     "inputFields": {
                                                                                         "by": {
                                                                                             "defaultValue": "ID",
-                                                                                            "description": null,
+                                                                                            "description": "Whether input contains the user ID or name.",
                                                                                             "id_str": "csvExport___input___filter___user___neq___by",
                                                                                             "name": "by",
                                                                                             "path": "csvExport.input.filter.user.neq.by",
@@ -12103,7 +12103,7 @@
                                                                                         },
                                                                                         "input": {
                                                                                             "defaultValue": null,
-                                                                                            "description": null,
+                                                                                            "description": "User ID or name, according to by.",
                                                                                             "id_str": "csvExport___input___filter___user___neq___input",
                                                                                             "name": "input",
                                                                                             "path": "csvExport.input.filter.user.neq.input",
@@ -12146,13 +12146,13 @@
                                                                             "responseStr": "nin:$userRefInput ",
                                                                             "type": {
                                                                                 "definition": {
-                                                                                    "description": null,
+                                                                                    "description": "Identifies a user by ID or name.",
                                                                                     "enumValues": null,
                                                                                     "fields": null,
                                                                                     "inputFields": {
                                                                                         "by": {
                                                                                             "defaultValue": "ID",
-                                                                                            "description": null,
+                                                                                            "description": "Whether input contains the user ID or name.",
                                                                                             "id_str": "csvExport___input___filter___user___nin___by",
                                                                                             "name": "by",
                                                                                             "path": "csvExport.input.filter.user.nin.by",
@@ -12195,7 +12195,7 @@
                                                                                         },
                                                                                         "input": {
                                                                                             "defaultValue": null,
-                                                                                            "description": null,
+                                                                                            "description": "User ID or name, according to by.",
                                                                                             "id_str": "csvExport___input___filter___user___nin___input",
                                                                                             "name": "input",
                                                                                             "path": "csvExport.input.filter.user.nin.input",

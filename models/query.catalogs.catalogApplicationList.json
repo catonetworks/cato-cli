@@ -542,6 +542,18 @@
                                                                                     "description": "AI security through a network proxy.",
                                                                                     "isDeprecated": false,
                                                                                     "name": "AI_SECURITY_NETWORK_PROXY"
+                                                                                },
+                                                                                {
+                                                                                    "deprecationReason": null,
+                                                                                    "description": "AI security through hooks installed in the AI agent on the endpoint.",
+                                                                                    "isDeprecated": false,
+                                                                                    "name": "AI_SECURITY_AGENT_HOOKS"
+                                                                                },
+                                                                                {
+                                                                                    "deprecationReason": null,
+                                                                                    "description": "AI security through inference hooks the AI vendor calls for each request.",
+                                                                                    "isDeprecated": false,
+                                                                                    "name": "AI_SECURITY_INFERENCE_HOOKS"
                                                                                 }
                                                                             ],
                                                                             "fields": null,
@@ -813,7 +825,7 @@
                                                     "responseStr": "id:$idFilterInput ",
                                                     "type": {
                                                         "definition": {
-                                                            "description": "Filter conditions for ID values.",
+                                                            "description": "Filter conditions for ID values. Operator combination and empty-list behavior depend on the operation.",
                                                             "enumValues": null,
                                                             "fields": null,
                                                             "inputFields": {
@@ -837,7 +849,7 @@
                                                                 },
                                                                 "in": {
                                                                     "defaultValue": null,
-                                                                    "description": "Matches values equal to any of the specified IDs.",
+                                                                    "description": "Matches any of the listed IDs. Empty-list behavior depends on the operation.",
                                                                     "id_str": "catalogApplicationList___input___filter___id___in",
                                                                     "name": "in",
                                                                     "path": "catalogApplicationList.input.filter.id.in",
@@ -875,7 +887,7 @@
                                                                 },
                                                                 "nin": {
                                                                     "defaultValue": null,
-                                                                    "description": "Excludes all of the specified IDs.",
+                                                                    "description": "Matches IDs outside the list. Behavior for empty lists and combined operators depends on the operation.",
                                                                     "id_str": "catalogApplicationList___input___filter___id___nin",
                                                                     "name": "nin",
                                                                     "path": "catalogApplicationList.input.filter.id.nin",
@@ -1152,7 +1164,7 @@
                                                                     "responseStr": "category:$booleanFilterInput ",
                                                                     "type": {
                                                                         "definition": {
-                                                                            "description": "Filter conditions for Boolean values.",
+                                                                            "description": "Filter conditions for Boolean values. Operator precedence depends on the operation.",
                                                                             "enumValues": null,
                                                                             "fields": null,
                                                                             "inputFields": {
@@ -1176,7 +1188,7 @@
                                                                                 },
                                                                                 "neq": {
                                                                                     "defaultValue": null,
-                                                                                    "description": "Excludes the specified Boolean.",
+                                                                                    "description": "Matches values different from the specified Boolean. Operator precedence depends on the operation.",
                                                                                     "id_str": "catalogApplicationList___input___filter___overridden___category___neq",
                                                                                     "name": "neq",
                                                                                     "path": "catalogApplicationList.input.filter.overridden.category.neq",
@@ -1218,7 +1230,7 @@
                                                                     "responseStr": "risk:$booleanFilterInput ",
                                                                     "type": {
                                                                         "definition": {
-                                                                            "description": "Filter conditions for Boolean values.",
+                                                                            "description": "Filter conditions for Boolean values. Operator precedence depends on the operation.",
                                                                             "enumValues": null,
                                                                             "fields": null,
                                                                             "inputFields": {
@@ -1242,7 +1254,7 @@
                                                                                 },
                                                                                 "neq": {
                                                                                     "defaultValue": null,
-                                                                                    "description": "Excludes the specified Boolean.",
+                                                                                    "description": "Matches values different from the specified Boolean. Operator precedence depends on the operation.",
                                                                                     "id_str": "catalogApplicationList___input___filter___overridden___risk___neq",
                                                                                     "name": "neq",
                                                                                     "path": "catalogApplicationList.input.filter.overridden.risk.neq",
@@ -1301,7 +1313,7 @@
                                                     "responseStr": "recentlyAdded:$booleanFilterInput ",
                                                     "type": {
                                                         "definition": {
-                                                            "description": "Filter conditions for Boolean values.",
+                                                            "description": "Filter conditions for Boolean values. Operator precedence depends on the operation.",
                                                             "enumValues": null,
                                                             "fields": null,
                                                             "inputFields": {
@@ -1325,7 +1337,7 @@
                                                                 },
                                                                 "neq": {
                                                                     "defaultValue": null,
-                                                                    "description": "Excludes the specified Boolean.",
+                                                                    "description": "Matches values different from the specified Boolean. Operator precedence depends on the operation.",
                                                                     "id_str": "catalogApplicationList___input___filter___recentlyAdded___neq",
                                                                     "name": "neq",
                                                                     "path": "catalogApplicationList.input.filter.recentlyAdded.neq",
@@ -1569,7 +1581,7 @@
                                                     "responseStr": "tenantActivity:$booleanFilterInput ",
                                                     "type": {
                                                         "definition": {
-                                                            "description": "Filter conditions for Boolean values.",
+                                                            "description": "Filter conditions for Boolean values. Operator precedence depends on the operation.",
                                                             "enumValues": null,
                                                             "fields": null,
                                                             "inputFields": {
@@ -1593,7 +1605,7 @@
                                                                 },
                                                                 "neq": {
                                                                     "defaultValue": null,
-                                                                    "description": "Excludes the specified Boolean.",
+                                                                    "description": "Matches values different from the specified Boolean. Operator precedence depends on the operation.",
                                                                     "id_str": "catalogApplicationList___input___filter___tenantActivity___neq",
                                                                     "name": "neq",
                                                                     "path": "catalogApplicationList.input.filter.tenantActivity.neq",
@@ -1999,13 +2011,13 @@
                                                                                             "enumValues": [
                                                                                                 {
                                                                                                     "deprecationReason": null,
-                                                                                                    "description": null,
+                                                                                                    "description": "Sort from lowest to highest.",
                                                                                                     "isDeprecated": false,
                                                                                                     "name": "ASC"
                                                                                                 },
                                                                                                 {
                                                                                                     "deprecationReason": null,
-                                                                                                    "description": null,
+                                                                                                    "description": "Sort from highest to lowest.",
                                                                                                     "isDeprecated": false,
                                                                                                     "name": "DESC"
                                                                                                 }
@@ -2106,13 +2118,13 @@
                                                                             "enumValues": [
                                                                                 {
                                                                                     "deprecationReason": null,
-                                                                                    "description": null,
+                                                                                    "description": "Sort from lowest to highest.",
                                                                                     "isDeprecated": false,
                                                                                     "name": "ASC"
                                                                                 },
                                                                                 {
                                                                                     "deprecationReason": null,
-                                                                                    "description": null,
+                                                                                    "description": "Sort from highest to lowest.",
                                                                                     "isDeprecated": false,
                                                                                     "name": "DESC"
                                                                                 }
@@ -2198,13 +2210,13 @@
                                                                             "enumValues": [
                                                                                 {
                                                                                     "deprecationReason": null,
-                                                                                    "description": null,
+                                                                                    "description": "Sort from lowest to highest.",
                                                                                     "isDeprecated": false,
                                                                                     "name": "ASC"
                                                                                 },
                                                                                 {
                                                                                     "deprecationReason": null,
-                                                                                    "description": null,
+                                                                                    "description": "Sort from highest to lowest.",
                                                                                     "isDeprecated": false,
                                                                                     "name": "DESC"
                                                                                 }
@@ -2290,13 +2302,13 @@
                                                                             "enumValues": [
                                                                                 {
                                                                                     "deprecationReason": null,
-                                                                                    "description": null,
+                                                                                    "description": "Sort from lowest to highest.",
                                                                                     "isDeprecated": false,
                                                                                     "name": "ASC"
                                                                                 },
                                                                                 {
                                                                                     "deprecationReason": null,
-                                                                                    "description": null,
+                                                                                    "description": "Sort from highest to lowest.",
                                                                                     "isDeprecated": false,
                                                                                     "name": "DESC"
                                                                                 }
@@ -2382,13 +2394,13 @@
                                                                             "enumValues": [
                                                                                 {
                                                                                     "deprecationReason": null,
-                                                                                    "description": null,
+                                                                                    "description": "Sort from lowest to highest.",
                                                                                     "isDeprecated": false,
                                                                                     "name": "ASC"
                                                                                 },
                                                                                 {
                                                                                     "deprecationReason": null,
-                                                                                    "description": null,
+                                                                                    "description": "Sort from highest to lowest.",
                                                                                     "isDeprecated": false,
                                                                                     "name": "DESC"
                                                                                 }
@@ -3031,6 +3043,18 @@
                                                                             "description": "AI security through a network proxy.",
                                                                             "isDeprecated": false,
                                                                             "name": "AI_SECURITY_NETWORK_PROXY"
+                                                                        },
+                                                                        {
+                                                                            "deprecationReason": null,
+                                                                            "description": "AI security through hooks installed in the AI agent on the endpoint.",
+                                                                            "isDeprecated": false,
+                                                                            "name": "AI_SECURITY_AGENT_HOOKS"
+                                                                        },
+                                                                        {
+                                                                            "deprecationReason": null,
+                                                                            "description": "AI security through inference hooks the AI vendor calls for each request.",
+                                                                            "isDeprecated": false,
+                                                                            "name": "AI_SECURITY_INFERENCE_HOOKS"
                                                                         }
                                                                     ],
                                                                     "fields": null,
@@ -3302,7 +3326,7 @@
                                             "responseStr": "id:$idFilterInput ",
                                             "type": {
                                                 "definition": {
-                                                    "description": "Filter conditions for ID values.",
+                                                    "description": "Filter conditions for ID values. Operator combination and empty-list behavior depend on the operation.",
                                                     "enumValues": null,
                                                     "fields": null,
                                                     "inputFields": {
@@ -3326,7 +3350,7 @@
                                                         },
                                                         "in": {
                                                             "defaultValue": null,
-                                                            "description": "Matches values equal to any of the specified IDs.",
+                                                            "description": "Matches any of the listed IDs. Empty-list behavior depends on the operation.",
                                                             "id_str": "catalogApplicationList___input___filter___id___in",
                                                             "name": "in",
                                                             "path": "catalogApplicationList.input.filter.id.in",
@@ -3364,7 +3388,7 @@
                                                         },
                                                         "nin": {
                                                             "defaultValue": null,
-                                                            "description": "Excludes all of the specified IDs.",
+                                                            "description": "Matches IDs outside the list. Behavior for empty lists and combined operators depends on the operation.",
                                                             "id_str": "catalogApplicationList___input___filter___id___nin",
                                                             "name": "nin",
                                                             "path": "catalogApplicationList.input.filter.id.nin",
@@ -3641,7 +3665,7 @@
                                                             "responseStr": "category:$booleanFilterInput ",
                                                             "type": {
                                                                 "definition": {
-                                                                    "description": "Filter conditions for Boolean values.",
+                                                                    "description": "Filter conditions for Boolean values. Operator precedence depends on the operation.",
                                                                     "enumValues": null,
                                                                     "fields": null,
                                                                     "inputFields": {
@@ -3665,7 +3689,7 @@
                                                                         },
                                                                         "neq": {
                                                                             "defaultValue": null,
-                                                                            "description": "Excludes the specified Boolean.",
+                                                                            "description": "Matches values different from the specified Boolean. Operator precedence depends on the operation.",
                                                                             "id_str": "catalogApplicationList___input___filter___overridden___category___neq",
                                                                             "name": "neq",
                                                                             "path": "catalogApplicationList.input.filter.overridden.category.neq",
@@ -3707,7 +3731,7 @@
                                                             "responseStr": "risk:$booleanFilterInput ",
                                                             "type": {
                                                                 "definition": {
-                                                                    "description": "Filter conditions for Boolean values.",
+                                                                    "description": "Filter conditions for Boolean values. Operator precedence depends on the operation.",
                                                                     "enumValues": null,
                                                                     "fields": null,
                                                                     "inputFields": {
@@ -3731,7 +3755,7 @@
                                                                         },
                                                                         "neq": {
                                                                             "defaultValue": null,
-                                                                            "description": "Excludes the specified Boolean.",
+                                                                            "description": "Matches values different from the specified Boolean. Operator precedence depends on the operation.",
                                                                             "id_str": "catalogApplicationList___input___filter___overridden___risk___neq",
                                                                             "name": "neq",
                                                                             "path": "catalogApplicationList.input.filter.overridden.risk.neq",
@@ -3790,7 +3814,7 @@
                                             "responseStr": "recentlyAdded:$booleanFilterInput ",
                                             "type": {
                                                 "definition": {
-                                                    "description": "Filter conditions for Boolean values.",
+                                                    "description": "Filter conditions for Boolean values. Operator precedence depends on the operation.",
                                                     "enumValues": null,
                                                     "fields": null,
                                                     "inputFields": {
@@ -3814,7 +3838,7 @@
                                                         },
                                                         "neq": {
                                                             "defaultValue": null,
-                                                            "description": "Excludes the specified Boolean.",
+                                                            "description": "Matches values different from the specified Boolean. Operator precedence depends on the operation.",
                                                             "id_str": "catalogApplicationList___input___filter___recentlyAdded___neq",
                                                             "name": "neq",
                                                             "path": "catalogApplicationList.input.filter.recentlyAdded.neq",
@@ -4058,7 +4082,7 @@
                                             "responseStr": "tenantActivity:$booleanFilterInput ",
                                             "type": {
                                                 "definition": {
-                                                    "description": "Filter conditions for Boolean values.",
+                                                    "description": "Filter conditions for Boolean values. Operator precedence depends on the operation.",
                                                     "enumValues": null,
                                                     "fields": null,
                                                     "inputFields": {
@@ -4082,7 +4106,7 @@
                                                         },
                                                         "neq": {
                                                             "defaultValue": null,
-                                                            "description": "Excludes the specified Boolean.",
+                                                            "description": "Matches values different from the specified Boolean. Operator precedence depends on the operation.",
                                                             "id_str": "catalogApplicationList___input___filter___tenantActivity___neq",
                                                             "name": "neq",
                                                             "path": "catalogApplicationList.input.filter.tenantActivity.neq",
@@ -4488,13 +4512,13 @@
                                                                                     "enumValues": [
                                                                                         {
                                                                                             "deprecationReason": null,
-                                                                                            "description": null,
+                                                                                            "description": "Sort from lowest to highest.",
                                                                                             "isDeprecated": false,
                                                                                             "name": "ASC"
                                                                                         },
                                                                                         {
                                                                                             "deprecationReason": null,
-                                                                                            "description": null,
+                                                                                            "description": "Sort from highest to lowest.",
                                                                                             "isDeprecated": false,
                                                                                             "name": "DESC"
                                                                                         }
@@ -4595,13 +4619,13 @@
                                                                     "enumValues": [
                                                                         {
                                                                             "deprecationReason": null,
-                                                                            "description": null,
+                                                                            "description": "Sort from lowest to highest.",
                                                                             "isDeprecated": false,
                                                                             "name": "ASC"
                                                                         },
                                                                         {
                                                                             "deprecationReason": null,
-                                                                            "description": null,
+                                                                            "description": "Sort from highest to lowest.",
                                                                             "isDeprecated": false,
                                                                             "name": "DESC"
                                                                         }
@@ -4687,13 +4711,13 @@
                                                                     "enumValues": [
                                                                         {
                                                                             "deprecationReason": null,
-                                                                            "description": null,
+                                                                            "description": "Sort from lowest to highest.",
                                                                             "isDeprecated": false,
                                                                             "name": "ASC"
                                                                         },
                                                                         {
                                                                             "deprecationReason": null,
-                                                                            "description": null,
+                                                                            "description": "Sort from highest to lowest.",
                                                                             "isDeprecated": false,
                                                                             "name": "DESC"
                                                                         }
@@ -4779,13 +4803,13 @@
                                                                     "enumValues": [
                                                                         {
                                                                             "deprecationReason": null,
-                                                                            "description": null,
+                                                                            "description": "Sort from lowest to highest.",
                                                                             "isDeprecated": false,
                                                                             "name": "ASC"
                                                                         },
                                                                         {
                                                                             "deprecationReason": null,
-                                                                            "description": null,
+                                                                            "description": "Sort from highest to lowest.",
                                                                             "isDeprecated": false,
                                                                             "name": "DESC"
                                                                         }
@@ -4871,13 +4895,13 @@
                                                                     "enumValues": [
                                                                         {
                                                                             "deprecationReason": null,
-                                                                            "description": null,
+                                                                            "description": "Sort from lowest to highest.",
                                                                             "isDeprecated": false,
                                                                             "name": "ASC"
                                                                         },
                                                                         {
                                                                             "deprecationReason": null,
-                                                                            "description": null,
+                                                                            "description": "Sort from highest to lowest.",
                                                                             "isDeprecated": false,
                                                                             "name": "DESC"
                                                                         }
@@ -5492,6 +5516,18 @@
                                                                                             "description": "AI security through a network proxy.",
                                                                                             "isDeprecated": false,
                                                                                             "name": "AI_SECURITY_NETWORK_PROXY"
+                                                                                        },
+                                                                                        {
+                                                                                            "deprecationReason": null,
+                                                                                            "description": "AI security through hooks installed in the AI agent on the endpoint.",
+                                                                                            "isDeprecated": false,
+                                                                                            "name": "AI_SECURITY_AGENT_HOOKS"
+                                                                                        },
+                                                                                        {
+                                                                                            "deprecationReason": null,
+                                                                                            "description": "AI security through inference hooks the AI vendor calls for each request.",
+                                                                                            "isDeprecated": false,
+                                                                                            "name": "AI_SECURITY_INFERENCE_HOOKS"
                                                                                         }
                                                                                     ],
                                                                                     "fields": null,
@@ -5763,7 +5799,7 @@
                                                             "responseStr": "id:$idFilterInput ",
                                                             "type": {
                                                                 "definition": {
-                                                                    "description": "Filter conditions for ID values.",
+                                                                    "description": "Filter conditions for ID values. Operator combination and empty-list behavior depend on the operation.",
                                                                     "enumValues": null,
                                                                     "fields": null,
                                                                     "inputFields": {
@@ -5787,7 +5823,7 @@
                                                                         },
                                                                         "in": {
                                                                             "defaultValue": null,
-                                                                            "description": "Matches values equal to any of the specified IDs.",
+                                                                            "description": "Matches any of the listed IDs. Empty-list behavior depends on the operation.",
                                                                             "id_str": "catalogApplicationList___input___filter___id___in",
                                                                             "name": "in",
                                                                             "path": "catalogApplicationList.input.filter.id.in",
@@ -5825,7 +5861,7 @@
                                                                         },
                                                                         "nin": {
                                                                             "defaultValue": null,
-                                                                            "description": "Excludes all of the specified IDs.",
+                                                                            "description": "Matches IDs outside the list. Behavior for empty lists and combined operators depends on the operation.",
                                                                             "id_str": "catalogApplicationList___input___filter___id___nin",
                                                                             "name": "nin",
                                                                             "path": "catalogApplicationList.input.filter.id.nin",
@@ -6102,7 +6138,7 @@
                                                                             "responseStr": "category:$booleanFilterInput ",
                                                                             "type": {
                                                                                 "definition": {
-                                                                                    "description": "Filter conditions for Boolean values.",
+                                                                                    "description": "Filter conditions for Boolean values. Operator precedence depends on the operation.",
                                                                                     "enumValues": null,
                                                                                     "fields": null,
                                                                                     "inputFields": {
@@ -6126,7 +6162,7 @@
                                                                                         },
                                                                                         "neq": {
                                                                                             "defaultValue": null,
-                                                                                            "description": "Excludes the specified Boolean.",
+                                                                                            "description": "Matches values different from the specified Boolean. Operator precedence depends on the operation.",
                                                                                             "id_str": "catalogApplicationList___input___filter___overridden___category___neq",
                                                                                             "name": "neq",
                                                                                             "path": "catalogApplicationList.input.filter.overridden.category.neq",
@@ -6168,7 +6204,7 @@
                                                                             "responseStr": "risk:$booleanFilterInput ",
                                                                             "type": {
                                                                                 "definition": {
-                                                                                    "description": "Filter conditions for Boolean values.",
+                                                                                    "description": "Filter conditions for Boolean values. Operator precedence depends on the operation.",
                                                                                     "enumValues": null,
                                                                                     "fields": null,
                                                                                     "inputFields": {
@@ -6192,7 +6228,7 @@
                                                                                         },
                                                                                         "neq": {
                                                                                             "defaultValue": null,
-                                                                                            "description": "Excludes the specified Boolean.",
+                                                                                            "description": "Matches values different from the specified Boolean. Operator precedence depends on the operation.",
                                                                                             "id_str": "catalogApplicationList___input___filter___overridden___risk___neq",
                                                                                             "name": "neq",
                                                                                             "path": "catalogApplicationList.input.filter.overridden.risk.neq",
@@ -6251,7 +6287,7 @@
                                                             "responseStr": "recentlyAdded:$booleanFilterInput ",
                                                             "type": {
                                                                 "definition": {
-                                                                    "description": "Filter conditions for Boolean values.",
+                                                                    "description": "Filter conditions for Boolean values. Operator precedence depends on the operation.",
                                                                     "enumValues": null,
                                                                     "fields": null,
                                                                     "inputFields": {
@@ -6275,7 +6311,7 @@
                                                                         },
                                                                         "neq": {
                                                                             "defaultValue": null,
-                                                                            "description": "Excludes the specified Boolean.",
+                                                                            "description": "Matches values different from the specified Boolean. Operator precedence depends on the operation.",
                                                                             "id_str": "catalogApplicationList___input___filter___recentlyAdded___neq",
                                                                             "name": "neq",
                                                                             "path": "catalogApplicationList.input.filter.recentlyAdded.neq",
@@ -6519,7 +6555,7 @@
                                                             "responseStr": "tenantActivity:$booleanFilterInput ",
                                                             "type": {
                                                                 "definition": {
-                                                                    "description": "Filter conditions for Boolean values.",
+                                                                    "description": "Filter conditions for Boolean values. Operator precedence depends on the operation.",
                                                                     "enumValues": null,
                                                                     "fields": null,
                                                                     "inputFields": {
@@ -6543,7 +6579,7 @@
                                                                         },
                                                                         "neq": {
                                                                             "defaultValue": null,
-                                                                            "description": "Excludes the specified Boolean.",
+                                                                            "description": "Matches values different from the specified Boolean. Operator precedence depends on the operation.",
                                                                             "id_str": "catalogApplicationList___input___filter___tenantActivity___neq",
                                                                             "name": "neq",
                                                                             "path": "catalogApplicationList.input.filter.tenantActivity.neq",
@@ -6949,13 +6985,13 @@
                                                                                                     "enumValues": [
                                                                                                         {
                                                                                                             "deprecationReason": null,
-                                                                                                            "description": null,
+                                                                                                            "description": "Sort from lowest to highest.",
                                                                                                             "isDeprecated": false,
                                                                                                             "name": "ASC"
                                                                                                         },
                                                                                                         {
                                                                                                             "deprecationReason": null,
-                                                                                                            "description": null,
+                                                                                                            "description": "Sort from highest to lowest.",
                                                                                                             "isDeprecated": false,
                                                                                                             "name": "DESC"
                                                                                                         }
@@ -7056,13 +7092,13 @@
                                                                                     "enumValues": [
                                                                                         {
                                                                                             "deprecationReason": null,
-                                                                                            "description": null,
+                                                                                            "description": "Sort from lowest to highest.",
                                                                                             "isDeprecated": false,
                                                                                             "name": "ASC"
                                                                                         },
                                                                                         {
                                                                                             "deprecationReason": null,
-                                                                                            "description": null,
+                                                                                            "description": "Sort from highest to lowest.",
                                                                                             "isDeprecated": false,
                                                                                             "name": "DESC"
                                                                                         }
@@ -7148,13 +7184,13 @@
                                                                                     "enumValues": [
                                                                                         {
                                                                                             "deprecationReason": null,
-                                                                                            "description": null,
+                                                                                            "description": "Sort from lowest to highest.",
                                                                                             "isDeprecated": false,
                                                                                             "name": "ASC"
                                                                                         },
                                                                                         {
                                                                                             "deprecationReason": null,
-                                                                                            "description": null,
+                                                                                            "description": "Sort from highest to lowest.",
                                                                                             "isDeprecated": false,
                                                                                             "name": "DESC"
                                                                                         }
@@ -7240,13 +7276,13 @@
                                                                                     "enumValues": [
                                                                                         {
                                                                                             "deprecationReason": null,
-                                                                                            "description": null,
+                                                                                            "description": "Sort from lowest to highest.",
                                                                                             "isDeprecated": false,
                                                                                             "name": "ASC"
                                                                                         },
                                                                                         {
                                                                                             "deprecationReason": null,
-                                                                                            "description": null,
+                                                                                            "description": "Sort from highest to lowest.",
                                                                                             "isDeprecated": false,
                                                                                             "name": "DESC"
                                                                                         }
@@ -7332,13 +7368,13 @@
                                                                                     "enumValues": [
                                                                                         {
                                                                                             "deprecationReason": null,
-                                                                                            "description": null,
+                                                                                            "description": "Sort from lowest to highest.",
                                                                                             "isDeprecated": false,
                                                                                             "name": "ASC"
                                                                                         },
                                                                                         {
                                                                                             "deprecationReason": null,
-                                                                                            "description": null,
+                                                                                            "description": "Sort from highest to lowest.",
                                                                                             "isDeprecated": false,
                                                                                             "name": "DESC"
                                                                                         }
@@ -8101,6 +8137,18 @@
                                                                     "description": "AI security through a network proxy.",
                                                                     "isDeprecated": false,
                                                                     "name": "AI_SECURITY_NETWORK_PROXY"
+                                                                },
+                                                                {
+                                                                    "deprecationReason": null,
+                                                                    "description": "AI security through hooks installed in the AI agent on the endpoint.",
+                                                                    "isDeprecated": false,
+                                                                    "name": "AI_SECURITY_AGENT_HOOKS"
+                                                                },
+                                                                {
+                                                                    "deprecationReason": null,
+                                                                    "description": "AI security through inference hooks the AI vendor calls for each request.",
+                                                                    "isDeprecated": false,
+                                                                    "name": "AI_SECURITY_INFERENCE_HOOKS"
                                                                 }
                                                             ],
                                                             "fields": null,

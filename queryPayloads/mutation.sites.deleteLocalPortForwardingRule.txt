@@ -1,0 +1,27 @@
+mutation sitesDeleteLocalPortForwardingRule ( $accountId:ID! $siteDeleteLocalPortForwardingRuleInput:SiteDeleteLocalPortForwardingRuleInput!) {
+	sites ( accountId:$accountId ) {
+		deleteLocalPortForwardingRule ( input:$siteDeleteLocalPortForwardingRuleInput  )  {
+			localPortForwardingRule {
+				id
+				name
+				internalIp
+				internalPortRange {
+					from
+					to
+				}
+				externalPortRange {
+					from
+					to
+				}
+				allowedRemoteSource {
+					ip
+					subnet
+					ipRange {
+						from
+						to
+					}
+				}
+			}
+		}
+	}	
+}

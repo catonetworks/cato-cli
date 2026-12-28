@@ -32,5 +32,5 @@ catocli mutation policy privateAccess moveSection '{
 #### Operation Arguments for mutation.policy.privateAccess.moveSection ####
 
 `accountId` [ID] - (required) Identifier of the account whose policy configuration is changed.
-`policyMoveSectionInput` [PolicyMoveSectionInput] - (required) Parameters for this policy operation.
+`policyMoveSectionInput` [PolicyMoveSectionInput] - (required) The input that supplies the requested policy change or query options.
 `privateAccessPolicyMutationInput` [PrivateAccessPolicyMutationInput] - (required) Parameters for this policy operation.

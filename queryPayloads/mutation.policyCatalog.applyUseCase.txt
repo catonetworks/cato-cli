@@ -1,0 +1,33 @@
+mutation policyCatalogApplyUseCase ( $accountId:ID! $policyCatalogApplyUseCaseInput:PolicyCatalogApplyUseCaseInput!) {
+	policyCatalog ( accountId:$accountId ) {
+		applyUseCase ( input:$policyCatalogApplyUseCaseInput  )  {
+			execution {
+				id
+				displayRunId
+				useCaseId
+				version
+				status
+				policy {
+					policyType
+					revisionId
+					ruleId
+					publishOutcome
+				}
+				rollback {
+					status
+					policy {
+						policyType
+						rollbackRevisionId
+						removedRuleId
+						outcome
+					}
+				}
+			}
+			error {
+				code
+				message
+				runId
+			}
+		}
+	}	
+}

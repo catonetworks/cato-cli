@@ -1,0 +1,27 @@
+mutation sitesUpdateLocalPortForwardingRule ( $accountId:ID! $siteUpdateLocalPortForwardingRuleInput:SiteUpdateLocalPortForwardingRuleInput!) {
+	sites ( accountId:$accountId ) {
+		updateLocalPortForwardingRule ( input:$siteUpdateLocalPortForwardingRuleInput  )  {
+			localPortForwardingRule {
+				id
+				name
+				internalIp
+				internalPortRange {
+					from
+					to
+				}
+				externalPortRange {
+					from
+					to
+				}
+				allowedRemoteSource {
+					ip
+					subnet
+					ipRange {
+						from
+						to
+					}
+				}
+			}
+		}
+	}	
+}

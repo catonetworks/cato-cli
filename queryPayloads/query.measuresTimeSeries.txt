@@ -1,0 +1,27 @@
+query measuresTimeSeries ( $accountID:ID! $timeFrame:TimeFrame! $measuresMeasure:[MeasuresMeasure] $measuresDimension:[MeasuresDimension] $measuresFilter:[[MeasuresFilter!]!] $contextTypes:[MeasuresContextType!]! $buckets:Int! $paginated:Boolean $cursor:String $perSecond:Boolean $withMissingData:Boolean $useDefaultSizeBucket:Boolean) {
+	measuresTimeSeries ( accountID:$accountID timeFrame:$timeFrame measures:$measuresMeasure dimensions:$measuresDimension advancedFilters:$measuresFilter contextTypes:$contextTypes ) {
+		id
+		from
+		to
+		granularity
+		nextCursor
+		timeseries ( buckets:$buckets  paginated:$paginated  cursor:$cursor  )  {
+			data ( perSecond:$perSecond  withMissingData:$withMissingData  useDefaultSizeBucket:$useDefaultSizeBucket   )
+			label
+			dimensions {
+				label
+				value
+			}
+			key {
+				measureFieldName
+				dimensions {
+					fieldName
+					value
+				}
+			}
+			sum
+			units
+			info
+		}
+	}	
+}

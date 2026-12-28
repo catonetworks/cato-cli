@@ -1,10 +1,11 @@
-query eventsTimeSeries ( $accountID:ID! $timeFrame:TimeFrame! $eventsMeasure:[EventsMeasure] $eventsDimension:[EventsDimension] $eventsFilter:[[EventsFilter!]!] $includeEmptyDimension:Boolean $buckets:Int! $perSecond:Boolean $withMissingData:Boolean $useDefaultSizeBucket:Boolean) {
+query eventsTimeSeries ( $accountID:ID! $timeFrame:TimeFrame! $eventsMeasure:[EventsMeasure] $eventsDimension:[EventsDimension] $eventsFilter:[[EventsFilter!]!] $includeEmptyDimension:Boolean $buckets:Int! $paginated:Boolean $cursor:String $perSecond:Boolean $withMissingData:Boolean $useDefaultSizeBucket:Boolean) {
 	eventsTimeSeries ( accountID:$accountID timeFrame:$timeFrame measures:$eventsMeasure dimensions:$eventsDimension advancedFilters:$eventsFilter includeEmptyDimension:$includeEmptyDimension ) {
 		id
 		from
 		to
 		granularity
-		timeseries ( buckets:$buckets  )  {
+		nextCursor
+		timeseries ( buckets:$buckets  paginated:$paginated  cursor:$cursor  )  {
 			data ( perSecond:$perSecond  withMissingData:$withMissingData  useDefaultSizeBucket:$useDefaultSizeBucket   )
 			label
 			dimensions {

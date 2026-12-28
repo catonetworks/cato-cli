@@ -28,4 +28,4 @@ catocli mutation sites updateSiteBwLicense '{
 #### Operation Arguments for mutation.sites.updateSiteBwLicense ####
 
 `accountId` [ID] - (required) N/A
-`updateSiteBwLicenseInput` [UpdateSiteBwLicenseInput] - (required) N/A
+`updateSiteBwLicenseInput` [UpdateSiteBwLicenseInput] - (required) Input values to update the bandwidth allocated to a site from a pooled bandwidth license.

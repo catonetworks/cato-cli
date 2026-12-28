@@ -23,5 +23,5 @@ catocli mutation licensing disableServiceForManagedAccount '{
 
 #### Operation Arguments for mutation.licensing.disableServiceForManagedAccount ####
 
-`accountId` [ID] - (required) N/A
-`disableServiceForManagedAccountInput` [DisableServiceForManagedAccountInput] - (required) N/A
+`accountId` [ID] - (required) Identifier of the account in which to perform the operation.
+`disableServiceForManagedAccountInput` [DisableServiceForManagedAccountInput] - (required) Input for the disable-service-for-managed-account operation.

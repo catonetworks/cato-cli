@@ -78,5 +78,5 @@ catocli mutation policy clientConnectivity addRule '{
 #### Operation Arguments for mutation.policy.clientConnectivity.addRule ####
 
 `accountId` [ID] - (required) Identifier of the account whose policy configuration is changed.
-`clientConnectivityAddRuleInput` [ClientConnectivityAddRuleInput] - (required) Parameters for this policy operation.
+`clientConnectivityAddRuleInput` [ClientConnectivityAddRuleInput] - (required) The input that supplies the requested policy change or query options.
 `clientConnectivityPolicyMutationInput` [ClientConnectivityPolicyMutationInput] - (required) Parameters for this policy operation.

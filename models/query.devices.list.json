@@ -1111,7 +1111,7 @@
                                                     "responseStr": "id:$idFilterInput ",
                                                     "type": {
                                                         "definition": {
-                                                            "description": "Filter conditions for ID values.",
+                                                            "description": "Filter conditions for ID values. Operator combination and empty-list behavior depend on the operation.",
                                                             "enumValues": null,
                                                             "fields": null,
                                                             "inputFields": {
@@ -1135,7 +1135,7 @@
                                                                 },
                                                                 "in": {
                                                                     "defaultValue": null,
-                                                                    "description": "Matches values equal to any of the specified IDs.",
+                                                                    "description": "Matches any of the listed IDs. Empty-list behavior depends on the operation.",
                                                                     "id_str": "list___input___filter___id___in",
                                                                     "name": "in",
                                                                     "path": "list.input.filter.id.in",
@@ -1173,7 +1173,7 @@
                                                                 },
                                                                 "nin": {
                                                                     "defaultValue": null,
-                                                                    "description": "Excludes all of the specified IDs.",
+                                                                    "description": "Matches IDs outside the list. Behavior for empty lists and combined operators depends on the operation.",
                                                                     "id_str": "list___input___filter___id___nin",
                                                                     "name": "nin",
                                                                     "path": "list.input.filter.id.nin",
@@ -1383,7 +1383,7 @@
                                                     "responseStr": "isCrownJewel:$booleanFilterInput ",
                                                     "type": {
                                                         "definition": {
-                                                            "description": "Filter conditions for Boolean values.",
+                                                            "description": "Filter conditions for Boolean values. Operator precedence depends on the operation.",
                                                             "enumValues": null,
                                                             "fields": null,
                                                             "inputFields": {
@@ -1407,7 +1407,7 @@
                                                                 },
                                                                 "neq": {
                                                                     "defaultValue": null,
-                                                                    "description": "Excludes the specified Boolean.",
+                                                                    "description": "Matches values different from the specified Boolean. Operator precedence depends on the operation.",
                                                                     "id_str": "list___input___filter___isCrownJewel___neq",
                                                                     "name": "neq",
                                                                     "path": "list.input.filter.isCrownJewel.neq",
@@ -1451,7 +1451,7 @@
                                                     "responseStr": "isManaged:$booleanFilterInput ",
                                                     "type": {
                                                         "definition": {
-                                                            "description": "Filter conditions for Boolean values.",
+                                                            "description": "Filter conditions for Boolean values. Operator precedence depends on the operation.",
                                                             "enumValues": null,
                                                             "fields": null,
                                                             "inputFields": {
@@ -1475,7 +1475,7 @@
                                                                 },
                                                                 "neq": {
                                                                     "defaultValue": null,
-                                                                    "description": "Excludes the specified Boolean.",
+                                                                    "description": "Matches values different from the specified Boolean. Operator precedence depends on the operation.",
                                                                     "id_str": "list___input___filter___isManaged___neq",
                                                                     "name": "neq",
                                                                     "path": "list.input.filter.isManaged.neq",
@@ -3636,13 +3636,13 @@
                                                                     "responseStr": "eq:$userRefInput ",
                                                                     "type": {
                                                                         "definition": {
-                                                                            "description": null,
+                                                                            "description": "Identifies a user by ID or name.",
                                                                             "enumValues": null,
                                                                             "fields": null,
                                                                             "inputFields": {
                                                                                 "by": {
                                                                                     "defaultValue": "ID",
-                                                                                    "description": null,
+                                                                                    "description": "Whether input contains the user ID or name.",
                                                                                     "id_str": "list___input___filter___user___eq___by",
                                                                                     "name": "by",
                                                                                     "path": "list.input.filter.user.eq.by",
@@ -3685,7 +3685,7 @@
                                                                                 },
                                                                                 "input": {
                                                                                     "defaultValue": null,
-                                                                                    "description": null,
+                                                                                    "description": "User ID or name, according to by.",
                                                                                     "id_str": "list___input___filter___user___eq___input",
                                                                                     "name": "input",
                                                                                     "path": "list.input.filter.user.eq.input",
@@ -3728,13 +3728,13 @@
                                                                     "responseStr": "in:$userRefInput ",
                                                                     "type": {
                                                                         "definition": {
-                                                                            "description": null,
+                                                                            "description": "Identifies a user by ID or name.",
                                                                             "enumValues": null,
                                                                             "fields": null,
                                                                             "inputFields": {
                                                                                 "by": {
                                                                                     "defaultValue": "ID",
-                                                                                    "description": null,
+                                                                                    "description": "Whether input contains the user ID or name.",
                                                                                     "id_str": "list___input___filter___user___in___by",
                                                                                     "name": "by",
                                                                                     "path": "list.input.filter.user.in.by",
@@ -3777,7 +3777,7 @@
                                                                                 },
                                                                                 "input": {
                                                                                     "defaultValue": null,
-                                                                                    "description": null,
+                                                                                    "description": "User ID or name, according to by.",
                                                                                     "id_str": "list___input___filter___user___in___input",
                                                                                     "name": "input",
                                                                                     "path": "list.input.filter.user.in.input",
@@ -3822,13 +3822,13 @@
                                                                     "responseStr": "neq:$userRefInput ",
                                                                     "type": {
                                                                         "definition": {
-                                                                            "description": null,
+                                                                            "description": "Identifies a user by ID or name.",
                                                                             "enumValues": null,
                                                                             "fields": null,
                                                                             "inputFields": {
                                                                                 "by": {
                                                                                     "defaultValue": "ID",
-                                                                                    "description": null,
+                                                                                    "description": "Whether input contains the user ID or name.",
                                                                                     "id_str": "list___input___filter___user___neq___by",
                                                                                     "name": "by",
                                                                                     "path": "list.input.filter.user.neq.by",
@@ -3871,7 +3871,7 @@
                                                                                 },
                                                                                 "input": {
                                                                                     "defaultValue": null,
-                                                                                    "description": null,
+                                                                                    "description": "User ID or name, according to by.",
                                                                                     "id_str": "list___input___filter___user___neq___input",
                                                                                     "name": "input",
                                                                                     "path": "list.input.filter.user.neq.input",
@@ -3914,13 +3914,13 @@
                                                                     "responseStr": "nin:$userRefInput ",
                                                                     "type": {
                                                                         "definition": {
-                                                                            "description": null,
+                                                                            "description": "Identifies a user by ID or name.",
                                                                             "enumValues": null,
                                                                             "fields": null,
                                                                             "inputFields": {
                                                                                 "by": {
                                                                                     "defaultValue": "ID",
-                                                                                    "description": null,
+                                                                                    "description": "Whether input contains the user ID or name.",
                                                                                     "id_str": "list___input___filter___user___nin___by",
                                                                                     "name": "by",
                                                                                     "path": "list.input.filter.user.nin.by",
@@ -3963,7 +3963,7 @@
                                                                                 },
                                                                                 "input": {
                                                                                     "defaultValue": null,
-                                                                                    "description": null,
+                                                                                    "description": "User ID or name, according to by.",
                                                                                     "id_str": "list___input___filter___user___nin___input",
                                                                                     "name": "input",
                                                                                     "path": "list.input.filter.user.nin.input",
@@ -4145,13 +4145,13 @@
                                                                             "enumValues": [
                                                                                 {
                                                                                     "deprecationReason": null,
-                                                                                    "description": null,
+                                                                                    "description": "Sort from lowest to highest.",
                                                                                     "isDeprecated": false,
                                                                                     "name": "ASC"
                                                                                 },
                                                                                 {
                                                                                     "deprecationReason": null,
-                                                                                    "description": null,
+                                                                                    "description": "Sort from highest to lowest.",
                                                                                     "isDeprecated": false,
                                                                                     "name": "DESC"
                                                                                 }
@@ -4237,13 +4237,13 @@
                                                                             "enumValues": [
                                                                                 {
                                                                                     "deprecationReason": null,
-                                                                                    "description": null,
+                                                                                    "description": "Sort from lowest to highest.",
                                                                                     "isDeprecated": false,
                                                                                     "name": "ASC"
                                                                                 },
                                                                                 {
                                                                                     "deprecationReason": null,
-                                                                                    "description": null,
+                                                                                    "description": "Sort from highest to lowest.",
                                                                                     "isDeprecated": false,
                                                                                     "name": "DESC"
                                                                                 }
@@ -4329,13 +4329,13 @@
                                                                             "enumValues": [
                                                                                 {
                                                                                     "deprecationReason": null,
-                                                                                    "description": null,
+                                                                                    "description": "Sort from lowest to highest.",
                                                                                     "isDeprecated": false,
                                                                                     "name": "ASC"
                                                                                 },
                                                                                 {
                                                                                     "deprecationReason": null,
-                                                                                    "description": null,
+                                                                                    "description": "Sort from highest to lowest.",
                                                                                     "isDeprecated": false,
                                                                                     "name": "DESC"
                                                                                 }
@@ -4436,13 +4436,13 @@
                                                                                             "enumValues": [
                                                                                                 {
                                                                                                     "deprecationReason": null,
-                                                                                                    "description": null,
+                                                                                                    "description": "Sort from lowest to highest.",
                                                                                                     "isDeprecated": false,
                                                                                                     "name": "ASC"
                                                                                                 },
                                                                                                 {
                                                                                                     "deprecationReason": null,
-                                                                                                    "description": null,
+                                                                                                    "description": "Sort from highest to lowest.",
                                                                                                     "isDeprecated": false,
                                                                                                     "name": "DESC"
                                                                                                 }
@@ -4528,13 +4528,13 @@
                                                                                             "enumValues": [
                                                                                                 {
                                                                                                     "deprecationReason": null,
-                                                                                                    "description": null,
+                                                                                                    "description": "Sort from lowest to highest.",
                                                                                                     "isDeprecated": false,
                                                                                                     "name": "ASC"
                                                                                                 },
                                                                                                 {
                                                                                                     "deprecationReason": null,
-                                                                                                    "description": null,
+                                                                                                    "description": "Sort from highest to lowest.",
                                                                                                     "isDeprecated": false,
                                                                                                     "name": "DESC"
                                                                                                 }
@@ -4620,13 +4620,13 @@
                                                                                             "enumValues": [
                                                                                                 {
                                                                                                     "deprecationReason": null,
-                                                                                                    "description": null,
+                                                                                                    "description": "Sort from lowest to highest.",
                                                                                                     "isDeprecated": false,
                                                                                                     "name": "ASC"
                                                                                                 },
                                                                                                 {
                                                                                                     "deprecationReason": null,
-                                                                                                    "description": null,
+                                                                                                    "description": "Sort from highest to lowest.",
                                                                                                     "isDeprecated": false,
                                                                                                     "name": "DESC"
                                                                                                 }
@@ -4727,13 +4727,13 @@
                                                                             "enumValues": [
                                                                                 {
                                                                                     "deprecationReason": null,
-                                                                                    "description": null,
+                                                                                    "description": "Sort from lowest to highest.",
                                                                                     "isDeprecated": false,
                                                                                     "name": "ASC"
                                                                                 },
                                                                                 {
                                                                                     "deprecationReason": null,
-                                                                                    "description": null,
+                                                                                    "description": "Sort from highest to lowest.",
                                                                                     "isDeprecated": false,
                                                                                     "name": "DESC"
                                                                                 }
@@ -4819,13 +4819,13 @@
                                                                             "enumValues": [
                                                                                 {
                                                                                     "deprecationReason": null,
-                                                                                    "description": null,
+                                                                                    "description": "Sort from lowest to highest.",
                                                                                     "isDeprecated": false,
                                                                                     "name": "ASC"
                                                                                 },
                                                                                 {
                                                                                     "deprecationReason": null,
-                                                                                    "description": null,
+                                                                                    "description": "Sort from highest to lowest.",
                                                                                     "isDeprecated": false,
                                                                                     "name": "DESC"
                                                                                 }
@@ -4911,13 +4911,13 @@
                                                                             "enumValues": [
                                                                                 {
                                                                                     "deprecationReason": null,
-                                                                                    "description": null,
+                                                                                    "description": "Sort from lowest to highest.",
                                                                                     "isDeprecated": false,
                                                                                     "name": "ASC"
                                                                                 },
                                                                                 {
                                                                                     "deprecationReason": null,
-                                                                                    "description": null,
+                                                                                    "description": "Sort from highest to lowest.",
                                                                                     "isDeprecated": false,
                                                                                     "name": "DESC"
                                                                                 }
@@ -5003,13 +5003,13 @@
                                                                             "enumValues": [
                                                                                 {
                                                                                     "deprecationReason": null,
-                                                                                    "description": null,
+                                                                                    "description": "Sort from lowest to highest.",
                                                                                     "isDeprecated": false,
                                                                                     "name": "ASC"
                                                                                 },
                                                                                 {
                                                                                     "deprecationReason": null,
-                                                                                    "description": null,
+                                                                                    "description": "Sort from highest to lowest.",
                                                                                     "isDeprecated": false,
                                                                                     "name": "DESC"
                                                                                 }
@@ -5110,13 +5110,13 @@
                                                                                             "enumValues": [
                                                                                                 {
                                                                                                     "deprecationReason": null,
-                                                                                                    "description": null,
+                                                                                                    "description": "Sort from lowest to highest.",
                                                                                                     "isDeprecated": false,
                                                                                                     "name": "ASC"
                                                                                                 },
                                                                                                 {
                                                                                                     "deprecationReason": null,
-                                                                                                    "description": null,
+                                                                                                    "description": "Sort from highest to lowest.",
                                                                                                     "isDeprecated": false,
                                                                                                     "name": "DESC"
                                                                                                 }
@@ -5202,13 +5202,13 @@
                                                                                             "enumValues": [
                                                                                                 {
                                                                                                     "deprecationReason": null,
-                                                                                                    "description": null,
+                                                                                                    "description": "Sort from lowest to highest.",
                                                                                                     "isDeprecated": false,
                                                                                                     "name": "ASC"
                                                                                                 },
                                                                                                 {
                                                                                                     "deprecationReason": null,
-                                                                                                    "description": null,
+                                                                                                    "description": "Sort from highest to lowest.",
                                                                                                     "isDeprecated": false,
                                                                                                     "name": "DESC"
                                                                                                 }
@@ -5324,13 +5324,13 @@
                                                                                             "enumValues": [
                                                                                                 {
                                                                                                     "deprecationReason": null,
-                                                                                                    "description": null,
+                                                                                                    "description": "Sort from lowest to highest.",
                                                                                                     "isDeprecated": false,
                                                                                                     "name": "ASC"
                                                                                                 },
                                                                                                 {
                                                                                                     "deprecationReason": null,
-                                                                                                    "description": null,
+                                                                                                    "description": "Sort from highest to lowest.",
                                                                                                     "isDeprecated": false,
                                                                                                     "name": "DESC"
                                                                                                 }
@@ -5416,13 +5416,13 @@
                                                                                             "enumValues": [
                                                                                                 {
                                                                                                     "deprecationReason": null,
-                                                                                                    "description": null,
+                                                                                                    "description": "Sort from lowest to highest.",
                                                                                                     "isDeprecated": false,
                                                                                                     "name": "ASC"
                                                                                                 },
                                                                                                 {
                                                                                                     "deprecationReason": null,
-                                                                                                    "description": null,
+                                                                                                    "description": "Sort from highest to lowest.",
                                                                                                     "isDeprecated": false,
                                                                                                     "name": "DESC"
                                                                                                 }
@@ -5538,13 +5538,13 @@
                                                                                             "enumValues": [
                                                                                                 {
                                                                                                     "deprecationReason": null,
-                                                                                                    "description": null,
+                                                                                                    "description": "Sort from lowest to highest.",
                                                                                                     "isDeprecated": false,
                                                                                                     "name": "ASC"
                                                                                                 },
                                                                                                 {
                                                                                                     "deprecationReason": null,
-                                                                                                    "description": null,
+                                                                                                    "description": "Sort from highest to lowest.",
                                                                                                     "isDeprecated": false,
                                                                                                     "name": "DESC"
                                                                                                 }
@@ -5630,13 +5630,13 @@
                                                                                             "enumValues": [
                                                                                                 {
                                                                                                     "deprecationReason": null,
-                                                                                                    "description": null,
+                                                                                                    "description": "Sort from lowest to highest.",
                                                                                                     "isDeprecated": false,
                                                                                                     "name": "ASC"
                                                                                                 },
                                                                                                 {
                                                                                                     "deprecationReason": null,
-                                                                                                    "description": null,
+                                                                                                    "description": "Sort from highest to lowest.",
                                                                                                     "isDeprecated": false,
                                                                                                     "name": "DESC"
                                                                                                 }
@@ -5722,13 +5722,13 @@
                                                                                             "enumValues": [
                                                                                                 {
                                                                                                     "deprecationReason": null,
-                                                                                                    "description": null,
+                                                                                                    "description": "Sort from lowest to highest.",
                                                                                                     "isDeprecated": false,
                                                                                                     "name": "ASC"
                                                                                                 },
                                                                                                 {
                                                                                                     "deprecationReason": null,
-                                                                                                    "description": null,
+                                                                                                    "description": "Sort from highest to lowest.",
                                                                                                     "isDeprecated": false,
                                                                                                     "name": "DESC"
                                                                                                 }
@@ -5829,13 +5829,13 @@
                                                                             "enumValues": [
                                                                                 {
                                                                                     "deprecationReason": null,
-                                                                                    "description": null,
+                                                                                    "description": "Sort from lowest to highest.",
                                                                                     "isDeprecated": false,
                                                                                     "name": "ASC"
                                                                                 },
                                                                                 {
                                                                                     "deprecationReason": null,
-                                                                                    "description": null,
+                                                                                    "description": "Sort from highest to lowest.",
                                                                                     "isDeprecated": false,
                                                                                     "name": "DESC"
                                                                                 }
@@ -5936,13 +5936,13 @@
                                                                                             "enumValues": [
                                                                                                 {
                                                                                                     "deprecationReason": null,
-                                                                                                    "description": null,
+                                                                                                    "description": "Sort from lowest to highest.",
                                                                                                     "isDeprecated": false,
                                                                                                     "name": "ASC"
                                                                                                 },
                                                                                                 {
                                                                                                     "deprecationReason": null,
-                                                                                                    "description": null,
+                                                                                                    "description": "Sort from highest to lowest.",
                                                                                                     "isDeprecated": false,
                                                                                                     "name": "DESC"
                                                                                                 }
@@ -6028,13 +6028,13 @@
                                                                                             "enumValues": [
                                                                                                 {
                                                                                                     "deprecationReason": null,
-                                                                                                    "description": null,
+                                                                                                    "description": "Sort from lowest to highest.",
                                                                                                     "isDeprecated": false,
                                                                                                     "name": "ASC"
                                                                                                 },
                                                                                                 {
                                                                                                     "deprecationReason": null,
-                                                                                                    "description": null,
+                                                                                                    "description": "Sort from highest to lowest.",
                                                                                                     "isDeprecated": false,
                                                                                                     "name": "DESC"
                                                                                                 }
@@ -6150,13 +6150,13 @@
                                                                                             "enumValues": [
                                                                                                 {
                                                                                                     "deprecationReason": null,
-                                                                                                    "description": null,
+                                                                                                    "description": "Sort from lowest to highest.",
                                                                                                     "isDeprecated": false,
                                                                                                     "name": "ASC"
                                                                                                 },
                                                                                                 {
                                                                                                     "deprecationReason": null,
-                                                                                                    "description": null,
+                                                                                                    "description": "Sort from highest to lowest.",
                                                                                                     "isDeprecated": false,
                                                                                                     "name": "DESC"
                                                                                                 }
@@ -6242,13 +6242,13 @@
                                                                                             "enumValues": [
                                                                                                 {
                                                                                                     "deprecationReason": null,
-                                                                                                    "description": null,
+                                                                                                    "description": "Sort from lowest to highest.",
                                                                                                     "isDeprecated": false,
                                                                                                     "name": "ASC"
                                                                                                 },
                                                                                                 {
                                                                                                     "deprecationReason": null,
-                                                                                                    "description": null,
+                                                                                                    "description": "Sort from highest to lowest.",
                                                                                                     "isDeprecated": false,
                                                                                                     "name": "DESC"
                                                                                                 }
@@ -7475,7 +7475,7 @@
                                             "responseStr": "id:$idFilterInput ",
                                             "type": {
                                                 "definition": {
-                                                    "description": "Filter conditions for ID values.",
+                                                    "description": "Filter conditions for ID values. Operator combination and empty-list behavior depend on the operation.",
                                                     "enumValues": null,
                                                     "fields": null,
                                                     "inputFields": {
@@ -7499,7 +7499,7 @@
                                                         },
                                                         "in": {
                                                             "defaultValue": null,
-                                                            "description": "Matches values equal to any of the specified IDs.",
+                                                            "description": "Matches any of the listed IDs. Empty-list behavior depends on the operation.",
                                                             "id_str": "list___input___filter___id___in",
                                                             "name": "in",
                                                             "path": "list.input.filter.id.in",
@@ -7537,7 +7537,7 @@
                                                         },
                                                         "nin": {
                                                             "defaultValue": null,
-                                                            "description": "Excludes all of the specified IDs.",
+                                                            "description": "Matches IDs outside the list. Behavior for empty lists and combined operators depends on the operation.",
                                                             "id_str": "list___input___filter___id___nin",
                                                             "name": "nin",
                                                             "path": "list.input.filter.id.nin",
@@ -7747,7 +7747,7 @@
                                             "responseStr": "isCrownJewel:$booleanFilterInput ",
                                             "type": {
                                                 "definition": {
-                                                    "description": "Filter conditions for Boolean values.",
+                                                    "description": "Filter conditions for Boolean values. Operator precedence depends on the operation.",
                                                     "enumValues": null,
                                                     "fields": null,
                                                     "inputFields": {
@@ -7771,7 +7771,7 @@
                                                         },
                                                         "neq": {
                                                             "defaultValue": null,
-                                                            "description": "Excludes the specified Boolean.",
+                                                            "description": "Matches values different from the specified Boolean. Operator precedence depends on the operation.",
                                                             "id_str": "list___input___filter___isCrownJewel___neq",
                                                             "name": "neq",
                                                             "path": "list.input.filter.isCrownJewel.neq",
@@ -7815,7 +7815,7 @@
                                             "responseStr": "isManaged:$booleanFilterInput ",
                                             "type": {
                                                 "definition": {
-                                                    "description": "Filter conditions for Boolean values.",
+                                                    "description": "Filter conditions for Boolean values. Operator precedence depends on the operation.",
                                                     "enumValues": null,
                                                     "fields": null,
                                                     "inputFields": {
@@ -7839,7 +7839,7 @@
                                                         },
                                                         "neq": {
                                                             "defaultValue": null,
-                                                            "description": "Excludes the specified Boolean.",
+                                                            "description": "Matches values different from the specified Boolean. Operator precedence depends on the operation.",
                                                             "id_str": "list___input___filter___isManaged___neq",
                                                             "name": "neq",
                                                             "path": "list.input.filter.isManaged.neq",
@@ -10000,13 +10000,13 @@
                                                             "responseStr": "eq:$userRefInput ",
                                                             "type": {
                                                                 "definition": {
-                                                                    "description": null,
+                                                                    "description": "Identifies a user by ID or name.",
                                                                     "enumValues": null,
                                                                     "fields": null,
                                                                     "inputFields": {
                                                                         "by": {
                                                                             "defaultValue": "ID",
-                                                                            "description": null,
+                                                                            "description": "Whether input contains the user ID or name.",
                                                                             "id_str": "list___input___filter___user___eq___by",
                                                                             "name": "by",
                                                                             "path": "list.input.filter.user.eq.by",
@@ -10049,7 +10049,7 @@
                                                                         },
                                                                         "input": {
                                                                             "defaultValue": null,
-                                                                            "description": null,
+                                                                            "description": "User ID or name, according to by.",
                                                                             "id_str": "list___input___filter___user___eq___input",
                                                                             "name": "input",
                                                                             "path": "list.input.filter.user.eq.input",
@@ -10092,13 +10092,13 @@
                                                             "responseStr": "in:$userRefInput ",
                                                             "type": {
                                                                 "definition": {
-                                                                    "description": null,
+                                                                    "description": "Identifies a user by ID or name.",
                                                                     "enumValues": null,
                                                                     "fields": null,
                                                                     "inputFields": {
                                                                         "by": {
                                                                             "defaultValue": "ID",
-                                                                            "description": null,
+                                                                            "description": "Whether input contains the user ID or name.",
                                                                             "id_str": "list___input___filter___user___in___by",
                                                                             "name": "by",
                                                                             "path": "list.input.filter.user.in.by",
@@ -10141,7 +10141,7 @@
                                                                         },
                                                                         "input": {
                                                                             "defaultValue": null,
-                                                                            "description": null,
+                                                                            "description": "User ID or name, according to by.",
                                                                             "id_str": "list___input___filter___user___in___input",
                                                                             "name": "input",
                                                                             "path": "list.input.filter.user.in.input",
@@ -10186,13 +10186,13 @@
                                                             "responseStr": "neq:$userRefInput ",
                                                             "type": {
                                                                 "definition": {
-                                                                    "description": null,
+                                                                    "description": "Identifies a user by ID or name.",
                                                                     "enumValues": null,
                                                                     "fields": null,
                                                                     "inputFields": {
                                                                         "by": {
                                                                             "defaultValue": "ID",
-                                                                            "description": null,
+                                                                            "description": "Whether input contains the user ID or name.",
                                                                             "id_str": "list___input___filter___user___neq___by",
                                                                             "name": "by",
                                                                             "path": "list.input.filter.user.neq.by",
@@ -10235,7 +10235,7 @@
                                                                         },
                                                                         "input": {
                                                                             "defaultValue": null,
-                                                                            "description": null,
+                                                                            "description": "User ID or name, according to by.",
                                                                             "id_str": "list___input___filter___user___neq___input",
                                                                             "name": "input",
                                                                             "path": "list.input.filter.user.neq.input",
@@ -10278,13 +10278,13 @@
                                                             "responseStr": "nin:$userRefInput ",
                                                             "type": {
                                                                 "definition": {
-                                                                    "description": null,
+                                                                    "description": "Identifies a user by ID or name.",
                                                                     "enumValues": null,
                                                                     "fields": null,
                                                                     "inputFields": {
                                                                         "by": {
                                                                             "defaultValue": "ID",
-                                                                            "description": null,
+                                                                            "description": "Whether input contains the user ID or name.",
                                                                             "id_str": "list___input___filter___user___nin___by",
                                                                             "name": "by",
                                                                             "path": "list.input.filter.user.nin.by",
@@ -10327,7 +10327,7 @@
                                                                         },
                                                                         "input": {
                                                                             "defaultValue": null,
-                                                                            "description": null,
+                                                                            "description": "User ID or name, according to by.",
                                                                             "id_str": "list___input___filter___user___nin___input",
                                                                             "name": "input",
                                                                             "path": "list.input.filter.user.nin.input",
@@ -10509,13 +10509,13 @@
                                                                     "enumValues": [
                                                                         {
                                                                             "deprecationReason": null,
-                                                                            "description": null,
+                                                                            "description": "Sort from lowest to highest.",
                                                                             "isDeprecated": false,
                                                                             "name": "ASC"
                                                                         },
                                                                         {
                                                                             "deprecationReason": null,
-                                                                            "description": null,
+                                                                            "description": "Sort from highest to lowest.",
                                                                             "isDeprecated": false,
                                                                             "name": "DESC"
                                                                         }
@@ -10601,13 +10601,13 @@
                                                                     "enumValues": [
                                                                         {
                                                                             "deprecationReason": null,
-                                                                            "description": null,
+                                                                            "description": "Sort from lowest to highest.",
                                                                             "isDeprecated": false,
                                                                             "name": "ASC"
                                                                         },
                                                                         {
                                                                             "deprecationReason": null,
-                                                                            "description": null,
+                                                                            "description": "Sort from highest to lowest.",
                                                                             "isDeprecated": false,
                                                                             "name": "DESC"
                                                                         }
@@ -10693,13 +10693,13 @@
                                                                     "enumValues": [
                                                                         {
                                                                             "deprecationReason": null,
-                                                                            "description": null,
+                                                                            "description": "Sort from lowest to highest.",
                                                                             "isDeprecated": false,
                                                                             "name": "ASC"
                                                                         },
                                                                         {
                                                                             "deprecationReason": null,
-                                                                            "description": null,
+                                                                            "description": "Sort from highest to lowest.",
                                                                             "isDeprecated": false,
                                                                             "name": "DESC"
                                                                         }
@@ -10800,13 +10800,13 @@
                                                                                     "enumValues": [
                                                                                         {
                                                                                             "deprecationReason": null,
-                                                                                            "description": null,
+                                                                                            "description": "Sort from lowest to highest.",
                                                                                             "isDeprecated": false,
                                                                                             "name": "ASC"
                                                                                         },
                                                                                         {
                                                                                             "deprecationReason": null,
-                                                                                            "description": null,
+                                                                                            "description": "Sort from highest to lowest.",
                                                                                             "isDeprecated": false,
                                                                                             "name": "DESC"
                                                                                         }
@@ -10892,13 +10892,13 @@
                                                                                     "enumValues": [
                                                                                         {
                                                                                             "deprecationReason": null,
-                                                                                            "description": null,
+                                                                                            "description": "Sort from lowest to highest.",
                                                                                             "isDeprecated": false,
                                                                                             "name": "ASC"
                                                                                         },
                                                                                         {
                                                                                             "deprecationReason": null,
-                                                                                            "description": null,
+                                                                                            "description": "Sort from highest to lowest.",
                                                                                             "isDeprecated": false,
                                                                                             "name": "DESC"
                                                                                         }
@@ -10984,13 +10984,13 @@
                                                                                     "enumValues": [
                                                                                         {
                                                                                             "deprecationReason": null,
-                                                                                            "description": null,
+                                                                                            "description": "Sort from lowest to highest.",
                                                                                             "isDeprecated": false,
                                                                                             "name": "ASC"
                                                                                         },
                                                                                         {
                                                                                             "deprecationReason": null,
-                                                                                            "description": null,
+                                                                                            "description": "Sort from highest to lowest.",
                                                                                             "isDeprecated": false,
                                                                                             "name": "DESC"
                                                                                         }
@@ -11091,13 +11091,13 @@
                                                                     "enumValues": [
                                                                         {
                                                                             "deprecationReason": null,
-                                                                            "description": null,
+                                                                            "description": "Sort from lowest to highest.",
                                                                             "isDeprecated": false,
                                                                             "name": "ASC"
                                                                         },
                                                                         {
                                                                             "deprecationReason": null,
-                                                                            "description": null,
+                                                                            "description": "Sort from highest to lowest.",
                                                                             "isDeprecated": false,
                                                                             "name": "DESC"
                                                                         }
@@ -11183,13 +11183,13 @@
                                                                     "enumValues": [
                                                                         {
                                                                             "deprecationReason": null,
-                                                                            "description": null,
+                                                                            "description": "Sort from lowest to highest.",
                                                                             "isDeprecated": false,
                                                                             "name": "ASC"
                                                                         },
                                                                         {
                                                                             "deprecationReason": null,
-                                                                            "description": null,
+                                                                            "description": "Sort from highest to lowest.",
                                                                             "isDeprecated": false,
                                                                             "name": "DESC"
                                                                         }
@@ -11275,13 +11275,13 @@
                                                                     "enumValues": [
                                                                         {
                                                                             "deprecationReason": null,
-                                                                            "description": null,
+                                                                            "description": "Sort from lowest to highest.",
                                                                             "isDeprecated": false,
                                                                             "name": "ASC"
                                                                         },
                                                                         {
                                                                             "deprecationReason": null,
-                                                                            "description": null,
+                                                                            "description": "Sort from highest to lowest.",
                                                                             "isDeprecated": false,
                                                                             "name": "DESC"
                                                                         }
@@ -11367,13 +11367,13 @@
                                                                     "enumValues": [
                                                                         {
                                                                             "deprecationReason": null,
-                                                                            "description": null,
+                                                                            "description": "Sort from lowest to highest.",
                                                                             "isDeprecated": false,
                                                                             "name": "ASC"
                                                                         },
                                                                         {
                                                                             "deprecationReason": null,
-                                                                            "description": null,
+                                                                            "description": "Sort from highest to lowest.",
                                                                             "isDeprecated": false,
                                                                             "name": "DESC"
                                                                         }
@@ -11474,13 +11474,13 @@
                                                                                     "enumValues": [
                                                                                         {
                                                                                             "deprecationReason": null,
-                                                                                            "description": null,
+                                                                                            "description": "Sort from lowest to highest.",
                                                                                             "isDeprecated": false,
                                                                                             "name": "ASC"
                                                                                         },
                                                                                         {
                                                                                             "deprecationReason": null,
-                                                                                            "description": null,
+                                                                                            "description": "Sort from highest to lowest.",
                                                                                             "isDeprecated": false,
                                                                                             "name": "DESC"
                                                                                         }
@@ -11566,13 +11566,13 @@
                                                                                     "enumValues": [
                                                                                         {
                                                                                             "deprecationReason": null,
-                                                                                            "description": null,
+                                                                                            "description": "Sort from lowest to highest.",
                                                                                             "isDeprecated": false,
                                                                                             "name": "ASC"
                                                                                         },
                                                                                         {
                                                                                             "deprecationReason": null,
-                                                                                            "description": null,
+                                                                                            "description": "Sort from highest to lowest.",
                                                                                             "isDeprecated": false,
                                                                                             "name": "DESC"
                                                                                         }
@@ -11688,13 +11688,13 @@
                                                                                     "enumValues": [
                                                                                         {
                                                                                             "deprecationReason": null,
-                                                                                            "description": null,
+                                                                                            "description": "Sort from lowest to highest.",
                                                                                             "isDeprecated": false,
                                                                                             "name": "ASC"
                                                                                         },
                                                                                         {
                                                                                             "deprecationReason": null,
-                                                                                            "description": null,
+                                                                                            "description": "Sort from highest to lowest.",
                                                                                             "isDeprecated": false,
                                                                                             "name": "DESC"
                                                                                         }
@@ -11780,13 +11780,13 @@
                                                                                     "enumValues": [
                                                                                         {
                                                                                             "deprecationReason": null,
-                                                                                            "description": null,
+                                                                                            "description": "Sort from lowest to highest.",
                                                                                             "isDeprecated": false,
                                                                                             "name": "ASC"
                                                                                         },
                                                                                         {
                                                                                             "deprecationReason": null,
-                                                                                            "description": null,
+                                                                                            "description": "Sort from highest to lowest.",
                                                                                             "isDeprecated": false,
                                                                                             "name": "DESC"
                                                                                         }
@@ -11902,13 +11902,13 @@
                                                                                     "enumValues": [
                                                                                         {
                                                                                             "deprecationReason": null,
-                                                                                            "description": null,
+                                                                                            "description": "Sort from lowest to highest.",
                                                                                             "isDeprecated": false,
                                                                                             "name": "ASC"
                                                                                         },
                                                                                         {
                                                                                             "deprecationReason": null,
-                                                                                            "description": null,
+                                                                                            "description": "Sort from highest to lowest.",
                                                                                             "isDeprecated": false,
                                                                                             "name": "DESC"
                                                                                         }
@@ -11994,13 +11994,13 @@
                                                                                     "enumValues": [
                                                                                         {
                                                                                             "deprecationReason": null,
-                                                                                            "description": null,
+                                                                                            "description": "Sort from lowest to highest.",
                                                                                             "isDeprecated": false,
                                                                                             "name": "ASC"
                                                                                         },
                                                                                         {
                                                                                             "deprecationReason": null,
-                                                                                            "description": null,
+                                                                                            "description": "Sort from highest to lowest.",
                                                                                             "isDeprecated": false,
                                                                                             "name": "DESC"
                                                                                         }
@@ -12086,13 +12086,13 @@
                                                                                     "enumValues": [
                                                                                         {
                                                                                             "deprecationReason": null,
-                                                                                            "description": null,
+                                                                                            "description": "Sort from lowest to highest.",
                                                                                             "isDeprecated": false,
                                                                                             "name": "ASC"
                                                                                         },
                                                                                         {
                                                                                             "deprecationReason": null,
-                                                                                            "description": null,
+                                                                                            "description": "Sort from highest to lowest.",
                                                                                             "isDeprecated": false,
                                                                                             "name": "DESC"
                                                                                         }
@@ -12193,13 +12193,13 @@
                                                                     "enumValues": [
                                                                         {
                                                                             "deprecationReason": null,
-                                                                            "description": null,
+                                                                            "description": "Sort from lowest to highest.",
                                                                             "isDeprecated": false,
                                                                             "name": "ASC"
                                                                         },
                                                                         {
                                                                             "deprecationReason": null,
-                                                                            "description": null,
+                                                                            "description": "Sort from highest to lowest.",
                                                                             "isDeprecated": false,
                                                                             "name": "DESC"
                                                                         }
@@ -12300,13 +12300,13 @@
                                                                                     "enumValues": [
                                                                                         {
                                                                                             "deprecationReason": null,
-                                                                                            "description": null,
+                                                                                            "description": "Sort from lowest to highest.",
                                                                                             "isDeprecated": false,
                                                                                             "name": "ASC"
                                                                                         },
                                                                                         {
                                                                                             "deprecationReason": null,
-                                                                                            "description": null,
+                                                                                            "description": "Sort from highest to lowest.",
                                                                                             "isDeprecated": false,
                                                                                             "name": "DESC"
                                                                                         }
@@ -12392,13 +12392,13 @@
                                                                                     "enumValues": [
                                                                                         {
                                                                                             "deprecationReason": null,
-                                                                                            "description": null,
+                                                                                            "description": "Sort from lowest to highest.",
                                                                                             "isDeprecated": false,
                                                                                             "name": "ASC"
                                                                                         },
                                                                                         {
                                                                                             "deprecationReason": null,
-                                                                                            "description": null,
+                                                                                            "description": "Sort from highest to lowest.",
                                                                                             "isDeprecated": false,
                                                                                             "name": "DESC"
                                                                                         }
@@ -12514,13 +12514,13 @@
                                                                                     "enumValues": [
                                                                                         {
                                                                                             "deprecationReason": null,
-                                                                                            "description": null,
+                                                                                            "description": "Sort from lowest to highest.",
                                                                                             "isDeprecated": false,
                                                                                             "name": "ASC"
                                                                                         },
                                                                                         {
                                                                                             "deprecationReason": null,
-                                                                                            "description": null,
+                                                                                            "description": "Sort from highest to lowest.",
                                                                                             "isDeprecated": false,
                                                                                             "name": "DESC"
                                                                                         }
@@ -12606,13 +12606,13 @@
                                                                                     "enumValues": [
                                                                                         {
                                                                                             "deprecationReason": null,
-                                                                                            "description": null,
+                                                                                            "description": "Sort from lowest to highest.",
                                                                                             "isDeprecated": false,
                                                                                             "name": "ASC"
                                                                                         },
                                                                                         {
                                                                                             "deprecationReason": null,
-                                                                                            "description": null,
+                                                                                            "description": "Sort from highest to lowest.",
                                                                                             "isDeprecated": false,
                                                                                             "name": "DESC"
                                                                                         }
@@ -13811,7 +13811,7 @@
                                                             "responseStr": "id:$idFilterInput ",
                                                             "type": {
                                                                 "definition": {
-                                                                    "description": "Filter conditions for ID values.",
+                                                                    "description": "Filter conditions for ID values. Operator combination and empty-list behavior depend on the operation.",
                                                                     "enumValues": null,
                                                                     "fields": null,
                                                                     "inputFields": {
@@ -13835,7 +13835,7 @@
                                                                         },
                                                                         "in": {
                                                                             "defaultValue": null,
-                                                                            "description": "Matches values equal to any of the specified IDs.",
+                                                                            "description": "Matches any of the listed IDs. Empty-list behavior depends on the operation.",
                                                                             "id_str": "list___input___filter___id___in",
                                                                             "name": "in",
                                                                             "path": "list.input.filter.id.in",
@@ -13873,7 +13873,7 @@
                                                                         },
                                                                         "nin": {
                                                                             "defaultValue": null,
-                                                                            "description": "Excludes all of the specified IDs.",
+                                                                            "description": "Matches IDs outside the list. Behavior for empty lists and combined operators depends on the operation.",
                                                                             "id_str": "list___input___filter___id___nin",
                                                                             "name": "nin",
                                                                             "path": "list.input.filter.id.nin",
@@ -14083,7 +14083,7 @@
                                                             "responseStr": "isCrownJewel:$booleanFilterInput ",
                                                             "type": {
                                                                 "definition": {
-                                                                    "description": "Filter conditions for Boolean values.",
+                                                                    "description": "Filter conditions for Boolean values. Operator precedence depends on the operation.",
                                                                     "enumValues": null,
                                                                     "fields": null,
                                                                     "inputFields": {
@@ -14107,7 +14107,7 @@
                                                                         },
                                                                         "neq": {
                                                                             "defaultValue": null,
-                                                                            "description": "Excludes the specified Boolean.",
+                                                                            "description": "Matches values different from the specified Boolean. Operator precedence depends on the operation.",
                                                                             "id_str": "list___input___filter___isCrownJewel___neq",
                                                                             "name": "neq",
                                                                             "path": "list.input.filter.isCrownJewel.neq",
@@ -14151,7 +14151,7 @@
                                                             "responseStr": "isManaged:$booleanFilterInput ",
                                                             "type": {
                                                                 "definition": {
-                                                                    "description": "Filter conditions for Boolean values.",
+                                                                    "description": "Filter conditions for Boolean values. Operator precedence depends on the operation.",
                                                                     "enumValues": null,
                                                                     "fields": null,
                                                                     "inputFields": {
@@ -14175,7 +14175,7 @@
                                                                         },
                                                                         "neq": {
                                                                             "defaultValue": null,
-                                                                            "description": "Excludes the specified Boolean.",
+                                                                            "description": "Matches values different from the specified Boolean. Operator precedence depends on the operation.",
                                                                             "id_str": "list___input___filter___isManaged___neq",
                                                                             "name": "neq",
                                                                             "path": "list.input.filter.isManaged.neq",
@@ -16336,13 +16336,13 @@
                                                                             "responseStr": "eq:$userRefInput ",
                                                                             "type": {
                                                                                 "definition": {
-                                                                                    "description": null,
+                                                                                    "description": "Identifies a user by ID or name.",
                                                                                     "enumValues": null,
                                                                                     "fields": null,
                                                                                     "inputFields": {
                                                                                         "by": {
                                                                                             "defaultValue": "ID",
-                                                                                            "description": null,
+                                                                                            "description": "Whether input contains the user ID or name.",
                                                                                             "id_str": "list___input___filter___user___eq___by",
                                                                                             "name": "by",
                                                                                             "path": "list.input.filter.user.eq.by",
@@ -16385,7 +16385,7 @@
                                                                                         },
                                                                                         "input": {
                                                                                             "defaultValue": null,
-                                                                                            "description": null,
+                                                                                            "description": "User ID or name, according to by.",
                                                                                             "id_str": "list___input___filter___user___eq___input",
                                                                                             "name": "input",
                                                                                             "path": "list.input.filter.user.eq.input",
@@ -16428,13 +16428,13 @@
                                                                             "responseStr": "in:$userRefInput ",
                                                                             "type": {
                                                                                 "definition": {
-                                                                                    "description": null,
+                                                                                    "description": "Identifies a user by ID or name.",
                                                                                     "enumValues": null,
                                                                                     "fields": null,
                                                                                     "inputFields": {
                                                                                         "by": {
                                                                                             "defaultValue": "ID",
-                                                                                            "description": null,
+                                                                                            "description": "Whether input contains the user ID or name.",
                                                                                             "id_str": "list___input___filter___user___in___by",
                                                                                             "name": "by",
                                                                                             "path": "list.input.filter.user.in.by",
@@ -16477,7 +16477,7 @@
                                                                                         },
                                                                                         "input": {
                                                                                             "defaultValue": null,
-                                                                                            "description": null,
+                                                                                            "description": "User ID or name, according to by.",
                                                                                             "id_str": "list___input___filter___user___in___input",
                                                                                             "name": "input",
                                                                                             "path": "list.input.filter.user.in.input",
@@ -16522,13 +16522,13 @@
                                                                             "responseStr": "neq:$userRefInput ",
                                                                             "type": {
                                                                                 "definition": {
-                                                                                    "description": null,
+                                                                                    "description": "Identifies a user by ID or name.",
                                                                                     "enumValues": null,
                                                                                     "fields": null,
                                                                                     "inputFields": {
                                                                                         "by": {
                                                                                             "defaultValue": "ID",
-                                                                                            "description": null,
+                                                                                            "description": "Whether input contains the user ID or name.",
                                                                                             "id_str": "list___input___filter___user___neq___by",
                                                                                             "name": "by",
                                                                                             "path": "list.input.filter.user.neq.by",
@@ -16571,7 +16571,7 @@
                                                                                         },
                                                                                         "input": {
                                                                                             "defaultValue": null,
-                                                                                            "description": null,
+                                                                                            "description": "User ID or name, according to by.",
                                                                                             "id_str": "list___input___filter___user___neq___input",
                                                                                             "name": "input",
                                                                                             "path": "list.input.filter.user.neq.input",
@@ -16614,13 +16614,13 @@
                                                                             "responseStr": "nin:$userRefInput ",
                                                                             "type": {
                                                                                 "definition": {
-                                                                                    "description": null,
+                                                                                    "description": "Identifies a user by ID or name.",
                                                                                     "enumValues": null,
                                                                                     "fields": null,
                                                                                     "inputFields": {
                                                                                         "by": {
                                                                                             "defaultValue": "ID",
-                                                                                            "description": null,
+                                                                                            "description": "Whether input contains the user ID or name.",
                                                                                             "id_str": "list___input___filter___user___nin___by",
                                                                                             "name": "by",
                                                                                             "path": "list.input.filter.user.nin.by",
@@ -16663,7 +16663,7 @@
                                                                                         },
                                                                                         "input": {
                                                                                             "defaultValue": null,
-                                                                                            "description": null,
+                                                                                            "description": "User ID or name, according to by.",
                                                                                             "id_str": "list___input___filter___user___nin___input",
                                                                                             "name": "input",
                                                                                             "path": "list.input.filter.user.nin.input",
@@ -16845,13 +16845,13 @@
                                                                                     "enumValues": [
                                                                                         {
                                                                                             "deprecationReason": null,
-                                                                                            "description": null,
+                                                                                            "description": "Sort from lowest to highest.",
                                                                                             "isDeprecated": false,
                                                                                             "name": "ASC"
                                                                                         },
                                                                                         {
                                                                                             "deprecationReason": null,
-                                                                                            "description": null,
+                                                                                            "description": "Sort from highest to lowest.",
                                                                                             "isDeprecated": false,
                                                                                             "name": "DESC"
                                                                                         }
@@ -16937,13 +16937,13 @@
                                                                                     "enumValues": [
                                                                                         {
                                                                                             "deprecationReason": null,
-                                                                                            "description": null,
+                                                                                            "description": "Sort from lowest to highest.",
                                                                                             "isDeprecated": false,
                                                                                             "name": "ASC"
                                                                                         },
                                                                                         {
                                                                                             "deprecationReason": null,
-                                                                                            "description": null,
+                                                                                            "description": "Sort from highest to lowest.",
                                                                                             "isDeprecated": false,
                                                                                             "name": "DESC"
                                                                                         }
@@ -17029,13 +17029,13 @@
                                                                                     "enumValues": [
                                                                                         {
                                                                                             "deprecationReason": null,
-                                                                                            "description": null,
+                                                                                            "description": "Sort from lowest to highest.",
                                                                                             "isDeprecated": false,
                                                                                             "name": "ASC"
                                                                                         },
                                                                                         {
                                                                                             "deprecationReason": null,
-                                                                                            "description": null,
+                                                                                            "description": "Sort from highest to lowest.",
                                                                                             "isDeprecated": false,
                                                                                             "name": "DESC"
                                                                                         }
@@ -17136,13 +17136,13 @@
                                                                                                     "enumValues": [
                                                                                                         {
                                                                                                             "deprecationReason": null,
-                                                                                                            "description": null,
+                                                                                                            "description": "Sort from lowest to highest.",
                                                                                                             "isDeprecated": false,
                                                                                                             "name": "ASC"
                                                                                                         },
                                                                                                         {
                                                                                                             "deprecationReason": null,
-                                                                                                            "description": null,
+                                                                                                            "description": "Sort from highest to lowest.",
                                                                                                             "isDeprecated": false,
                                                                                                             "name": "DESC"
                                                                                                         }
@@ -17228,13 +17228,13 @@
                                                                                                     "enumValues": [
                                                                                                         {
                                                                                                             "deprecationReason": null,
-                                                                                                            "description": null,
+                                                                                                            "description": "Sort from lowest to highest.",
                                                                                                             "isDeprecated": false,
                                                                                                             "name": "ASC"
                                                                                                         },
                                                                                                         {
                                                                                                             "deprecationReason": null,
-                                                                                                            "description": null,
+                                                                                                            "description": "Sort from highest to lowest.",
                                                                                                             "isDeprecated": false,
                                                                                                             "name": "DESC"
                                                                                                         }
@@ -17320,13 +17320,13 @@
                                                                                                     "enumValues": [
                                                                                                         {
                                                                                                             "deprecationReason": null,
-                                                                                                            "description": null,
+                                                                                                            "description": "Sort from lowest to highest.",
                                                                                                             "isDeprecated": false,
                                                                                                             "name": "ASC"
                                                                                                         },
                                                                                                         {
                                                                                                             "deprecationReason": null,
-                                                                                                            "description": null,
+                                                                                                            "description": "Sort from highest to lowest.",
                                                                                                             "isDeprecated": false,
                                                                                                             "name": "DESC"
                                                                                                         }
@@ -17427,13 +17427,13 @@
                                                                                     "enumValues": [
                                                                                         {
                                                                                             "deprecationReason": null,
-                                                                                            "description": null,
+                                                                                            "description": "Sort from lowest to highest.",
                                                                                             "isDeprecated": false,
                                                                                             "name": "ASC"
                                                                                         },
                                                                                         {
                                                                                             "deprecationReason": null,
-                                                                                            "description": null,
+                                                                                            "description": "Sort from highest to lowest.",
                                                                                             "isDeprecated": false,
                                                                                             "name": "DESC"
                                                                                         }
@@ -17519,13 +17519,13 @@
                                                                                     "enumValues": [
                                                                                         {
                                                                                             "deprecationReason": null,
-                                                                                            "description": null,
+                                                                                            "description": "Sort from lowest to highest.",
                                                                                             "isDeprecated": false,
                                                                                             "name": "ASC"
                                                                                         },
                                                                                         {
                                                                                             "deprecationReason": null,
-                                                                                            "description": null,
+                                                                                            "description": "Sort from highest to lowest.",
                                                                                             "isDeprecated": false,
                                                                                             "name": "DESC"
                                                                                         }
@@ -17611,13 +17611,13 @@
                                                                                     "enumValues": [
                                                                                         {
                                                                                             "deprecationReason": null,
-                                                                                            "description": null,
+                                                                                            "description": "Sort from lowest to highest.",
                                                                                             "isDeprecated": false,
                                                                                             "name": "ASC"
                                                                                         },
                                                                                         {
                                                                                             "deprecationReason": null,
-                                                                                            "description": null,
+                                                                                            "description": "Sort from highest to lowest.",
                                                                                             "isDeprecated": false,
                                                                                             "name": "DESC"
                                                                                         }
@@ -17703,13 +17703,13 @@
                                                                                     "enumValues": [
                                                                                         {
                                                                                             "deprecationReason": null,
-                                                                                            "description": null,
+                                                                                            "description": "Sort from lowest to highest.",
                                                                                             "isDeprecated": false,
                                                                                             "name": "ASC"
                                                                                         },
                                                                                         {
                                                                                             "deprecationReason": null,
-                                                                                            "description": null,
+                                                                                            "description": "Sort from highest to lowest.",
                                                                                             "isDeprecated": false,
                                                                                             "name": "DESC"
                                                                                         }
@@ -17810,13 +17810,13 @@
                                                                                                     "enumValues": [
                                                                                                         {
                                                                                                             "deprecationReason": null,
-                                                                                                            "description": null,
+                                                                                                            "description": "Sort from lowest to highest.",
                                                                                                             "isDeprecated": false,
                                                                                                             "name": "ASC"
                                                                                                         },
                                                                                                         {
                                                                                                             "deprecationReason": null,
-                                                                                                            "description": null,
+                                                                                                            "description": "Sort from highest to lowest.",
                                                                                                             "isDeprecated": false,
                                                                                                             "name": "DESC"
                                                                                                         }
@@ -17902,13 +17902,13 @@
                                                                                                     "enumValues": [
                                                                                                         {
                                                                                                             "deprecationReason": null,
-                                                                                                            "description": null,
+                                                                                                            "description": "Sort from lowest to highest.",
                                                                                                             "isDeprecated": false,
                                                                                                             "name": "ASC"
                                                                                                         },
                                                                                                         {
                                                                                                             "deprecationReason": null,
-                                                                                                            "description": null,
+                                                                                                            "description": "Sort from highest to lowest.",
                                                                                                             "isDeprecated": false,
                                                                                                             "name": "DESC"
                                                                                                         }
@@ -18024,13 +18024,13 @@
                                                                                                     "enumValues": [
                                                                                                         {
                                                                                                             "deprecationReason": null,
-                                                                                                            "description": null,
+                                                                                                            "description": "Sort from lowest to highest.",
                                                                                                             "isDeprecated": false,
                                                                                                             "name": "ASC"
                                                                                                         },
                                                                                                         {
                                                                                                             "deprecationReason": null,
-                                                                                                            "description": null,
+                                                                                                            "description": "Sort from highest to lowest.",
                                                                                                             "isDeprecated": false,
                                                                                                             "name": "DESC"
                                                                                                         }
@@ -18116,13 +18116,13 @@
                                                                                                     "enumValues": [
                                                                                                         {
                                                                                                             "deprecationReason": null,
-                                                                                                            "description": null,
+                                                                                                            "description": "Sort from lowest to highest.",
                                                                                                             "isDeprecated": false,
                                                                                                             "name": "ASC"
                                                                                                         },
                                                                                                         {
                                                                                                             "deprecationReason": null,
-                                                                                                            "description": null,
+                                                                                                            "description": "Sort from highest to lowest.",
                                                                                                             "isDeprecated": false,
                                                                                                             "name": "DESC"
                                                                                                         }
@@ -18238,13 +18238,13 @@
                                                                                                     "enumValues": [
                                                                                                         {
                                                                                                             "deprecationReason": null,
-                                                                                                            "description": null,
+                                                                                                            "description": "Sort from lowest to highest.",
                                                                                                             "isDeprecated": false,
                                                                                                             "name": "ASC"
                                                                                                         },
                                                                                                         {
                                                                                                             "deprecationReason": null,
-                                                                                                            "description": null,
+                                                                                                            "description": "Sort from highest to lowest.",
                                                                                                             "isDeprecated": false,
                                                                                                             "name": "DESC"
                                                                                                         }
@@ -18330,13 +18330,13 @@
                                                                                                     "enumValues": [
                                                                                                         {
                                                                                                             "deprecationReason": null,
-                                                                                                            "description": null,
+                                                                                                            "description": "Sort from lowest to highest.",
                                                                                                             "isDeprecated": false,
                                                                                                             "name": "ASC"
                                                                                                         },
                                                                                                         {
                                                                                                             "deprecationReason": null,
-                                                                                                            "description": null,
+                                                                                                            "description": "Sort from highest to lowest.",
                                                                                                             "isDeprecated": false,
                                                                                                             "name": "DESC"
                                                                                                         }
@@ -18422,13 +18422,13 @@
                                                                                                     "enumValues": [
                                                                                                         {
                                                                                                             "deprecationReason": null,
-                                                                                                            "description": null,
+                                                                                                            "description": "Sort from lowest to highest.",
                                                                                                             "isDeprecated": false,
                                                                                                             "name": "ASC"
                                                                                                         },
                                                                                                         {
                                                                                                             "deprecationReason": null,
-                                                                                                            "description": null,
+                                                                                                            "description": "Sort from highest to lowest.",
                                                                                                             "isDeprecated": false,
                                                                                                             "name": "DESC"
                                                                                                         }
@@ -18529,13 +18529,13 @@
                                                                                     "enumValues": [
                                                                                         {
                                                                                             "deprecationReason": null,
-                                                                                            "description": null,
+                                                                                            "description": "Sort from lowest to highest.",
                                                                                             "isDeprecated": false,
                                                                                             "name": "ASC"
                                                                                         },
                                                                                         {
                                                                                             "deprecationReason": null,
-                                                                                            "description": null,
+                                                                                            "description": "Sort from highest to lowest.",
                                                                                             "isDeprecated": false,
                                                                                             "name": "DESC"
                                                                                         }
@@ -18636,13 +18636,13 @@
                                                                                                     "enumValues": [
                                                                                                         {
                                                                                                             "deprecationReason": null,
-                                                                                                            "description": null,
+                                                                                                            "description": "Sort from lowest to highest.",
                                                                                                             "isDeprecated": false,
                                                                                                             "name": "ASC"
                                                                                                         },
                                                                                                         {
                                                                                                             "deprecationReason": null,
-                                                                                                            "description": null,
+                                                                                                            "description": "Sort from highest to lowest.",
                                                                                                             "isDeprecated": false,
                                                                                                             "name": "DESC"
                                                                                                         }
@@ -18728,13 +18728,13 @@
                                                                                                     "enumValues": [
                                                                                                         {
                                                                                                             "deprecationReason": null,
-                                                                                                            "description": null,
+                                                                                                            "description": "Sort from lowest to highest.",
                                                                                                             "isDeprecated": false,
                                                                                                             "name": "ASC"
                                                                                                         },
                                                                                                         {
                                                                                                             "deprecationReason": null,
-                                                                                                            "description": null,
+                                                                                                            "description": "Sort from highest to lowest.",
                                                                                                             "isDeprecated": false,
                                                                                                             "name": "DESC"
                                                                                                         }
@@ -18850,13 +18850,13 @@
                                                                                                     "enumValues": [
                                                                                                         {
                                                                                                             "deprecationReason": null,
-                                                                                                            "description": null,
+                                                                                                            "description": "Sort from lowest to highest.",
                                                                                                             "isDeprecated": false,
                                                                                                             "name": "ASC"
                                                                                                         },
                                                                                                         {
                                                                                                             "deprecationReason": null,
-                                                                                                            "description": null,
+                                                                                                            "description": "Sort from highest to lowest.",
                                                                                                             "isDeprecated": false,
                                                                                                             "name": "DESC"
                                                                                                         }
@@ -18942,13 +18942,13 @@
                                                                                                     "enumValues": [
                                                                                                         {
                                                                                                             "deprecationReason": null,
-                                                                                                            "description": null,
+                                                                                                            "description": "Sort from lowest to highest.",
                                                                                                             "isDeprecated": false,
                                                                                                             "name": "ASC"
                                                                                                         },
                                                                                                         {
                                                                                                             "deprecationReason": null,
-                                                                                                            "description": null,
+                                                                                                            "description": "Sort from highest to lowest.",
                                                                                                             "isDeprecated": false,
                                                                                                             "name": "DESC"
                                                                                                         }
@@ -19849,7 +19849,7 @@
                                                                         "id": {
                                                                             "args": {},
                                                                             "deprecationReason": null,
-                                                                            "description": null,
+                                                                            "description": "Unique identifier of the Global IP Range.",
                                                                             "id_str": "list___device___networkInfo___GlobalIpRangeRef___id",
                                                                             "isDeprecated": false,
                                                                             "name": "id",
@@ -19870,7 +19870,7 @@
                                                                         "name": {
                                                                             "args": {},
                                                                             "deprecationReason": null,
-                                                                            "description": null,
+                                                                            "description": "Name of the Global IP Range.",
                                                                             "id_str": "list___device___networkInfo___GlobalIpRangeRef___name",
                                                                             "isDeprecated": false,
                                                                             "name": "name",
@@ -20149,7 +20149,7 @@
                                                                                         "id": {
                                                                                             "args": {},
                                                                                             "deprecationReason": null,
-                                                                                            "description": null,
+                                                                                            "description": "Unique identifier of the Global IP Range.",
                                                                                             "id_str": "list___device___nic___network___GlobalIpRangeRef___id",
                                                                                             "isDeprecated": false,
                                                                                             "name": "id",
@@ -20170,7 +20170,7 @@
                                                                                         "name": {
                                                                                             "args": {},
                                                                                             "deprecationReason": null,
-                                                                                            "description": null,
+                                                                                            "description": "Name of the Global IP Range.",
                                                                                             "id_str": "list___device___nic___network___GlobalIpRangeRef___name",
                                                                                             "isDeprecated": false,
                                                                                             "name": "name",
@@ -20559,7 +20559,7 @@
                                                                                         "id": {
                                                                                             "args": {},
                                                                                             "deprecationReason": null,
-                                                                                            "description": null,
+                                                                                            "description": "Unique identifier of the Global IP Range.",
                                                                                             "id_str": "list___device___nics___network___GlobalIpRangeRef___id",
                                                                                             "isDeprecated": false,
                                                                                             "name": "id",
@@ -20580,7 +20580,7 @@
                                                                                         "name": {
                                                                                             "args": {},
                                                                                             "deprecationReason": null,
-                                                                                            "description": null,
+                                                                                            "description": "Name of the Global IP Range.",
                                                                                             "id_str": "list___device___nics___network___GlobalIpRangeRef___name",
                                                                                             "isDeprecated": false,
                                                                                             "name": "name",
@@ -21170,7 +21170,7 @@
                                                                 "id": {
                                                                     "args": {},
                                                                     "deprecationReason": null,
-                                                                    "description": null,
+                                                                    "description": "Unique identifier of the user.",
                                                                     "id_str": "list___device___user___id",
                                                                     "isDeprecated": false,
                                                                     "name": "id",
@@ -21191,7 +21191,7 @@
                                                                 "name": {
                                                                     "args": {},
                                                                     "deprecationReason": null,
-                                                                    "description": null,
+                                                                    "description": "Name of the user.",
                                                                     "id_str": "list___device___user___name",
                                                                     "isDeprecated": false,
                                                                     "name": "name",

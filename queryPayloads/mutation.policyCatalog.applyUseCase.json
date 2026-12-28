@@ -1,0 +1,20 @@
+{
+    "operationName": "policyCatalogApplyUseCase",
+    "query": "mutation policyCatalogApplyUseCase ( $accountId:ID! $policyCatalogApplyUseCaseInput:PolicyCatalogApplyUseCaseInput!) {\n\tpolicyCatalog ( accountId:$accountId ) {\n\t\tapplyUseCase ( input:$policyCatalogApplyUseCaseInput  )  {\n\t\t\texecution {\n\t\t\t\tid\n\t\t\t\tdisplayRunId\n\t\t\t\tuseCaseId\n\t\t\t\tversion\n\t\t\t\tstatus\n\t\t\t\tpolicy {\n\t\t\t\t\tpolicyType\n\t\t\t\t\trevisionId\n\t\t\t\t\truleId\n\t\t\t\t\tpublishOutcome\n\t\t\t\t}\n\t\t\t\trollback {\n\t\t\t\t\tstatus\n\t\t\t\t\tpolicy {\n\t\t\t\t\t\tpolicyType\n\t\t\t\t\t\trollbackRevisionId\n\t\t\t\t\t\tremovedRuleId\n\t\t\t\t\t\toutcome\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t}\n\t\t\terror {\n\t\t\t\tcode\n\t\t\t\tmessage\n\t\t\t\trunId\n\t\t\t}\n\t\t}\n\t}\t\n}",
+    "variables": {
+        "policyCatalogApplyUseCaseInput": {
+            "inputValues": [
+                {
+                    "id": "id",
+                    "values": [
+                        "string1",
+                        "string2"
+                    ]
+                }
+            ],
+            "mode": "PUBLISH",
+            "useCaseId": "id",
+            "version": "string"
+        }
+    }
+}

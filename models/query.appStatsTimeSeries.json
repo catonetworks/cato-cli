@@ -3970,6 +3970,24 @@
             },
             "varName": "buckets"
         },
+        "cursor": {
+            "defaultValue": null,
+            "description": "nextCursor of the previous page, sent with the same arguments; omit it for the first page.",
+            "id_str": "timeseries___cursor",
+            "name": "cursor",
+            "path": "timeseries.cursor",
+            "requestStr": "$cursor:String ",
+            "required": false,
+            "responseStr": "cursor:$cursor ",
+            "type": {
+                "kind": [
+                    "SCALAR"
+                ],
+                "name": "String",
+                "non_null": false
+            },
+            "varName": "cursor"
+        },
         "dimension": {
             "defaultValue": null,
             "description": null,
@@ -5859,6 +5877,24 @@
             },
             "varName": "measure"
         },
+        "paginated": {
+            "defaultValue": "false",
+            "description": "Returns the result in pages, keeping all the buckets of each dimension value on the same page.",
+            "id_str": "timeseries___paginated",
+            "name": "paginated",
+            "path": "timeseries.paginated",
+            "requestStr": "$paginated:Boolean ",
+            "required": false,
+            "responseStr": "paginated:$paginated ",
+            "type": {
+                "kind": [
+                    "SCALAR"
+                ],
+                "name": "Boolean",
+                "non_null": false
+            },
+            "varName": "paginated"
+        },
         "perSecond": {
             "defaultValue": "true",
             "description": "whether to normalize the data into per second (i.e. divide by granularity)",
@@ -5999,6 +6035,26 @@
                     },
                     "varName": "id"
                 },
+                "nextCursor": {
+                    "args": {},
+                    "deprecationReason": null,
+                    "description": "Cursor of the next page of timeseries; null on the last page and when timeseries is not paged.",
+                    "id_str": "nextCursor",
+                    "isDeprecated": false,
+                    "name": "nextCursor",
+                    "path": "nextCursor",
+                    "requestStr": "$nextCursor:String ",
+                    "required": false,
+                    "responseStr": "nextCursor:$nextCursor ",
+                    "type": {
+                        "kind": [
+                            "SCALAR"
+                        ],
+                        "name": "String",
+                        "non_null": false
+                    },
+                    "varName": "nextCursor"
+                },
                 "timeseries": {
                     "args": {
                         "timeseries___buckets": {
@@ -6019,6 +6075,42 @@
                                 "non_null": false
                             },
                             "varName": "buckets"
+                        },
+                        "timeseries___cursor": {
+                            "defaultValue": null,
+                            "description": "nextCursor of the previous page, sent with the same arguments; omit it for the first page.",
+                            "id_str": "timeseries___cursor",
+                            "name": "cursor",
+                            "path": "timeseries.cursor",
+                            "requestStr": "$cursor:String ",
+                            "required": false,
+                            "responseStr": "cursor:$cursor ",
+                            "type": {
+                                "kind": [
+                                    "SCALAR"
+                                ],
+                                "name": "String",
+                                "non_null": false
+                            },
+                            "varName": "cursor"
+                        },
+                        "timeseries___paginated": {
+                            "defaultValue": "false",
+                            "description": "Returns the result in pages, keeping all the buckets of each dimension value on the same page.",
+                            "id_str": "timeseries___paginated",
+                            "name": "paginated",
+                            "path": "timeseries.paginated",
+                            "requestStr": "$paginated:Boolean ",
+                            "required": false,
+                            "responseStr": "paginated:$paginated ",
+                            "type": {
+                                "kind": [
+                                    "SCALAR"
+                                ],
+                                "name": "Boolean",
+                                "non_null": false
+                            },
+                            "varName": "paginated"
                         }
                     },
                     "deprecationReason": null,
@@ -6543,6 +6635,7 @@
             ]
         ],
         "buckets": 1,
+        "cursor": "string",
         "dimension": [
             {
                 "fieldName": "account_id"
@@ -6557,6 +6650,7 @@
                 "trend": true
             }
         ],
+        "paginated": true,
         "perSecond": true,
         "timeFrame": "last.P1D",
         "useDefaultSizeBucket": true,

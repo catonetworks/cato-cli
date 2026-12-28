@@ -1,0 +1,28 @@
+query networkConfigBandwidthManagementPriorityList ( $accountId:ID! $networkConfigBandwidthManagementPriorityListInput:NetworkConfigBandwidthManagementPriorityListInput!) {
+	networkConfig ( accountId:$accountId ) {
+		bandwidthManagement {
+			priorityList ( input:$networkConfigBandwidthManagementPriorityListInput   ) {
+				items {
+					id
+					priority
+					readOnly
+					limitType
+					upload {
+						scale
+						value
+					}
+					download {
+						scale
+						value
+					}
+					dscpRemarking
+					dscpRemarkingOuterHeader
+					classOfTraffic
+				}
+				paging {
+					total
+				}
+			}
+		}
+	}	
+}

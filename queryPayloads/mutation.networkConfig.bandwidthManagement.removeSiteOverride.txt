@@ -1,0 +1,58 @@
+mutation networkConfigBandwidthManagementRemoveSiteOverride ( $accountId:ID! $networkConfigBandwidthManagementRemoveSiteOverrideInput:NetworkConfigBandwidthManagementRemoveSiteOverrideInput!) {
+	networkConfig ( accountId:$accountId ) {
+		bandwidthManagement {
+			removeSiteOverride ( input:$networkConfigBandwidthManagementRemoveSiteOverrideInput   ) {
+				override {
+					id
+					site {
+						id
+						name
+					}
+					useSingleWanQosPolicy
+					inherited
+					allWanOverride {
+						priority {
+							id
+							name
+						}
+						settings {
+							limitType
+							upload {
+								scale
+								value
+							}
+							download {
+								scale
+								value
+							}
+							dscpRemarking
+							dscpRemarkingOuterHeader
+						}
+					}
+					interfaceOverride {
+						interfaceId
+						override {
+							priority {
+								id
+								name
+							}
+							settings {
+								limitType
+								upload {
+									scale
+									value
+								}
+								download {
+									scale
+									value
+								}
+								dscpRemarking
+								dscpRemarkingOuterHeader
+							}
+						}
+					}
+				}
+			}
+		}
+	}	
+}

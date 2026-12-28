@@ -1,0 +1,25 @@
+mutation networkConfigBandwidthManagementUpdatePriority ( $accountId:ID! $networkConfigBandwidthManagementUpdatePriorityInput:NetworkConfigBandwidthManagementUpdatePriorityInput!) {
+	networkConfig ( accountId:$accountId ) {
+		bandwidthManagement {
+			updatePriority ( input:$networkConfigBandwidthManagementUpdatePriorityInput   ) {
+				priority {
+					id
+					priority
+					readOnly
+					limitType
+					upload {
+						scale
+						value
+					}
+					download {
+						scale
+						value
+					}
+					dscpRemarking
+					dscpRemarkingOuterHeader
+					classOfTraffic
+				}
+			}
+		}
+	}	
+}

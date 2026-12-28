@@ -1,0 +1,377 @@
+query siteSiteConfiguration ( $accountId:ID! $siteSiteConfigurationInput:SiteSiteConfigurationInput!) {
+	site ( accountId:$accountId ) {
+		siteConfiguration ( input:$siteSiteConfigurationInput  )  {
+			site {
+				id
+				name
+			}
+			connectionType
+			generalDetails {
+				site {
+					id
+					name
+				}
+				siteType
+				description
+				siteLocation {
+					countryCode
+					stateCode
+					cityName
+					timezone
+					address
+				}
+				preferredPopLocation {
+					primary {
+						id
+						name
+					}
+					secondary {
+						id
+						name
+					}
+					preferredOnly
+				}
+				workingHours {
+					override
+					fromTimeMinuteOffset
+					toTimeMinuteOffset
+					workingDays
+				}
+				disableAclForSip
+			}
+			networkRange {
+				networkRangeId
+				name
+				rangeType
+				subnet
+				translatedSubnet
+				localIp
+				gateway
+				vlan
+				azureFloatingIp
+				gcpLoadBalancerIp
+				primaryManagementIp
+				secondaryManagementIp
+				dhcpSettings {
+					dhcpType
+					ipRange
+					relayGroupId
+					dhcpMicrosegmentation
+					leaseTimeSettings {
+						leaseTime
+						timeUnit
+					}
+				}
+				mdnsReflector
+				internetOnly
+			}
+			staticHost {
+				hostId
+				name
+				ip
+				macAddress
+			}
+			bgpPeer {
+				site {
+					id
+					name
+				}
+				id
+				name
+				peerAsn
+				catoAsn
+				peerIp
+				catoIp
+				advertiseDefaultRoute
+				defaultRouteCommunities {
+					from
+					to
+				}
+				advertiseAllRoutes
+				advertiseSummaryRoutes
+				summaryRoute {
+					id
+					route
+					community {
+						from
+						to
+					}
+				}
+				defaultAction
+				defaultActionExclusion {
+					bgpRouteExactFilterRule {
+						id
+						globalIpRange {
+							id
+							name
+						}
+						networkSubnet
+					}
+					bgpRouteExactAndInclusiveFilterRule {
+						id
+						globalIpRange {
+							id
+							name
+						}
+						globalIpRangeException {
+							id
+							name
+						}
+						networkSubnet
+						networkSubnetException
+						le
+						ge
+					}
+					communityFilterRule {
+						id
+						predicate
+						community {
+							from
+							to
+						}
+					}
+				}
+				performNat
+				md5AuthKey
+				metric
+				holdTime
+				keepaliveInterval
+				bfdEnabled
+				bfdSettings {
+					transmitInterval
+					receiveInterval
+					multiplier
+					multiHop
+				}
+				tracking {
+					id
+					enabled
+					alertFrequency
+					subscriptionId
+				}
+			}
+			backhauling {
+				site {
+					id
+					name
+				}
+				useAsBackhaulingGW
+				destination
+				nextHopIP
+				preferredSocketPort
+			}
+			socket {
+				socketConfiguration {
+					primarySocketConfiguration {
+						description
+						serial
+						managementIp
+						socketInfo {
+							model
+							platform
+							version
+							registrationStatus
+							wifiSupported
+							isPrimary
+						}
+					}
+					secondarySocketConfiguration {
+						description
+						serial
+						managementIp
+						socketInfo {
+							model
+							platform
+							version
+							registrationStatus
+							wifiSupported
+							isPrimary
+						}
+					}
+				}
+				socketInterface {
+					socketInterfaceId
+					name
+					destType
+					supportedDestinations
+					lan {
+						subnet
+						translatedSubnet
+						localIp
+					}
+					bandwidth {
+						upstreamBandwidth
+						downstreamBandwidth
+						upstreamBandwidthMbpsPrecision
+						downstreamBandwidthMbpsPrecision
+					}
+					wan {
+						role
+						precedence
+					}
+					offCloud {
+						enabled
+						publicIp
+						publicStaticPort
+					}
+					altWan {
+						privateInterfaceIp
+						privateNetwork
+						privateGatewayIp
+						privateVlanTag
+						publicInterfaceIp
+						publicNetwork
+						publicGatewayIp
+						publicVlanTag
+					}
+					lag {
+						minLinks
+					}
+					vrrp {
+						vrrpType
+					}
+				}
+				addOn {
+					expansionSlotNumber
+					type
+				}
+				ha {
+					vrid
+					isCloudRouter
+				}
+				secondaryVSocket {
+					aws {
+						site {
+							id
+							name
+						}
+						id
+						ipAddress
+						subnet
+						routeTableId
+					}
+					azure {
+						site {
+							id
+							name
+						}
+						id
+						interfaceIp
+						floatingIp
+					}
+					gcp {
+						site {
+							id
+							name
+						}
+						id
+						interfaceIp
+						loadBalancerIp
+					}
+					oci {
+						site {
+							id
+							name
+						}
+						id
+						interfaceIp
+						floatingIp
+					}
+				}
+			}
+			ipsecIkeV2 {
+				connectionMode
+				identificationType
+				initMessage {
+					cipher
+					dhGroup
+					integrity
+					prf
+				}
+				authMessage {
+					cipher
+					dhGroup
+					integrity
+					prf
+				}
+				networkRange
+				primary {
+					destinationType
+					popLocation {
+						id
+						name
+					}
+					publicCatoIp {
+						id
+						name
+					}
+					tunnel {
+						tunnelId
+						name
+						role
+						localId
+						publicSiteIp
+						privateCatoIp
+						privateSiteIp
+						lastMileBw {
+							upstream
+							downstream
+							upstreamMbpsPrecision
+							downstreamMbpsPrecision
+						}
+					}
+				}
+				secondary {
+					destinationType
+					popLocation {
+						id
+						name
+					}
+					publicCatoIp {
+						id
+						name
+					}
+					tunnel {
+						tunnelId
+						name
+						role
+						localId
+						publicSiteIp
+						privateCatoIp
+						privateSiteIp
+						lastMileBw {
+							upstream
+							downstream
+							upstreamMbpsPrecision
+							downstreamMbpsPrecision
+						}
+					}
+				}
+			}
+			cloudInterconnect {
+				physicalConnection {
+					id
+					site {
+						id
+						name
+					}
+					haRole
+					popLocation {
+						id
+						name
+					}
+					serviceProviderName
+					encapsulationMethod
+					subnet
+					privateCatoIp
+					privateSiteIp
+					upstreamBwLimit
+					downstreamBwLimit
+					vlan
+					sVlan
+					cVlan
+				}
+			}
+		}
+	}	
+}

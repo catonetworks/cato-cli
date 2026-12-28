@@ -28,5 +28,5 @@ catocli mutation policy ztnaAlwaysOn removeSection '{
 #### Operation Arguments for mutation.policy.ztnaAlwaysOn.removeSection ####
 
 `accountId` [ID] - (required) Identifier of the account whose policy configuration is changed.
-`policyRemoveSectionInput` [PolicyRemoveSectionInput] - (required) Parameters for this policy operation.
+`policyRemoveSectionInput` [PolicyRemoveSectionInput] - (required) The input that supplies the requested policy change or query options.
 `ztnaAlwaysOnPolicyMutationInput` [ZtnaAlwaysOnPolicyMutationInput] - (required) Parameters for this policy operation.

@@ -1,0 +1,25 @@
+mutation networkConfigBandwidthManagementDeletePriority ( $accountId:ID! $networkConfigBandwidthManagementDeletePriorityInput:NetworkConfigBandwidthManagementDeletePriorityInput!) {
+	networkConfig ( accountId:$accountId ) {
+		bandwidthManagement {
+			deletePriority ( input:$networkConfigBandwidthManagementDeletePriorityInput   ) {
+				priority {
+					id
+					priority
+					readOnly
+					limitType
+					upload {
+						scale
+						value
+					}
+					download {
+						scale
+						value
+					}
+					dscpRemarking
+					dscpRemarkingOuterHeader
+					classOfTraffic
+				}
+			}
+		}
+	}	
+}

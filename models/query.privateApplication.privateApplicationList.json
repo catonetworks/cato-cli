@@ -439,7 +439,7 @@
                                                     "responseStr": "published:$booleanFilterInput ",
                                                     "type": {
                                                         "definition": {
-                                                            "description": "Filter conditions for Boolean values.",
+                                                            "description": "Filter conditions for Boolean values. Operator precedence depends on the operation.",
                                                             "enumValues": null,
                                                             "fields": null,
                                                             "inputFields": {
@@ -463,7 +463,7 @@
                                                                 },
                                                                 "neq": {
                                                                     "defaultValue": null,
-                                                                    "description": "Excludes the specified Boolean.",
+                                                                    "description": "Matches values different from the specified Boolean. Operator precedence depends on the operation.",
                                                                     "id_str": "privateApplicationList___input___filter___published___neq",
                                                                     "name": "neq",
                                                                     "path": "privateApplicationList.input.filter.published.neq",
@@ -720,13 +720,13 @@
                                                                             "enumValues": [
                                                                                 {
                                                                                     "deprecationReason": null,
-                                                                                    "description": null,
+                                                                                    "description": "Sort from lowest to highest.",
                                                                                     "isDeprecated": false,
                                                                                     "name": "ASC"
                                                                                 },
                                                                                 {
                                                                                     "deprecationReason": null,
-                                                                                    "description": null,
+                                                                                    "description": "Sort from highest to lowest.",
                                                                                     "isDeprecated": false,
                                                                                     "name": "DESC"
                                                                                 }
@@ -812,13 +812,13 @@
                                                                             "enumValues": [
                                                                                 {
                                                                                     "deprecationReason": null,
-                                                                                    "description": null,
+                                                                                    "description": "Sort from lowest to highest.",
                                                                                     "isDeprecated": false,
                                                                                     "name": "ASC"
                                                                                 },
                                                                                 {
                                                                                     "deprecationReason": null,
-                                                                                    "description": null,
+                                                                                    "description": "Sort from highest to lowest.",
                                                                                     "isDeprecated": false,
                                                                                     "name": "DESC"
                                                                                 }
@@ -904,13 +904,13 @@
                                                                             "enumValues": [
                                                                                 {
                                                                                     "deprecationReason": null,
-                                                                                    "description": null,
+                                                                                    "description": "Sort from lowest to highest.",
                                                                                     "isDeprecated": false,
                                                                                     "name": "ASC"
                                                                                 },
                                                                                 {
                                                                                     "deprecationReason": null,
-                                                                                    "description": null,
+                                                                                    "description": "Sort from highest to lowest.",
                                                                                     "isDeprecated": false,
                                                                                     "name": "DESC"
                                                                                 }
@@ -938,6 +938,98 @@
                                                                     "id_str": "privateApplicationList___input___sort___id___priority",
                                                                     "name": "priority",
                                                                     "path": "privateApplicationList.input.sort.id.priority",
+                                                                    "requestStr": "$priority:Int! ",
+                                                                    "required": true,
+                                                                    "responseStr": "priority:$priority ",
+                                                                    "type": {
+                                                                        "kind": [
+                                                                            "NON_NULL",
+                                                                            "SCALAR"
+                                                                        ],
+                                                                        "name": "Int",
+                                                                        "non_null": false
+                                                                    },
+                                                                    "varName": "priority"
+                                                                }
+                                                            },
+                                                            "interfaces": null,
+                                                            "kind": "INPUT_OBJECT",
+                                                            "name": "SortOrderInput",
+                                                            "possibleTypes": null
+                                                        },
+                                                        "indexType": "input_object",
+                                                        "kind": [
+                                                            "INPUT_OBJECT"
+                                                        ],
+                                                        "name": "SortOrderInput",
+                                                        "non_null": false
+                                                    },
+                                                    "varName": "sortOrderInput"
+                                                },
+                                                "internalAppAddress": {
+                                                    "defaultValue": null,
+                                                    "description": "Sort by internal application address as text, with missing addresses last",
+                                                    "id_str": "privateApplicationList___input___sort___internalAppAddress",
+                                                    "name": "internalAppAddress",
+                                                    "path": "privateApplicationList.input.sort.internalAppAddress",
+                                                    "requestStr": "$sortOrderInput:SortOrderInput ",
+                                                    "required": false,
+                                                    "responseStr": "internalAppAddress:$sortOrderInput ",
+                                                    "type": {
+                                                        "definition": {
+                                                            "description": "Sort direction for a field and its priority when sorting by multiple fields.",
+                                                            "enumValues": null,
+                                                            "fields": null,
+                                                            "inputFields": {
+                                                                "direction": {
+                                                                    "defaultValue": "ASC",
+                                                                    "description": "Sort direction for this field.",
+                                                                    "id_str": "privateApplicationList___input___sort___internalAppAddress___direction",
+                                                                    "name": "direction",
+                                                                    "path": "privateApplicationList.input.sort.internalAppAddress.direction",
+                                                                    "requestStr": "$direction:SortOrder! ",
+                                                                    "required": true,
+                                                                    "responseStr": "direction:$direction ",
+                                                                    "type": {
+                                                                        "definition": {
+                                                                            "description": "Direction in which to sort results.",
+                                                                            "enumValues": [
+                                                                                {
+                                                                                    "deprecationReason": null,
+                                                                                    "description": "Sort from lowest to highest.",
+                                                                                    "isDeprecated": false,
+                                                                                    "name": "ASC"
+                                                                                },
+                                                                                {
+                                                                                    "deprecationReason": null,
+                                                                                    "description": "Sort from highest to lowest.",
+                                                                                    "isDeprecated": false,
+                                                                                    "name": "DESC"
+                                                                                }
+                                                                            ],
+                                                                            "fields": null,
+                                                                            "inputFields": null,
+                                                                            "interfaces": null,
+                                                                            "kind": "ENUM",
+                                                                            "name": "SortOrder",
+                                                                            "possibleTypes": null
+                                                                        },
+                                                                        "indexType": "enum",
+                                                                        "kind": [
+                                                                            "NON_NULL",
+                                                                            "ENUM"
+                                                                        ],
+                                                                        "name": "SortOrder",
+                                                                        "non_null": false
+                                                                    },
+                                                                    "varName": "direction"
+                                                                },
+                                                                "priority": {
+                                                                    "defaultValue": "1",
+                                                                    "description": "Priority of this field when sorting by multiple fields.",
+                                                                    "id_str": "privateApplicationList___input___sort___internalAppAddress___priority",
+                                                                    "name": "priority",
+                                                                    "path": "privateApplicationList.input.sort.internalAppAddress.priority",
                                                                     "requestStr": "$priority:Int! ",
                                                                     "required": true,
                                                                     "responseStr": "priority:$priority ",
@@ -996,13 +1088,13 @@
                                                                             "enumValues": [
                                                                                 {
                                                                                     "deprecationReason": null,
-                                                                                    "description": null,
+                                                                                    "description": "Sort from lowest to highest.",
                                                                                     "isDeprecated": false,
                                                                                     "name": "ASC"
                                                                                 },
                                                                                 {
                                                                                     "deprecationReason": null,
-                                                                                    "description": null,
+                                                                                    "description": "Sort from highest to lowest.",
                                                                                     "isDeprecated": false,
                                                                                     "name": "DESC"
                                                                                 }
@@ -1088,13 +1180,13 @@
                                                                             "enumValues": [
                                                                                 {
                                                                                     "deprecationReason": null,
-                                                                                    "description": null,
+                                                                                    "description": "Sort from lowest to highest.",
                                                                                     "isDeprecated": false,
                                                                                     "name": "ASC"
                                                                                 },
                                                                                 {
                                                                                     "deprecationReason": null,
-                                                                                    "description": null,
+                                                                                    "description": "Sort from highest to lowest.",
                                                                                     "isDeprecated": false,
                                                                                     "name": "DESC"
                                                                                 }
@@ -1122,6 +1214,98 @@
                                                                     "id_str": "privateApplicationList___input___sort___published___priority",
                                                                     "name": "priority",
                                                                     "path": "privateApplicationList.input.sort.published.priority",
+                                                                    "requestStr": "$priority:Int! ",
+                                                                    "required": true,
+                                                                    "responseStr": "priority:$priority ",
+                                                                    "type": {
+                                                                        "kind": [
+                                                                            "NON_NULL",
+                                                                            "SCALAR"
+                                                                        ],
+                                                                        "name": "Int",
+                                                                        "non_null": false
+                                                                    },
+                                                                    "varName": "priority"
+                                                                }
+                                                            },
+                                                            "interfaces": null,
+                                                            "kind": "INPUT_OBJECT",
+                                                            "name": "SortOrderInput",
+                                                            "possibleTypes": null
+                                                        },
+                                                        "indexType": "input_object",
+                                                        "kind": [
+                                                            "INPUT_OBJECT"
+                                                        ],
+                                                        "name": "SortOrderInput",
+                                                        "non_null": false
+                                                    },
+                                                    "varName": "sortOrderInput"
+                                                },
+                                                "publishedAppDomain": {
+                                                    "defaultValue": null,
+                                                    "description": "Sort by published application domain, with missing domains last",
+                                                    "id_str": "privateApplicationList___input___sort___publishedAppDomain",
+                                                    "name": "publishedAppDomain",
+                                                    "path": "privateApplicationList.input.sort.publishedAppDomain",
+                                                    "requestStr": "$sortOrderInput:SortOrderInput ",
+                                                    "required": false,
+                                                    "responseStr": "publishedAppDomain:$sortOrderInput ",
+                                                    "type": {
+                                                        "definition": {
+                                                            "description": "Sort direction for a field and its priority when sorting by multiple fields.",
+                                                            "enumValues": null,
+                                                            "fields": null,
+                                                            "inputFields": {
+                                                                "direction": {
+                                                                    "defaultValue": "ASC",
+                                                                    "description": "Sort direction for this field.",
+                                                                    "id_str": "privateApplicationList___input___sort___publishedAppDomain___direction",
+                                                                    "name": "direction",
+                                                                    "path": "privateApplicationList.input.sort.publishedAppDomain.direction",
+                                                                    "requestStr": "$direction:SortOrder! ",
+                                                                    "required": true,
+                                                                    "responseStr": "direction:$direction ",
+                                                                    "type": {
+                                                                        "definition": {
+                                                                            "description": "Direction in which to sort results.",
+                                                                            "enumValues": [
+                                                                                {
+                                                                                    "deprecationReason": null,
+                                                                                    "description": "Sort from lowest to highest.",
+                                                                                    "isDeprecated": false,
+                                                                                    "name": "ASC"
+                                                                                },
+                                                                                {
+                                                                                    "deprecationReason": null,
+                                                                                    "description": "Sort from highest to lowest.",
+                                                                                    "isDeprecated": false,
+                                                                                    "name": "DESC"
+                                                                                }
+                                                                            ],
+                                                                            "fields": null,
+                                                                            "inputFields": null,
+                                                                            "interfaces": null,
+                                                                            "kind": "ENUM",
+                                                                            "name": "SortOrder",
+                                                                            "possibleTypes": null
+                                                                        },
+                                                                        "indexType": "enum",
+                                                                        "kind": [
+                                                                            "NON_NULL",
+                                                                            "ENUM"
+                                                                        ],
+                                                                        "name": "SortOrder",
+                                                                        "non_null": false
+                                                                    },
+                                                                    "varName": "direction"
+                                                                },
+                                                                "priority": {
+                                                                    "defaultValue": "1",
+                                                                    "description": "Priority of this field when sorting by multiple fields.",
+                                                                    "id_str": "privateApplicationList___input___sort___publishedAppDomain___priority",
+                                                                    "name": "priority",
+                                                                    "path": "privateApplicationList.input.sort.publishedAppDomain.priority",
                                                                     "requestStr": "$priority:Int! ",
                                                                     "required": true,
                                                                     "responseStr": "priority:$priority ",
@@ -1633,7 +1817,7 @@
                                             "responseStr": "published:$booleanFilterInput ",
                                             "type": {
                                                 "definition": {
-                                                    "description": "Filter conditions for Boolean values.",
+                                                    "description": "Filter conditions for Boolean values. Operator precedence depends on the operation.",
                                                     "enumValues": null,
                                                     "fields": null,
                                                     "inputFields": {
@@ -1657,7 +1841,7 @@
                                                         },
                                                         "neq": {
                                                             "defaultValue": null,
-                                                            "description": "Excludes the specified Boolean.",
+                                                            "description": "Matches values different from the specified Boolean. Operator precedence depends on the operation.",
                                                             "id_str": "privateApplicationList___input___filter___published___neq",
                                                             "name": "neq",
                                                             "path": "privateApplicationList.input.filter.published.neq",
@@ -1914,13 +2098,13 @@
                                                                     "enumValues": [
                                                                         {
                                                                             "deprecationReason": null,
-                                                                            "description": null,
+                                                                            "description": "Sort from lowest to highest.",
                                                                             "isDeprecated": false,
                                                                             "name": "ASC"
                                                                         },
                                                                         {
                                                                             "deprecationReason": null,
-                                                                            "description": null,
+                                                                            "description": "Sort from highest to lowest.",
                                                                             "isDeprecated": false,
                                                                             "name": "DESC"
                                                                         }
@@ -2006,13 +2190,13 @@
                                                                     "enumValues": [
                                                                         {
                                                                             "deprecationReason": null,
-                                                                            "description": null,
+                                                                            "description": "Sort from lowest to highest.",
                                                                             "isDeprecated": false,
                                                                             "name": "ASC"
                                                                         },
                                                                         {
                                                                             "deprecationReason": null,
-                                                                            "description": null,
+                                                                            "description": "Sort from highest to lowest.",
                                                                             "isDeprecated": false,
                                                                             "name": "DESC"
                                                                         }
@@ -2098,13 +2282,13 @@
                                                                     "enumValues": [
                                                                         {
                                                                             "deprecationReason": null,
-                                                                            "description": null,
+                                                                            "description": "Sort from lowest to highest.",
                                                                             "isDeprecated": false,
                                                                             "name": "ASC"
                                                                         },
                                                                         {
                                                                             "deprecationReason": null,
-                                                                            "description": null,
+                                                                            "description": "Sort from highest to lowest.",
                                                                             "isDeprecated": false,
                                                                             "name": "DESC"
                                                                         }
@@ -2132,6 +2316,98 @@
                                                             "id_str": "privateApplicationList___input___sort___id___priority",
                                                             "name": "priority",
                                                             "path": "privateApplicationList.input.sort.id.priority",
+                                                            "requestStr": "$priority:Int! ",
+                                                            "required": true,
+                                                            "responseStr": "priority:$priority ",
+                                                            "type": {
+                                                                "kind": [
+                                                                    "NON_NULL",
+                                                                    "SCALAR"
+                                                                ],
+                                                                "name": "Int",
+                                                                "non_null": false
+                                                            },
+                                                            "varName": "priority"
+                                                        }
+                                                    },
+                                                    "interfaces": null,
+                                                    "kind": "INPUT_OBJECT",
+                                                    "name": "SortOrderInput",
+                                                    "possibleTypes": null
+                                                },
+                                                "indexType": "input_object",
+                                                "kind": [
+                                                    "INPUT_OBJECT"
+                                                ],
+                                                "name": "SortOrderInput",
+                                                "non_null": false
+                                            },
+                                            "varName": "sortOrderInput"
+                                        },
+                                        "internalAppAddress": {
+                                            "defaultValue": null,
+                                            "description": "Sort by internal application address as text, with missing addresses last",
+                                            "id_str": "privateApplicationList___input___sort___internalAppAddress",
+                                            "name": "internalAppAddress",
+                                            "path": "privateApplicationList.input.sort.internalAppAddress",
+                                            "requestStr": "$sortOrderInput:SortOrderInput ",
+                                            "required": false,
+                                            "responseStr": "internalAppAddress:$sortOrderInput ",
+                                            "type": {
+                                                "definition": {
+                                                    "description": "Sort direction for a field and its priority when sorting by multiple fields.",
+                                                    "enumValues": null,
+                                                    "fields": null,
+                                                    "inputFields": {
+                                                        "direction": {
+                                                            "defaultValue": "ASC",
+                                                            "description": "Sort direction for this field.",
+                                                            "id_str": "privateApplicationList___input___sort___internalAppAddress___direction",
+                                                            "name": "direction",
+                                                            "path": "privateApplicationList.input.sort.internalAppAddress.direction",
+                                                            "requestStr": "$direction:SortOrder! ",
+                                                            "required": true,
+                                                            "responseStr": "direction:$direction ",
+                                                            "type": {
+                                                                "definition": {
+                                                                    "description": "Direction in which to sort results.",
+                                                                    "enumValues": [
+                                                                        {
+                                                                            "deprecationReason": null,
+                                                                            "description": "Sort from lowest to highest.",
+                                                                            "isDeprecated": false,
+                                                                            "name": "ASC"
+                                                                        },
+                                                                        {
+                                                                            "deprecationReason": null,
+                                                                            "description": "Sort from highest to lowest.",
+                                                                            "isDeprecated": false,
+                                                                            "name": "DESC"
+                                                                        }
+                                                                    ],
+                                                                    "fields": null,
+                                                                    "inputFields": null,
+                                                                    "interfaces": null,
+                                                                    "kind": "ENUM",
+                                                                    "name": "SortOrder",
+                                                                    "possibleTypes": null
+                                                                },
+                                                                "indexType": "enum",
+                                                                "kind": [
+                                                                    "NON_NULL",
+                                                                    "ENUM"
+                                                                ],
+                                                                "name": "SortOrder",
+                                                                "non_null": false
+                                                            },
+                                                            "varName": "direction"
+                                                        },
+                                                        "priority": {
+                                                            "defaultValue": "1",
+                                                            "description": "Priority of this field when sorting by multiple fields.",
+                                                            "id_str": "privateApplicationList___input___sort___internalAppAddress___priority",
+                                                            "name": "priority",
+                                                            "path": "privateApplicationList.input.sort.internalAppAddress.priority",
                                                             "requestStr": "$priority:Int! ",
                                                             "required": true,
                                                             "responseStr": "priority:$priority ",
@@ -2190,13 +2466,13 @@
                                                                     "enumValues": [
                                                                         {
                                                                             "deprecationReason": null,
-                                                                            "description": null,
+                                                                            "description": "Sort from lowest to highest.",
                                                                             "isDeprecated": false,
                                                                             "name": "ASC"
                                                                         },
                                                                         {
                                                                             "deprecationReason": null,
-                                                                            "description": null,
+                                                                            "description": "Sort from highest to lowest.",
                                                                             "isDeprecated": false,
                                                                             "name": "DESC"
                                                                         }
@@ -2282,13 +2558,13 @@
                                                                     "enumValues": [
                                                                         {
                                                                             "deprecationReason": null,
-                                                                            "description": null,
+                                                                            "description": "Sort from lowest to highest.",
                                                                             "isDeprecated": false,
                                                                             "name": "ASC"
                                                                         },
                                                                         {
                                                                             "deprecationReason": null,
-                                                                            "description": null,
+                                                                            "description": "Sort from highest to lowest.",
                                                                             "isDeprecated": false,
                                                                             "name": "DESC"
                                                                         }
@@ -2316,6 +2592,98 @@
                                                             "id_str": "privateApplicationList___input___sort___published___priority",
                                                             "name": "priority",
                                                             "path": "privateApplicationList.input.sort.published.priority",
+                                                            "requestStr": "$priority:Int! ",
+                                                            "required": true,
+                                                            "responseStr": "priority:$priority ",
+                                                            "type": {
+                                                                "kind": [
+                                                                    "NON_NULL",
+                                                                    "SCALAR"
+                                                                ],
+                                                                "name": "Int",
+                                                                "non_null": false
+                                                            },
+                                                            "varName": "priority"
+                                                        }
+                                                    },
+                                                    "interfaces": null,
+                                                    "kind": "INPUT_OBJECT",
+                                                    "name": "SortOrderInput",
+                                                    "possibleTypes": null
+                                                },
+                                                "indexType": "input_object",
+                                                "kind": [
+                                                    "INPUT_OBJECT"
+                                                ],
+                                                "name": "SortOrderInput",
+                                                "non_null": false
+                                            },
+                                            "varName": "sortOrderInput"
+                                        },
+                                        "publishedAppDomain": {
+                                            "defaultValue": null,
+                                            "description": "Sort by published application domain, with missing domains last",
+                                            "id_str": "privateApplicationList___input___sort___publishedAppDomain",
+                                            "name": "publishedAppDomain",
+                                            "path": "privateApplicationList.input.sort.publishedAppDomain",
+                                            "requestStr": "$sortOrderInput:SortOrderInput ",
+                                            "required": false,
+                                            "responseStr": "publishedAppDomain:$sortOrderInput ",
+                                            "type": {
+                                                "definition": {
+                                                    "description": "Sort direction for a field and its priority when sorting by multiple fields.",
+                                                    "enumValues": null,
+                                                    "fields": null,
+                                                    "inputFields": {
+                                                        "direction": {
+                                                            "defaultValue": "ASC",
+                                                            "description": "Sort direction for this field.",
+                                                            "id_str": "privateApplicationList___input___sort___publishedAppDomain___direction",
+                                                            "name": "direction",
+                                                            "path": "privateApplicationList.input.sort.publishedAppDomain.direction",
+                                                            "requestStr": "$direction:SortOrder! ",
+                                                            "required": true,
+                                                            "responseStr": "direction:$direction ",
+                                                            "type": {
+                                                                "definition": {
+                                                                    "description": "Direction in which to sort results.",
+                                                                    "enumValues": [
+                                                                        {
+                                                                            "deprecationReason": null,
+                                                                            "description": "Sort from lowest to highest.",
+                                                                            "isDeprecated": false,
+                                                                            "name": "ASC"
+                                                                        },
+                                                                        {
+                                                                            "deprecationReason": null,
+                                                                            "description": "Sort from highest to lowest.",
+                                                                            "isDeprecated": false,
+                                                                            "name": "DESC"
+                                                                        }
+                                                                    ],
+                                                                    "fields": null,
+                                                                    "inputFields": null,
+                                                                    "interfaces": null,
+                                                                    "kind": "ENUM",
+                                                                    "name": "SortOrder",
+                                                                    "possibleTypes": null
+                                                                },
+                                                                "indexType": "enum",
+                                                                "kind": [
+                                                                    "NON_NULL",
+                                                                    "ENUM"
+                                                                ],
+                                                                "name": "SortOrder",
+                                                                "non_null": false
+                                                            },
+                                                            "varName": "direction"
+                                                        },
+                                                        "priority": {
+                                                            "defaultValue": "1",
+                                                            "description": "Priority of this field when sorting by multiple fields.",
+                                                            "id_str": "privateApplicationList___input___sort___publishedAppDomain___priority",
+                                                            "name": "priority",
+                                                            "path": "privateApplicationList.input.sort.publishedAppDomain.priority",
                                                             "requestStr": "$priority:Int! ",
                                                             "required": true,
                                                             "responseStr": "priority:$priority ",
@@ -2799,7 +3167,7 @@
                                                             "responseStr": "published:$booleanFilterInput ",
                                                             "type": {
                                                                 "definition": {
-                                                                    "description": "Filter conditions for Boolean values.",
+                                                                    "description": "Filter conditions for Boolean values. Operator precedence depends on the operation.",
                                                                     "enumValues": null,
                                                                     "fields": null,
                                                                     "inputFields": {
@@ -2823,7 +3191,7 @@
                                                                         },
                                                                         "neq": {
                                                                             "defaultValue": null,
-                                                                            "description": "Excludes the specified Boolean.",
+                                                                            "description": "Matches values different from the specified Boolean. Operator precedence depends on the operation.",
                                                                             "id_str": "privateApplicationList___input___filter___published___neq",
                                                                             "name": "neq",
                                                                             "path": "privateApplicationList.input.filter.published.neq",
@@ -3080,13 +3448,13 @@
                                                                                     "enumValues": [
                                                                                         {
                                                                                             "deprecationReason": null,
-                                                                                            "description": null,
+                                                                                            "description": "Sort from lowest to highest.",
                                                                                             "isDeprecated": false,
                                                                                             "name": "ASC"
                                                                                         },
                                                                                         {
                                                                                             "deprecationReason": null,
-                                                                                            "description": null,
+                                                                                            "description": "Sort from highest to lowest.",
                                                                                             "isDeprecated": false,
                                                                                             "name": "DESC"
                                                                                         }
@@ -3172,13 +3540,13 @@
                                                                                     "enumValues": [
                                                                                         {
                                                                                             "deprecationReason": null,
-                                                                                            "description": null,
+                                                                                            "description": "Sort from lowest to highest.",
                                                                                             "isDeprecated": false,
                                                                                             "name": "ASC"
                                                                                         },
                                                                                         {
                                                                                             "deprecationReason": null,
-                                                                                            "description": null,
+                                                                                            "description": "Sort from highest to lowest.",
                                                                                             "isDeprecated": false,
                                                                                             "name": "DESC"
                                                                                         }
@@ -3264,13 +3632,13 @@
                                                                                     "enumValues": [
                                                                                         {
                                                                                             "deprecationReason": null,
-                                                                                            "description": null,
+                                                                                            "description": "Sort from lowest to highest.",
                                                                                             "isDeprecated": false,
                                                                                             "name": "ASC"
                                                                                         },
                                                                                         {
                                                                                             "deprecationReason": null,
-                                                                                            "description": null,
+                                                                                            "description": "Sort from highest to lowest.",
                                                                                             "isDeprecated": false,
                                                                                             "name": "DESC"
                                                                                         }
@@ -3298,6 +3666,98 @@
                                                                             "id_str": "privateApplicationList___input___sort___id___priority",
                                                                             "name": "priority",
                                                                             "path": "privateApplicationList.input.sort.id.priority",
+                                                                            "requestStr": "$priority:Int! ",
+                                                                            "required": true,
+                                                                            "responseStr": "priority:$priority ",
+                                                                            "type": {
+                                                                                "kind": [
+                                                                                    "NON_NULL",
+                                                                                    "SCALAR"
+                                                                                ],
+                                                                                "name": "Int",
+                                                                                "non_null": false
+                                                                            },
+                                                                            "varName": "priority"
+                                                                        }
+                                                                    },
+                                                                    "interfaces": null,
+                                                                    "kind": "INPUT_OBJECT",
+                                                                    "name": "SortOrderInput",
+                                                                    "possibleTypes": null
+                                                                },
+                                                                "indexType": "input_object",
+                                                                "kind": [
+                                                                    "INPUT_OBJECT"
+                                                                ],
+                                                                "name": "SortOrderInput",
+                                                                "non_null": false
+                                                            },
+                                                            "varName": "sortOrderInput"
+                                                        },
+                                                        "internalAppAddress": {
+                                                            "defaultValue": null,
+                                                            "description": "Sort by internal application address as text, with missing addresses last",
+                                                            "id_str": "privateApplicationList___input___sort___internalAppAddress",
+                                                            "name": "internalAppAddress",
+                                                            "path": "privateApplicationList.input.sort.internalAppAddress",
+                                                            "requestStr": "$sortOrderInput:SortOrderInput ",
+                                                            "required": false,
+                                                            "responseStr": "internalAppAddress:$sortOrderInput ",
+                                                            "type": {
+                                                                "definition": {
+                                                                    "description": "Sort direction for a field and its priority when sorting by multiple fields.",
+                                                                    "enumValues": null,
+                                                                    "fields": null,
+                                                                    "inputFields": {
+                                                                        "direction": {
+                                                                            "defaultValue": "ASC",
+                                                                            "description": "Sort direction for this field.",
+                                                                            "id_str": "privateApplicationList___input___sort___internalAppAddress___direction",
+                                                                            "name": "direction",
+                                                                            "path": "privateApplicationList.input.sort.internalAppAddress.direction",
+                                                                            "requestStr": "$direction:SortOrder! ",
+                                                                            "required": true,
+                                                                            "responseStr": "direction:$direction ",
+                                                                            "type": {
+                                                                                "definition": {
+                                                                                    "description": "Direction in which to sort results.",
+                                                                                    "enumValues": [
+                                                                                        {
+                                                                                            "deprecationReason": null,
+                                                                                            "description": "Sort from lowest to highest.",
+                                                                                            "isDeprecated": false,
+                                                                                            "name": "ASC"
+                                                                                        },
+                                                                                        {
+                                                                                            "deprecationReason": null,
+                                                                                            "description": "Sort from highest to lowest.",
+                                                                                            "isDeprecated": false,
+                                                                                            "name": "DESC"
+                                                                                        }
+                                                                                    ],
+                                                                                    "fields": null,
+                                                                                    "inputFields": null,
+                                                                                    "interfaces": null,
+                                                                                    "kind": "ENUM",
+                                                                                    "name": "SortOrder",
+                                                                                    "possibleTypes": null
+                                                                                },
+                                                                                "indexType": "enum",
+                                                                                "kind": [
+                                                                                    "NON_NULL",
+                                                                                    "ENUM"
+                                                                                ],
+                                                                                "name": "SortOrder",
+                                                                                "non_null": false
+                                                                            },
+                                                                            "varName": "direction"
+                                                                        },
+                                                                        "priority": {
+                                                                            "defaultValue": "1",
+                                                                            "description": "Priority of this field when sorting by multiple fields.",
+                                                                            "id_str": "privateApplicationList___input___sort___internalAppAddress___priority",
+                                                                            "name": "priority",
+                                                                            "path": "privateApplicationList.input.sort.internalAppAddress.priority",
                                                                             "requestStr": "$priority:Int! ",
                                                                             "required": true,
                                                                             "responseStr": "priority:$priority ",
@@ -3356,13 +3816,13 @@
                                                                                     "enumValues": [
                                                                                         {
                                                                                             "deprecationReason": null,
-                                                                                            "description": null,
+                                                                                            "description": "Sort from lowest to highest.",
                                                                                             "isDeprecated": false,
                                                                                             "name": "ASC"
                                                                                         },
                                                                                         {
                                                                                             "deprecationReason": null,
-                                                                                            "description": null,
+                                                                                            "description": "Sort from highest to lowest.",
                                                                                             "isDeprecated": false,
                                                                                             "name": "DESC"
                                                                                         }
@@ -3448,13 +3908,13 @@
                                                                                     "enumValues": [
                                                                                         {
                                                                                             "deprecationReason": null,
-                                                                                            "description": null,
+                                                                                            "description": "Sort from lowest to highest.",
                                                                                             "isDeprecated": false,
                                                                                             "name": "ASC"
                                                                                         },
                                                                                         {
                                                                                             "deprecationReason": null,
-                                                                                            "description": null,
+                                                                                            "description": "Sort from highest to lowest.",
                                                                                             "isDeprecated": false,
                                                                                             "name": "DESC"
                                                                                         }
@@ -3482,6 +3942,98 @@
                                                                             "id_str": "privateApplicationList___input___sort___published___priority",
                                                                             "name": "priority",
                                                                             "path": "privateApplicationList.input.sort.published.priority",
+                                                                            "requestStr": "$priority:Int! ",
+                                                                            "required": true,
+                                                                            "responseStr": "priority:$priority ",
+                                                                            "type": {
+                                                                                "kind": [
+                                                                                    "NON_NULL",
+                                                                                    "SCALAR"
+                                                                                ],
+                                                                                "name": "Int",
+                                                                                "non_null": false
+                                                                            },
+                                                                            "varName": "priority"
+                                                                        }
+                                                                    },
+                                                                    "interfaces": null,
+                                                                    "kind": "INPUT_OBJECT",
+                                                                    "name": "SortOrderInput",
+                                                                    "possibleTypes": null
+                                                                },
+                                                                "indexType": "input_object",
+                                                                "kind": [
+                                                                    "INPUT_OBJECT"
+                                                                ],
+                                                                "name": "SortOrderInput",
+                                                                "non_null": false
+                                                            },
+                                                            "varName": "sortOrderInput"
+                                                        },
+                                                        "publishedAppDomain": {
+                                                            "defaultValue": null,
+                                                            "description": "Sort by published application domain, with missing domains last",
+                                                            "id_str": "privateApplicationList___input___sort___publishedAppDomain",
+                                                            "name": "publishedAppDomain",
+                                                            "path": "privateApplicationList.input.sort.publishedAppDomain",
+                                                            "requestStr": "$sortOrderInput:SortOrderInput ",
+                                                            "required": false,
+                                                            "responseStr": "publishedAppDomain:$sortOrderInput ",
+                                                            "type": {
+                                                                "definition": {
+                                                                    "description": "Sort direction for a field and its priority when sorting by multiple fields.",
+                                                                    "enumValues": null,
+                                                                    "fields": null,
+                                                                    "inputFields": {
+                                                                        "direction": {
+                                                                            "defaultValue": "ASC",
+                                                                            "description": "Sort direction for this field.",
+                                                                            "id_str": "privateApplicationList___input___sort___publishedAppDomain___direction",
+                                                                            "name": "direction",
+                                                                            "path": "privateApplicationList.input.sort.publishedAppDomain.direction",
+                                                                            "requestStr": "$direction:SortOrder! ",
+                                                                            "required": true,
+                                                                            "responseStr": "direction:$direction ",
+                                                                            "type": {
+                                                                                "definition": {
+                                                                                    "description": "Direction in which to sort results.",
+                                                                                    "enumValues": [
+                                                                                        {
+                                                                                            "deprecationReason": null,
+                                                                                            "description": "Sort from lowest to highest.",
+                                                                                            "isDeprecated": false,
+                                                                                            "name": "ASC"
+                                                                                        },
+                                                                                        {
+                                                                                            "deprecationReason": null,
+                                                                                            "description": "Sort from highest to lowest.",
+                                                                                            "isDeprecated": false,
+                                                                                            "name": "DESC"
+                                                                                        }
+                                                                                    ],
+                                                                                    "fields": null,
+                                                                                    "inputFields": null,
+                                                                                    "interfaces": null,
+                                                                                    "kind": "ENUM",
+                                                                                    "name": "SortOrder",
+                                                                                    "possibleTypes": null
+                                                                                },
+                                                                                "indexType": "enum",
+                                                                                "kind": [
+                                                                                    "NON_NULL",
+                                                                                    "ENUM"
+                                                                                ],
+                                                                                "name": "SortOrder",
+                                                                                "non_null": false
+                                                                            },
+                                                                            "varName": "direction"
+                                                                        },
+                                                                        "priority": {
+                                                                            "defaultValue": "1",
+                                                                            "description": "Priority of this field when sorting by multiple fields.",
+                                                                            "id_str": "privateApplicationList___input___sort___publishedAppDomain___priority",
+                                                                            "name": "priority",
+                                                                            "path": "privateApplicationList.input.sort.publishedAppDomain.priority",
                                                                             "requestStr": "$priority:Int! ",
                                                                             "required": true,
                                                                             "responseStr": "priority:$priority ",
@@ -4479,11 +5031,19 @@
                     "direction": "ASC",
                     "priority": 1
                 },
+                "internalAppAddress": {
+                    "direction": "ASC",
+                    "priority": 1
+                },
                 "name": {
                     "direction": "ASC",
                     "priority": 1
                 },
                 "published": {
+                    "direction": "ASC",
+                    "priority": 1
+                },
+                "publishedAppDomain": {
                     "direction": "ASC",
                     "priority": 1
                 }

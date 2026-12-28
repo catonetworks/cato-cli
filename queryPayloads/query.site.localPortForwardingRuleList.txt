@@ -1,0 +1,30 @@
+query siteLocalPortForwardingRuleList ( $accountId:ID! $siteLocalPortForwardingRuleListInput:SiteLocalPortForwardingRuleListInput!) {
+	site ( accountId:$accountId ) {
+		localPortForwardingRuleList ( input:$siteLocalPortForwardingRuleListInput  )  {
+			items {
+				id
+				name
+				internalIp
+				internalPortRange {
+					from
+					to
+				}
+				externalPortRange {
+					from
+					to
+				}
+				allowedRemoteSource {
+					ip
+					subnet
+					ipRange {
+						from
+						to
+					}
+				}
+			}
+			paging {
+				total
+			}
+		}
+	}	
+}

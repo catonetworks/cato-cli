@@ -25,5 +25,5 @@ catocli mutation licensing updateLicenseForManagedAccount '{
 
 #### Operation Arguments for mutation.licensing.updateLicenseForManagedAccount ####
 
-`accountId` [ID] - (required) N/A
-`updateLicenseForManagedAccountInput` [UpdateLicenseForManagedAccountInput] - (required) N/A
+`accountId` [ID] - (required) Identifier of the account in which to perform the operation.
+`updateLicenseForManagedAccountInput` [UpdateLicenseForManagedAccountInput] - (required) Input for the update-license-for-managed-account operation.

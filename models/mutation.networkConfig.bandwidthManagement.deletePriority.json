@@ -1,0 +1,962 @@
+{
+    "args": {
+        "accountId": {
+            "defaultValue": null,
+            "description": "ID of the account whose network configuration is modified.",
+            "id_str": "accountId",
+            "name": "accountId",
+            "path": "accountId",
+            "requestStr": "$accountId:ID! ",
+            "required": true,
+            "responseStr": "accountId:$accountId ",
+            "type": {
+                "kind": [
+                    "NON_NULL",
+                    "SCALAR"
+                ],
+                "name": "ID",
+                "non_null": false
+            },
+            "varName": "accountId"
+        }
+    },
+    "childOperations": {
+        "bandwidthManagement": {
+            "args": {},
+            "deprecationReason": null,
+            "description": "Bandwidth Management write operations.",
+            "isDeprecated": false,
+            "name": "bandwidthManagement",
+            "type": {
+                "kind": "NON_NULL",
+                "name": null,
+                "ofType": {
+                    "kind": "OBJECT",
+                    "name": "NetworkConfigBandwidthManagementMutations",
+                    "ofType": null
+                }
+            }
+        },
+        "deletePriority": {
+            "args": {
+                "deletePriority___input": {
+                    "defaultValue": null,
+                    "description": null,
+                    "id_str": "deletePriority___input",
+                    "name": "input",
+                    "path": "deletePriority.input",
+                    "requestStr": "$networkConfigBandwidthManagementDeletePriorityInput:NetworkConfigBandwidthManagementDeletePriorityInput! ",
+                    "required": true,
+                    "responseStr": "input:$networkConfigBandwidthManagementDeletePriorityInput ",
+                    "type": {
+                        "definition": {
+                            "description": "Priorities to delete. The list must not be empty.",
+                            "enumValues": null,
+                            "fields": null,
+                            "inputFields": {
+                                "priority": {
+                                    "defaultValue": null,
+                                    "description": "Priorities to delete, by ID or numeric name. Each priority may appear once.",
+                                    "id_str": "deletePriority___input___priority",
+                                    "name": "priority",
+                                    "path": "deletePriority.input.priority",
+                                    "requestStr": "$bandwidthManagementRefInput:[BandwidthManagementRefInput!]! ",
+                                    "required": true,
+                                    "responseStr": "priority:$bandwidthManagementRefInput ",
+                                    "type": {
+                                        "definition": {
+                                            "description": null,
+                                            "enumValues": null,
+                                            "fields": null,
+                                            "inputFields": {
+                                                "by": {
+                                                    "defaultValue": "ID",
+                                                    "description": null,
+                                                    "id_str": "deletePriority___input___priority___by",
+                                                    "name": "by",
+                                                    "path": "deletePriority.input.priority.by",
+                                                    "requestStr": "$by:ObjectRefBy! ",
+                                                    "required": true,
+                                                    "responseStr": "by:$by ",
+                                                    "type": {
+                                                        "definition": {
+                                                            "description": "Specifies whether an object is identified by its ID or name.",
+                                                            "enumValues": [
+                                                                {
+                                                                    "deprecationReason": null,
+                                                                    "description": null,
+                                                                    "isDeprecated": false,
+                                                                    "name": "ID"
+                                                                },
+                                                                {
+                                                                    "deprecationReason": null,
+                                                                    "description": null,
+                                                                    "isDeprecated": false,
+                                                                    "name": "NAME"
+                                                                }
+                                                            ],
+                                                            "fields": null,
+                                                            "inputFields": null,
+                                                            "interfaces": null,
+                                                            "kind": "ENUM",
+                                                            "name": "ObjectRefBy",
+                                                            "possibleTypes": null
+                                                        },
+                                                        "indexType": "enum",
+                                                        "kind": [
+                                                            "NON_NULL",
+                                                            "ENUM"
+                                                        ],
+                                                        "name": "ObjectRefBy",
+                                                        "non_null": false
+                                                    },
+                                                    "varName": "by"
+                                                },
+                                                "input": {
+                                                    "defaultValue": null,
+                                                    "description": null,
+                                                    "id_str": "deletePriority___input___priority___input",
+                                                    "name": "input",
+                                                    "path": "deletePriority.input.priority.input",
+                                                    "requestStr": "$input:String! ",
+                                                    "required": true,
+                                                    "responseStr": "input:$input ",
+                                                    "type": {
+                                                        "kind": [
+                                                            "NON_NULL",
+                                                            "SCALAR"
+                                                        ],
+                                                        "name": "String",
+                                                        "non_null": false
+                                                    },
+                                                    "varName": "input"
+                                                }
+                                            },
+                                            "interfaces": null,
+                                            "kind": "INPUT_OBJECT",
+                                            "name": "BandwidthManagementRefInput",
+                                            "possibleTypes": null
+                                        },
+                                        "indexType": "input_object",
+                                        "kind": [
+                                            "NON_NULL",
+                                            "LIST",
+                                            "NON_NULL",
+                                            "INPUT_OBJECT"
+                                        ],
+                                        "name": "BandwidthManagementRefInput",
+                                        "non_null": false
+                                    },
+                                    "varName": "bandwidthManagementRefInput"
+                                }
+                            },
+                            "interfaces": null,
+                            "kind": "INPUT_OBJECT",
+                            "name": "NetworkConfigBandwidthManagementDeletePriorityInput",
+                            "possibleTypes": null
+                        },
+                        "indexType": "input_object",
+                        "kind": [
+                            "NON_NULL",
+                            "INPUT_OBJECT"
+                        ],
+                        "name": "NetworkConfigBandwidthManagementDeletePriorityInput",
+                        "non_null": false
+                    },
+                    "varName": "networkConfigBandwidthManagementDeletePriorityInput"
+                }
+            },
+            "deprecationReason": null,
+            "description": "Delete unused account priorities. Returns their previous values in request order.",
+            "isDeprecated": false,
+            "name": "deletePriority",
+            "type": {
+                "kind": "OBJECT",
+                "name": "NetworkConfigBandwidthManagementDeletePriorityPayload",
+                "ofType": null
+            }
+        }
+    },
+    "deprecationReason": null,
+    "description": "All network-configuration write operations for an account.",
+    "fieldTypes": {},
+    "isDeprecated": false,
+    "name": "networkConfig",
+    "operationArgs": {
+        "accountId": {
+            "defaultValue": null,
+            "description": "ID of the account whose network configuration is modified.",
+            "id_str": "accountId",
+            "name": "accountId",
+            "path": "accountId",
+            "requestStr": "$accountId:ID! ",
+            "required": true,
+            "responseStr": "accountId:$accountId ",
+            "type": {
+                "kind": [
+                    "NON_NULL",
+                    "SCALAR"
+                ],
+                "name": "ID",
+                "non_null": false
+            },
+            "varName": "accountId"
+        },
+        "networkConfigBandwidthManagementDeletePriorityInput": {
+            "defaultValue": null,
+            "description": null,
+            "id_str": "deletePriority___input",
+            "name": "input",
+            "path": "deletePriority.input",
+            "requestStr": "$networkConfigBandwidthManagementDeletePriorityInput:NetworkConfigBandwidthManagementDeletePriorityInput! ",
+            "required": true,
+            "responseStr": "input:$networkConfigBandwidthManagementDeletePriorityInput ",
+            "type": {
+                "definition": {
+                    "description": "Priorities to delete. The list must not be empty.",
+                    "enumValues": null,
+                    "fields": null,
+                    "inputFields": {
+                        "priority": {
+                            "defaultValue": null,
+                            "description": "Priorities to delete, by ID or numeric name. Each priority may appear once.",
+                            "id_str": "deletePriority___input___priority",
+                            "name": "priority",
+                            "path": "deletePriority.input.priority",
+                            "requestStr": "$bandwidthManagementRefInput:[BandwidthManagementRefInput!]! ",
+                            "required": true,
+                            "responseStr": "priority:$bandwidthManagementRefInput ",
+                            "type": {
+                                "definition": {
+                                    "description": null,
+                                    "enumValues": null,
+                                    "fields": null,
+                                    "inputFields": {
+                                        "by": {
+                                            "defaultValue": "ID",
+                                            "description": null,
+                                            "id_str": "deletePriority___input___priority___by",
+                                            "name": "by",
+                                            "path": "deletePriority.input.priority.by",
+                                            "requestStr": "$by:ObjectRefBy! ",
+                                            "required": true,
+                                            "responseStr": "by:$by ",
+                                            "type": {
+                                                "definition": {
+                                                    "description": "Specifies whether an object is identified by its ID or name.",
+                                                    "enumValues": [
+                                                        {
+                                                            "deprecationReason": null,
+                                                            "description": null,
+                                                            "isDeprecated": false,
+                                                            "name": "ID"
+                                                        },
+                                                        {
+                                                            "deprecationReason": null,
+                                                            "description": null,
+                                                            "isDeprecated": false,
+                                                            "name": "NAME"
+                                                        }
+                                                    ],
+                                                    "fields": null,
+                                                    "inputFields": null,
+                                                    "interfaces": null,
+                                                    "kind": "ENUM",
+                                                    "name": "ObjectRefBy",
+                                                    "possibleTypes": null
+                                                },
+                                                "indexType": "enum",
+                                                "kind": [
+                                                    "NON_NULL",
+                                                    "ENUM"
+                                                ],
+                                                "name": "ObjectRefBy",
+                                                "non_null": false
+                                            },
+                                            "varName": "by"
+                                        },
+                                        "input": {
+                                            "defaultValue": null,
+                                            "description": null,
+                                            "id_str": "deletePriority___input___priority___input",
+                                            "name": "input",
+                                            "path": "deletePriority.input.priority.input",
+                                            "requestStr": "$input:String! ",
+                                            "required": true,
+                                            "responseStr": "input:$input ",
+                                            "type": {
+                                                "kind": [
+                                                    "NON_NULL",
+                                                    "SCALAR"
+                                                ],
+                                                "name": "String",
+                                                "non_null": false
+                                            },
+                                            "varName": "input"
+                                        }
+                                    },
+                                    "interfaces": null,
+                                    "kind": "INPUT_OBJECT",
+                                    "name": "BandwidthManagementRefInput",
+                                    "possibleTypes": null
+                                },
+                                "indexType": "input_object",
+                                "kind": [
+                                    "NON_NULL",
+                                    "LIST",
+                                    "NON_NULL",
+                                    "INPUT_OBJECT"
+                                ],
+                                "name": "BandwidthManagementRefInput",
+                                "non_null": false
+                            },
+                            "varName": "bandwidthManagementRefInput"
+                        }
+                    },
+                    "interfaces": null,
+                    "kind": "INPUT_OBJECT",
+                    "name": "NetworkConfigBandwidthManagementDeletePriorityInput",
+                    "possibleTypes": null
+                },
+                "indexType": "input_object",
+                "kind": [
+                    "NON_NULL",
+                    "INPUT_OBJECT"
+                ],
+                "name": "NetworkConfigBandwidthManagementDeletePriorityInput",
+                "non_null": false
+            },
+            "varName": "networkConfigBandwidthManagementDeletePriorityInput"
+        }
+    },
+    "path": "mutation.networkConfig.bandwidthManagement.deletePriority",
+    "type": {
+        "definition": {
+            "description": "Network-configuration write operations.",
+            "enumValues": null,
+            "fields": {
+                "bandwidthManagement": {
+                    "args": {},
+                    "deprecationReason": null,
+                    "description": "Bandwidth Management write operations.",
+                    "id_str": "bandwidthManagement",
+                    "isDeprecated": false,
+                    "name": "bandwidthManagement",
+                    "path": "bandwidthManagement",
+                    "requestStr": "$networkConfigBandwidthManagementMutations:NetworkConfigBandwidthManagementMutations! ",
+                    "required": true,
+                    "responseStr": "bandwidthManagement:$networkConfigBandwidthManagementMutations ",
+                    "type": {
+                        "definition": {
+                            "description": "Bandwidth Management write operations. Each batch succeeds or fails together.",
+                            "enumValues": null,
+                            "fields": {
+                                "deletePriority": {
+                                    "args": {
+                                        "deletePriority___input": {
+                                            "defaultValue": null,
+                                            "description": null,
+                                            "id_str": "deletePriority___input",
+                                            "name": "input",
+                                            "path": "deletePriority.input",
+                                            "requestStr": "$networkConfigBandwidthManagementDeletePriorityInput:NetworkConfigBandwidthManagementDeletePriorityInput! ",
+                                            "required": true,
+                                            "responseStr": "input:$networkConfigBandwidthManagementDeletePriorityInput ",
+                                            "type": {
+                                                "definition": {
+                                                    "description": "Priorities to delete. The list must not be empty.",
+                                                    "enumValues": null,
+                                                    "fields": null,
+                                                    "inputFields": {
+                                                        "priority": {
+                                                            "defaultValue": null,
+                                                            "description": "Priorities to delete, by ID or numeric name. Each priority may appear once.",
+                                                            "id_str": "deletePriority___input___priority",
+                                                            "name": "priority",
+                                                            "path": "deletePriority.input.priority",
+                                                            "requestStr": "$bandwidthManagementRefInput:[BandwidthManagementRefInput!]! ",
+                                                            "required": true,
+                                                            "responseStr": "priority:$bandwidthManagementRefInput ",
+                                                            "type": {
+                                                                "definition": {
+                                                                    "description": null,
+                                                                    "enumValues": null,
+                                                                    "fields": null,
+                                                                    "inputFields": {
+                                                                        "by": {
+                                                                            "defaultValue": "ID",
+                                                                            "description": null,
+                                                                            "id_str": "deletePriority___input___priority___by",
+                                                                            "name": "by",
+                                                                            "path": "deletePriority.input.priority.by",
+                                                                            "requestStr": "$by:ObjectRefBy! ",
+                                                                            "required": true,
+                                                                            "responseStr": "by:$by ",
+                                                                            "type": {
+                                                                                "definition": {
+                                                                                    "description": "Specifies whether an object is identified by its ID or name.",
+                                                                                    "enumValues": [
+                                                                                        {
+                                                                                            "deprecationReason": null,
+                                                                                            "description": null,
+                                                                                            "isDeprecated": false,
+                                                                                            "name": "ID"
+                                                                                        },
+                                                                                        {
+                                                                                            "deprecationReason": null,
+                                                                                            "description": null,
+                                                                                            "isDeprecated": false,
+                                                                                            "name": "NAME"
+                                                                                        }
+                                                                                    ],
+                                                                                    "fields": null,
+                                                                                    "inputFields": null,
+                                                                                    "interfaces": null,
+                                                                                    "kind": "ENUM",
+                                                                                    "name": "ObjectRefBy",
+                                                                                    "possibleTypes": null
+                                                                                },
+                                                                                "indexType": "enum",
+                                                                                "kind": [
+                                                                                    "NON_NULL",
+                                                                                    "ENUM"
+                                                                                ],
+                                                                                "name": "ObjectRefBy",
+                                                                                "non_null": false
+                                                                            },
+                                                                            "varName": "by"
+                                                                        },
+                                                                        "input": {
+                                                                            "defaultValue": null,
+                                                                            "description": null,
+                                                                            "id_str": "deletePriority___input___priority___input",
+                                                                            "name": "input",
+                                                                            "path": "deletePriority.input.priority.input",
+                                                                            "requestStr": "$input:String! ",
+                                                                            "required": true,
+                                                                            "responseStr": "input:$input ",
+                                                                            "type": {
+                                                                                "kind": [
+                                                                                    "NON_NULL",
+                                                                                    "SCALAR"
+                                                                                ],
+                                                                                "name": "String",
+                                                                                "non_null": false
+                                                                            },
+                                                                            "varName": "input"
+                                                                        }
+                                                                    },
+                                                                    "interfaces": null,
+                                                                    "kind": "INPUT_OBJECT",
+                                                                    "name": "BandwidthManagementRefInput",
+                                                                    "possibleTypes": null
+                                                                },
+                                                                "indexType": "input_object",
+                                                                "kind": [
+                                                                    "NON_NULL",
+                                                                    "LIST",
+                                                                    "NON_NULL",
+                                                                    "INPUT_OBJECT"
+                                                                ],
+                                                                "name": "BandwidthManagementRefInput",
+                                                                "non_null": false
+                                                            },
+                                                            "varName": "bandwidthManagementRefInput"
+                                                        }
+                                                    },
+                                                    "interfaces": null,
+                                                    "kind": "INPUT_OBJECT",
+                                                    "name": "NetworkConfigBandwidthManagementDeletePriorityInput",
+                                                    "possibleTypes": null
+                                                },
+                                                "indexType": "input_object",
+                                                "kind": [
+                                                    "NON_NULL",
+                                                    "INPUT_OBJECT"
+                                                ],
+                                                "name": "NetworkConfigBandwidthManagementDeletePriorityInput",
+                                                "non_null": false
+                                            },
+                                            "varName": "networkConfigBandwidthManagementDeletePriorityInput"
+                                        }
+                                    },
+                                    "deprecationReason": null,
+                                    "description": "Delete unused account priorities. Returns their previous values in request order.",
+                                    "id_str": "bandwidthManagement___deletePriority",
+                                    "isDeprecated": false,
+                                    "name": "deletePriority",
+                                    "path": "bandwidthManagement.deletePriority",
+                                    "requestStr": "$networkConfigBandwidthManagementDeletePriorityPayload:NetworkConfigBandwidthManagementDeletePriorityPayload ",
+                                    "required": false,
+                                    "responseStr": "deletePriority:$networkConfigBandwidthManagementDeletePriorityPayload ",
+                                    "type": {
+                                        "definition": {
+                                            "description": "The result of deleting account priorities.",
+                                            "enumValues": null,
+                                            "fields": {
+                                                "priority": {
+                                                    "args": {},
+                                                    "deprecationReason": null,
+                                                    "description": "Deleted priorities, in request order.",
+                                                    "id_str": "bandwidthManagement___deletePriority___priority",
+                                                    "isDeprecated": false,
+                                                    "name": "priority",
+                                                    "path": "bandwidthManagement.deletePriority.priority",
+                                                    "requestStr": "$networkConfigBandwidthManagementPriority:[NetworkConfigBandwidthManagementPriority!]! ",
+                                                    "required": true,
+                                                    "responseStr": "priority:$networkConfigBandwidthManagementPriority ",
+                                                    "type": {
+                                                        "definition": {
+                                                            "description": "An account bandwidth priority.",
+                                                            "enumValues": null,
+                                                            "fields": {
+                                                                "classOfTraffic": {
+                                                                    "args": {},
+                                                                    "deprecationReason": null,
+                                                                    "description": "Class-of-traffic label.",
+                                                                    "id_str": "bandwidthManagement___deletePriority___priority___classOfTraffic",
+                                                                    "isDeprecated": false,
+                                                                    "name": "classOfTraffic",
+                                                                    "path": "bandwidthManagement.deletePriority.priority.classOfTraffic",
+                                                                    "requestStr": "$classOfTraffic:String ",
+                                                                    "required": false,
+                                                                    "responseStr": "classOfTraffic:$classOfTraffic ",
+                                                                    "type": {
+                                                                        "kind": [
+                                                                            "SCALAR"
+                                                                        ],
+                                                                        "name": "String",
+                                                                        "non_null": false
+                                                                    },
+                                                                    "varName": "classOfTraffic"
+                                                                },
+                                                                "download": {
+                                                                    "args": {},
+                                                                    "deprecationReason": null,
+                                                                    "description": "Download bandwidth limit.",
+                                                                    "id_str": "bandwidthManagement___deletePriority___priority___download",
+                                                                    "isDeprecated": false,
+                                                                    "name": "download",
+                                                                    "path": "bandwidthManagement.deletePriority.priority.download",
+                                                                    "requestStr": "$networkConfigBandwidthManagementLimit:NetworkConfigBandwidthManagementLimit! ",
+                                                                    "required": true,
+                                                                    "responseStr": "download:$networkConfigBandwidthManagementLimit ",
+                                                                    "type": {
+                                                                        "definition": {
+                                                                            "description": "A bandwidth limit and its units.",
+                                                                            "enumValues": null,
+                                                                            "fields": {
+                                                                                "scale": {
+                                                                                    "args": {},
+                                                                                    "deprecationReason": null,
+                                                                                    "description": "Bandwidth units.",
+                                                                                    "id_str": "bandwidthManagement___deletePriority___priority___download___scale",
+                                                                                    "isDeprecated": false,
+                                                                                    "name": "scale",
+                                                                                    "path": "bandwidthManagement.deletePriority.priority.download.scale",
+                                                                                    "requestStr": "$scale:NetworkConfigBandwidthManagementScale! ",
+                                                                                    "required": true,
+                                                                                    "responseStr": "scale:$scale ",
+                                                                                    "type": {
+                                                                                        "definition": {
+                                                                                            "description": "Bandwidth value units.",
+                                                                                            "enumValues": [
+                                                                                                {
+                                                                                                    "deprecationReason": null,
+                                                                                                    "description": "Whole Mbps, from 1 through 2147483647.",
+                                                                                                    "isDeprecated": false,
+                                                                                                    "name": "ABSOLUTE"
+                                                                                                },
+                                                                                                {
+                                                                                                    "deprecationReason": null,
+                                                                                                    "description": "Whole percentage, from 1 through 100.",
+                                                                                                    "isDeprecated": false,
+                                                                                                    "name": "RELATIVE"
+                                                                                                }
+                                                                                            ],
+                                                                                            "fields": null,
+                                                                                            "inputFields": null,
+                                                                                            "interfaces": null,
+                                                                                            "kind": "ENUM",
+                                                                                            "name": "NetworkConfigBandwidthManagementScale",
+                                                                                            "possibleTypes": null
+                                                                                        },
+                                                                                        "indexType": "enum",
+                                                                                        "kind": [
+                                                                                            "NON_NULL",
+                                                                                            "ENUM"
+                                                                                        ],
+                                                                                        "name": "NetworkConfigBandwidthManagementScale",
+                                                                                        "non_null": false
+                                                                                    },
+                                                                                    "varName": "scale"
+                                                                                },
+                                                                                "value": {
+                                                                                    "args": {},
+                                                                                    "deprecationReason": null,
+                                                                                    "description": "Whole Mbps or percentage, according to scale.",
+                                                                                    "id_str": "bandwidthManagement___deletePriority___priority___download___value",
+                                                                                    "isDeprecated": false,
+                                                                                    "name": "value",
+                                                                                    "path": "bandwidthManagement.deletePriority.priority.download.value",
+                                                                                    "requestStr": "$value:Int! ",
+                                                                                    "required": true,
+                                                                                    "responseStr": "value:$value ",
+                                                                                    "type": {
+                                                                                        "kind": [
+                                                                                            "NON_NULL",
+                                                                                            "SCALAR"
+                                                                                        ],
+                                                                                        "name": "Int",
+                                                                                        "non_null": false
+                                                                                    },
+                                                                                    "varName": "value"
+                                                                                }
+                                                                            },
+                                                                            "inputFields": null,
+                                                                            "interfaces": {},
+                                                                            "kind": "OBJECT",
+                                                                            "name": "NetworkConfigBandwidthManagementLimit",
+                                                                            "possibleTypes": null
+                                                                        },
+                                                                        "indexType": "object",
+                                                                        "kind": [
+                                                                            "NON_NULL",
+                                                                            "OBJECT"
+                                                                        ],
+                                                                        "name": "NetworkConfigBandwidthManagementLimit",
+                                                                        "non_null": false
+                                                                    },
+                                                                    "varName": "networkConfigBandwidthManagementLimit"
+                                                                },
+                                                                "dscpRemarking": {
+                                                                    "args": {},
+                                                                    "deprecationReason": null,
+                                                                    "description": "DSCP codepoint, or null when remarking is disabled. Includes CS0 (0).",
+                                                                    "id_str": "bandwidthManagement___deletePriority___priority___dscpRemarking",
+                                                                    "isDeprecated": false,
+                                                                    "name": "dscpRemarking",
+                                                                    "path": "bandwidthManagement.deletePriority.priority.dscpRemarking",
+                                                                    "requestStr": "$dscpRemarking:Int ",
+                                                                    "required": false,
+                                                                    "responseStr": "dscpRemarking:$dscpRemarking ",
+                                                                    "type": {
+                                                                        "kind": [
+                                                                            "SCALAR"
+                                                                        ],
+                                                                        "name": "Int",
+                                                                        "non_null": false
+                                                                    },
+                                                                    "varName": "dscpRemarking"
+                                                                },
+                                                                "dscpRemarkingOuterHeader": {
+                                                                    "args": {},
+                                                                    "deprecationReason": null,
+                                                                    "description": "Whether to also remark the outer IP header. Defaults to false. Retained while DSCP remarking is disabled.",
+                                                                    "id_str": "bandwidthManagement___deletePriority___priority___dscpRemarkingOuterHeader",
+                                                                    "isDeprecated": false,
+                                                                    "name": "dscpRemarkingOuterHeader",
+                                                                    "path": "bandwidthManagement.deletePriority.priority.dscpRemarkingOuterHeader",
+                                                                    "requestStr": "$dscpRemarkingOuterHeader:Boolean! ",
+                                                                    "required": true,
+                                                                    "responseStr": "dscpRemarkingOuterHeader:$dscpRemarkingOuterHeader ",
+                                                                    "type": {
+                                                                        "kind": [
+                                                                            "NON_NULL",
+                                                                            "SCALAR"
+                                                                        ],
+                                                                        "name": "Boolean",
+                                                                        "non_null": false
+                                                                    },
+                                                                    "varName": "dscpRemarkingOuterHeader"
+                                                                },
+                                                                "id": {
+                                                                    "args": {},
+                                                                    "deprecationReason": null,
+                                                                    "description": "Priority ID.",
+                                                                    "id_str": "bandwidthManagement___deletePriority___priority___id",
+                                                                    "isDeprecated": false,
+                                                                    "name": "id",
+                                                                    "path": "bandwidthManagement.deletePriority.priority.id",
+                                                                    "requestStr": "$id:ID! ",
+                                                                    "required": true,
+                                                                    "responseStr": "id:$id ",
+                                                                    "type": {
+                                                                        "kind": [
+                                                                            "NON_NULL",
+                                                                            "SCALAR"
+                                                                        ],
+                                                                        "name": "ID",
+                                                                        "non_null": false
+                                                                    },
+                                                                    "varName": "id"
+                                                                },
+                                                                "limitType": {
+                                                                    "args": {},
+                                                                    "deprecationReason": null,
+                                                                    "description": "When limits apply.",
+                                                                    "id_str": "bandwidthManagement___deletePriority___priority___limitType",
+                                                                    "isDeprecated": false,
+                                                                    "name": "limitType",
+                                                                    "path": "bandwidthManagement.deletePriority.priority.limitType",
+                                                                    "requestStr": "$limitType:NetworkConfigBandwidthManagementLimitType! ",
+                                                                    "required": true,
+                                                                    "responseStr": "limitType:$limitType ",
+                                                                    "type": {
+                                                                        "definition": {
+                                                                            "description": "When bandwidth limits apply.",
+                                                                            "enumValues": [
+                                                                                {
+                                                                                    "deprecationReason": null,
+                                                                                    "description": "No bandwidth limit. Upload and download values are retained.",
+                                                                                    "isDeprecated": false,
+                                                                                    "name": "NO_LIMIT"
+                                                                                },
+                                                                                {
+                                                                                    "deprecationReason": null,
+                                                                                    "description": "Always apply the bandwidth limit.",
+                                                                                    "isDeprecated": false,
+                                                                                    "name": "ALWAYS_LIMIT"
+                                                                                },
+                                                                                {
+                                                                                    "deprecationReason": null,
+                                                                                    "description": "Apply the bandwidth limit during congestion.",
+                                                                                    "isDeprecated": false,
+                                                                                    "name": "LIMIT_WHEN_CONGESTED"
+                                                                                }
+                                                                            ],
+                                                                            "fields": null,
+                                                                            "inputFields": null,
+                                                                            "interfaces": null,
+                                                                            "kind": "ENUM",
+                                                                            "name": "NetworkConfigBandwidthManagementLimitType",
+                                                                            "possibleTypes": null
+                                                                        },
+                                                                        "indexType": "enum",
+                                                                        "kind": [
+                                                                            "NON_NULL",
+                                                                            "ENUM"
+                                                                        ],
+                                                                        "name": "NetworkConfigBandwidthManagementLimitType",
+                                                                        "non_null": false
+                                                                    },
+                                                                    "varName": "limitType"
+                                                                },
+                                                                "priority": {
+                                                                    "args": {},
+                                                                    "deprecationReason": null,
+                                                                    "description": "Priority number, 2\u2013254. Priority 255 is the read-only default.",
+                                                                    "id_str": "bandwidthManagement___deletePriority___priority___priority",
+                                                                    "isDeprecated": false,
+                                                                    "name": "priority",
+                                                                    "path": "bandwidthManagement.deletePriority.priority.priority",
+                                                                    "requestStr": "$priority:Int! ",
+                                                                    "required": true,
+                                                                    "responseStr": "priority:$priority ",
+                                                                    "type": {
+                                                                        "kind": [
+                                                                            "NON_NULL",
+                                                                            "SCALAR"
+                                                                        ],
+                                                                        "name": "Int",
+                                                                        "non_null": false
+                                                                    },
+                                                                    "varName": "priority"
+                                                                },
+                                                                "readOnly": {
+                                                                    "args": {},
+                                                                    "deprecationReason": null,
+                                                                    "description": "Whether this is the read-only default priority.",
+                                                                    "id_str": "bandwidthManagement___deletePriority___priority___readOnly",
+                                                                    "isDeprecated": false,
+                                                                    "name": "readOnly",
+                                                                    "path": "bandwidthManagement.deletePriority.priority.readOnly",
+                                                                    "requestStr": "$readOnly:Boolean! ",
+                                                                    "required": true,
+                                                                    "responseStr": "readOnly:$readOnly ",
+                                                                    "type": {
+                                                                        "kind": [
+                                                                            "NON_NULL",
+                                                                            "SCALAR"
+                                                                        ],
+                                                                        "name": "Boolean",
+                                                                        "non_null": false
+                                                                    },
+                                                                    "varName": "readOnly"
+                                                                },
+                                                                "upload": {
+                                                                    "args": {},
+                                                                    "deprecationReason": null,
+                                                                    "description": "Upload bandwidth limit.",
+                                                                    "id_str": "bandwidthManagement___deletePriority___priority___upload",
+                                                                    "isDeprecated": false,
+                                                                    "name": "upload",
+                                                                    "path": "bandwidthManagement.deletePriority.priority.upload",
+                                                                    "requestStr": "$networkConfigBandwidthManagementLimit:NetworkConfigBandwidthManagementLimit! ",
+                                                                    "required": true,
+                                                                    "responseStr": "upload:$networkConfigBandwidthManagementLimit ",
+                                                                    "type": {
+                                                                        "definition": {
+                                                                            "description": "A bandwidth limit and its units.",
+                                                                            "enumValues": null,
+                                                                            "fields": {
+                                                                                "scale": {
+                                                                                    "args": {},
+                                                                                    "deprecationReason": null,
+                                                                                    "description": "Bandwidth units.",
+                                                                                    "id_str": "bandwidthManagement___deletePriority___priority___upload___scale",
+                                                                                    "isDeprecated": false,
+                                                                                    "name": "scale",
+                                                                                    "path": "bandwidthManagement.deletePriority.priority.upload.scale",
+                                                                                    "requestStr": "$scale:NetworkConfigBandwidthManagementScale! ",
+                                                                                    "required": true,
+                                                                                    "responseStr": "scale:$scale ",
+                                                                                    "type": {
+                                                                                        "definition": {
+                                                                                            "description": "Bandwidth value units.",
+                                                                                            "enumValues": [
+                                                                                                {
+                                                                                                    "deprecationReason": null,
+                                                                                                    "description": "Whole Mbps, from 1 through 2147483647.",
+                                                                                                    "isDeprecated": false,
+                                                                                                    "name": "ABSOLUTE"
+                                                                                                },
+                                                                                                {
+                                                                                                    "deprecationReason": null,
+                                                                                                    "description": "Whole percentage, from 1 through 100.",
+                                                                                                    "isDeprecated": false,
+                                                                                                    "name": "RELATIVE"
+                                                                                                }
+                                                                                            ],
+                                                                                            "fields": null,
+                                                                                            "inputFields": null,
+                                                                                            "interfaces": null,
+                                                                                            "kind": "ENUM",
+                                                                                            "name": "NetworkConfigBandwidthManagementScale",
+                                                                                            "possibleTypes": null
+                                                                                        },
+                                                                                        "indexType": "enum",
+                                                                                        "kind": [
+                                                                                            "NON_NULL",
+                                                                                            "ENUM"
+                                                                                        ],
+                                                                                        "name": "NetworkConfigBandwidthManagementScale",
+                                                                                        "non_null": false
+                                                                                    },
+                                                                                    "varName": "scale"
+                                                                                },
+                                                                                "value": {
+                                                                                    "args": {},
+                                                                                    "deprecationReason": null,
+                                                                                    "description": "Whole Mbps or percentage, according to scale.",
+                                                                                    "id_str": "bandwidthManagement___deletePriority___priority___upload___value",
+                                                                                    "isDeprecated": false,
+                                                                                    "name": "value",
+                                                                                    "path": "bandwidthManagement.deletePriority.priority.upload.value",
+                                                                                    "requestStr": "$value:Int! ",
+                                                                                    "required": true,
+                                                                                    "responseStr": "value:$value ",
+                                                                                    "type": {
+                                                                                        "kind": [
+                                                                                            "NON_NULL",
+                                                                                            "SCALAR"
+                                                                                        ],
+                                                                                        "name": "Int",
+                                                                                        "non_null": false
+                                                                                    },
+                                                                                    "varName": "value"
+                                                                                }
+                                                                            },
+                                                                            "inputFields": null,
+                                                                            "interfaces": {},
+                                                                            "kind": "OBJECT",
+                                                                            "name": "NetworkConfigBandwidthManagementLimit",
+                                                                            "possibleTypes": null
+                                                                        },
+                                                                        "indexType": "object",
+                                                                        "kind": [
+                                                                            "NON_NULL",
+                                                                            "OBJECT"
+                                                                        ],
+                                                                        "name": "NetworkConfigBandwidthManagementLimit",
+                                                                        "non_null": false
+                                                                    },
+                                                                    "varName": "networkConfigBandwidthManagementLimit"
+                                                                }
+                                                            },
+                                                            "inputFields": null,
+                                                            "interfaces": {},
+                                                            "kind": "OBJECT",
+                                                            "name": "NetworkConfigBandwidthManagementPriority",
+                                                            "possibleTypes": null
+                                                        },
+                                                        "indexType": "object",
+                                                        "kind": [
+                                                            "NON_NULL",
+                                                            "LIST",
+                                                            "NON_NULL",
+                                                            "OBJECT"
+                                                        ],
+                                                        "name": "NetworkConfigBandwidthManagementPriority",
+                                                        "non_null": false
+                                                    },
+                                                    "varName": "networkConfigBandwidthManagementPriority"
+                                                }
+                                            },
+                                            "inputFields": null,
+                                            "interfaces": {},
+                                            "kind": "OBJECT",
+                                            "name": "NetworkConfigBandwidthManagementDeletePriorityPayload",
+                                            "possibleTypes": null
+                                        },
+                                        "indexType": "object",
+                                        "kind": [
+                                            "OBJECT"
+                                        ],
+                                        "name": "NetworkConfigBandwidthManagementDeletePriorityPayload",
+                                        "non_null": false
+                                    },
+                                    "varName": "networkConfigBandwidthManagementDeletePriorityPayload"
+                                }
+                            },
+                            "inputFields": null,
+                            "interfaces": {},
+                            "kind": "OBJECT",
+                            "name": "NetworkConfigBandwidthManagementMutations",
+                            "possibleTypes": null
+                        },
+                        "indexType": "object",
+                        "kind": [
+                            "NON_NULL",
+                            "OBJECT"
+                        ],
+                        "name": "NetworkConfigBandwidthManagementMutations",
+                        "non_null": false
+                    },
+                    "varName": "networkConfigBandwidthManagementMutations"
+                }
+            },
+            "inputFields": null,
+            "interfaces": [],
+            "kind": "OBJECT",
+            "name": "NetworkConfigMutations",
+            "possibleTypes": null
+        },
+        "indexType": "object",
+        "kind": [
+            "OBJECT"
+        ],
+        "name": "NetworkConfigMutations",
+        "non_null": false
+    },
+    "variablesPayload": {
+        "networkConfigBandwidthManagementDeletePriorityInput": {
+            "priority": [
+                {
+                    "by": "ID",
+                    "input": "string"
+                }
+            ]
+        }
+    }
+}

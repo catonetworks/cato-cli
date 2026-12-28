@@ -1,0 +1,2000 @@
+{
+    "args": {
+        "accountId": {
+            "defaultValue": null,
+            "description": null,
+            "id_str": "accountId",
+            "name": "accountId",
+            "path": "accountId",
+            "requestStr": "$accountId:ID! ",
+            "required": true,
+            "responseStr": "accountId:$accountId ",
+            "type": {
+                "kind": [
+                    "NON_NULL",
+                    "SCALAR"
+                ],
+                "name": "ID",
+                "non_null": false
+            },
+            "varName": "accountId"
+        }
+    },
+    "childOperations": {
+        "updateLocalPortForwardingRule": {
+            "args": {
+                "updateLocalPortForwardingRule___input": {
+                    "defaultValue": null,
+                    "description": null,
+                    "id_str": "updateLocalPortForwardingRule___input",
+                    "name": "input",
+                    "path": "updateLocalPortForwardingRule.input",
+                    "requestStr": "$siteUpdateLocalPortForwardingRuleInput:SiteUpdateLocalPortForwardingRuleInput! ",
+                    "required": true,
+                    "responseStr": "input:$siteUpdateLocalPortForwardingRuleInput ",
+                    "type": {
+                        "definition": {
+                            "description": "Updates existing Local Port Forwarding rules on one site.",
+                            "enumValues": null,
+                            "fields": null,
+                            "inputFields": {
+                                "localPortForwardingRule": {
+                                    "defaultValue": null,
+                                    "description": "Non-empty list of updates with distinct rule IDs.",
+                                    "id_str": "updateLocalPortForwardingRule___input___localPortForwardingRule",
+                                    "name": "localPortForwardingRule",
+                                    "path": "updateLocalPortForwardingRule.input.localPortForwardingRule",
+                                    "requestStr": "$siteLocalPortForwardingRuleUpdateInput:[SiteLocalPortForwardingRuleUpdateInput!]! ",
+                                    "required": true,
+                                    "responseStr": "localPortForwardingRule:$siteLocalPortForwardingRuleUpdateInput ",
+                                    "type": {
+                                        "definition": {
+                                            "description": "Changes to one rule. The API reads the existing rule before it submits the edit.\nOmitted or null fields use the values from that read.",
+                                            "enumValues": null,
+                                            "fields": null,
+                                            "inputFields": {
+                                                "allowedRemoteSource": {
+                                                    "defaultValue": null,
+                                                    "description": "Replacement allowed remote sources. An empty list clears the source restriction.",
+                                                    "id_str": "updateLocalPortForwardingRule___input___localPortForwardingRule___allowedRemoteSource",
+                                                    "name": "allowedRemoteSource",
+                                                    "path": "updateLocalPortForwardingRule.input.localPortForwardingRule.allowedRemoteSource",
+                                                    "requestStr": "$siteLocalPortForwardingSourceInput:[SiteLocalPortForwardingSourceInput!] ",
+                                                    "required": false,
+                                                    "responseStr": "allowedRemoteSource:$siteLocalPortForwardingSourceInput ",
+                                                    "type": {
+                                                        "definition": {
+                                                            "description": "An allowed remote source. Supply exactly one of ip, subnet, or ipRange.",
+                                                            "enumValues": null,
+                                                            "fields": null,
+                                                            "inputFields": {
+                                                                "ip": {
+                                                                    "defaultValue": null,
+                                                                    "description": "A single IPv4 address.",
+                                                                    "id_str": "updateLocalPortForwardingRule___input___localPortForwardingRule___allowedRemoteSource___ip",
+                                                                    "name": "ip",
+                                                                    "path": "updateLocalPortForwardingRule.input.localPortForwardingRule.allowedRemoteSource.ip",
+                                                                    "requestStr": "$ip:IPAddress ",
+                                                                    "required": false,
+                                                                    "responseStr": "ip:$ip ",
+                                                                    "type": {
+                                                                        "kind": [
+                                                                            "SCALAR"
+                                                                        ],
+                                                                        "name": "IPAddress",
+                                                                        "non_null": false
+                                                                    },
+                                                                    "varName": "ip"
+                                                                },
+                                                                "ipRange": {
+                                                                    "defaultValue": null,
+                                                                    "description": "An inclusive range of IPv4 addresses.",
+                                                                    "id_str": "updateLocalPortForwardingRule___input___localPortForwardingRule___allowedRemoteSource___ipRange",
+                                                                    "name": "ipRange",
+                                                                    "path": "updateLocalPortForwardingRule.input.localPortForwardingRule.allowedRemoteSource.ipRange",
+                                                                    "requestStr": "$ipAddressRangeInput:IpAddressRangeInput ",
+                                                                    "required": false,
+                                                                    "responseStr": "ipRange:$ipAddressRangeInput ",
+                                                                    "type": {
+                                                                        "definition": {
+                                                                            "description": "Inclusive range of IPs",
+                                                                            "enumValues": null,
+                                                                            "fields": null,
+                                                                            "inputFields": {
+                                                                                "from": {
+                                                                                    "defaultValue": null,
+                                                                                    "description": "First IP address included in the range.",
+                                                                                    "id_str": "updateLocalPortForwardingRule___input___localPortForwardingRule___allowedRemoteSource___ipRange___from",
+                                                                                    "name": "from",
+                                                                                    "path": "updateLocalPortForwardingRule.input.localPortForwardingRule.allowedRemoteSource.ipRange.from",
+                                                                                    "requestStr": "$from:IPAddress! ",
+                                                                                    "required": true,
+                                                                                    "responseStr": "from:$from ",
+                                                                                    "type": {
+                                                                                        "kind": [
+                                                                                            "NON_NULL",
+                                                                                            "SCALAR"
+                                                                                        ],
+                                                                                        "name": "IPAddress",
+                                                                                        "non_null": false
+                                                                                    },
+                                                                                    "varName": "from"
+                                                                                },
+                                                                                "to": {
+                                                                                    "defaultValue": null,
+                                                                                    "description": "Last IP address included in the range.",
+                                                                                    "id_str": "updateLocalPortForwardingRule___input___localPortForwardingRule___allowedRemoteSource___ipRange___to",
+                                                                                    "name": "to",
+                                                                                    "path": "updateLocalPortForwardingRule.input.localPortForwardingRule.allowedRemoteSource.ipRange.to",
+                                                                                    "requestStr": "$to:IPAddress! ",
+                                                                                    "required": true,
+                                                                                    "responseStr": "to:$to ",
+                                                                                    "type": {
+                                                                                        "kind": [
+                                                                                            "NON_NULL",
+                                                                                            "SCALAR"
+                                                                                        ],
+                                                                                        "name": "IPAddress",
+                                                                                        "non_null": false
+                                                                                    },
+                                                                                    "varName": "to"
+                                                                                }
+                                                                            },
+                                                                            "interfaces": null,
+                                                                            "kind": "INPUT_OBJECT",
+                                                                            "name": "IpAddressRangeInput",
+                                                                            "possibleTypes": null
+                                                                        },
+                                                                        "indexType": "input_object",
+                                                                        "kind": [
+                                                                            "INPUT_OBJECT"
+                                                                        ],
+                                                                        "name": "IpAddressRangeInput",
+                                                                        "non_null": false
+                                                                    },
+                                                                    "varName": "ipAddressRangeInput"
+                                                                },
+                                                                "subnet": {
+                                                                    "defaultValue": null,
+                                                                    "description": "An IPv4 subnet in CIDR notation.",
+                                                                    "id_str": "updateLocalPortForwardingRule___input___localPortForwardingRule___allowedRemoteSource___subnet",
+                                                                    "name": "subnet",
+                                                                    "path": "updateLocalPortForwardingRule.input.localPortForwardingRule.allowedRemoteSource.subnet",
+                                                                    "requestStr": "$subnet:NetworkSubnet ",
+                                                                    "required": false,
+                                                                    "responseStr": "subnet:$subnet ",
+                                                                    "type": {
+                                                                        "kind": [
+                                                                            "SCALAR"
+                                                                        ],
+                                                                        "name": "NetworkSubnet",
+                                                                        "non_null": false
+                                                                    },
+                                                                    "varName": "subnet"
+                                                                }
+                                                            },
+                                                            "interfaces": null,
+                                                            "kind": "INPUT_OBJECT",
+                                                            "name": "SiteLocalPortForwardingSourceInput",
+                                                            "possibleTypes": null
+                                                        },
+                                                        "indexType": "input_object",
+                                                        "kind": [
+                                                            "LIST",
+                                                            "NON_NULL",
+                                                            "INPUT_OBJECT"
+                                                        ],
+                                                        "name": "SiteLocalPortForwardingSourceInput",
+                                                        "non_null": false
+                                                    },
+                                                    "varName": "siteLocalPortForwardingSourceInput"
+                                                },
+                                                "externalPortRange": {
+                                                    "defaultValue": null,
+                                                    "description": "External port range. It must not overlap any other rule on the site.",
+                                                    "id_str": "updateLocalPortForwardingRule___input___localPortForwardingRule___externalPortRange",
+                                                    "name": "externalPortRange",
+                                                    "path": "updateLocalPortForwardingRule.input.localPortForwardingRule.externalPortRange",
+                                                    "requestStr": "$portRangeInput:PortRangeInput ",
+                                                    "required": false,
+                                                    "responseStr": "externalPortRange:$portRangeInput ",
+                                                    "type": {
+                                                        "definition": {
+                                                            "description": "Inclusive network port range",
+                                                            "enumValues": null,
+                                                            "fields": null,
+                                                            "inputFields": {
+                                                                "from": {
+                                                                    "defaultValue": null,
+                                                                    "description": "Inclusive first port in the range.",
+                                                                    "id_str": "updateLocalPortForwardingRule___input___localPortForwardingRule___externalPortRange___from",
+                                                                    "name": "from",
+                                                                    "path": "updateLocalPortForwardingRule.input.localPortForwardingRule.externalPortRange.from",
+                                                                    "requestStr": "$from:Port! ",
+                                                                    "required": true,
+                                                                    "responseStr": "from:$from ",
+                                                                    "type": {
+                                                                        "kind": [
+                                                                            "NON_NULL",
+                                                                            "SCALAR"
+                                                                        ],
+                                                                        "name": "Port",
+                                                                        "non_null": false
+                                                                    },
+                                                                    "varName": "from"
+                                                                },
+                                                                "to": {
+                                                                    "defaultValue": null,
+                                                                    "description": "Inclusive last port in the range.",
+                                                                    "id_str": "updateLocalPortForwardingRule___input___localPortForwardingRule___externalPortRange___to",
+                                                                    "name": "to",
+                                                                    "path": "updateLocalPortForwardingRule.input.localPortForwardingRule.externalPortRange.to",
+                                                                    "requestStr": "$to:Port! ",
+                                                                    "required": true,
+                                                                    "responseStr": "to:$to ",
+                                                                    "type": {
+                                                                        "kind": [
+                                                                            "NON_NULL",
+                                                                            "SCALAR"
+                                                                        ],
+                                                                        "name": "Port",
+                                                                        "non_null": false
+                                                                    },
+                                                                    "varName": "to"
+                                                                }
+                                                            },
+                                                            "interfaces": null,
+                                                            "kind": "INPUT_OBJECT",
+                                                            "name": "PortRangeInput",
+                                                            "possibleTypes": null
+                                                        },
+                                                        "indexType": "input_object",
+                                                        "kind": [
+                                                            "INPUT_OBJECT"
+                                                        ],
+                                                        "name": "PortRangeInput",
+                                                        "non_null": false
+                                                    },
+                                                    "varName": "portRangeInput"
+                                                },
+                                                "id": {
+                                                    "defaultValue": null,
+                                                    "description": "ID of the rule to update.",
+                                                    "id_str": "updateLocalPortForwardingRule___input___localPortForwardingRule___id",
+                                                    "name": "id",
+                                                    "path": "updateLocalPortForwardingRule.input.localPortForwardingRule.id",
+                                                    "requestStr": "$id:ID! ",
+                                                    "required": true,
+                                                    "responseStr": "id:$id ",
+                                                    "type": {
+                                                        "kind": [
+                                                            "NON_NULL",
+                                                            "SCALAR"
+                                                        ],
+                                                        "name": "ID",
+                                                        "non_null": false
+                                                    },
+                                                    "varName": "id"
+                                                },
+                                                "internalIp": {
+                                                    "defaultValue": null,
+                                                    "description": "IPv4 address of the internal destination.",
+                                                    "id_str": "updateLocalPortForwardingRule___input___localPortForwardingRule___internalIp",
+                                                    "name": "internalIp",
+                                                    "path": "updateLocalPortForwardingRule.input.localPortForwardingRule.internalIp",
+                                                    "requestStr": "$internalIp:IPAddress ",
+                                                    "required": false,
+                                                    "responseStr": "internalIp:$internalIp ",
+                                                    "type": {
+                                                        "kind": [
+                                                            "SCALAR"
+                                                        ],
+                                                        "name": "IPAddress",
+                                                        "non_null": false
+                                                    },
+                                                    "varName": "internalIp"
+                                                },
+                                                "internalPortRange": {
+                                                    "defaultValue": null,
+                                                    "description": "Destination port range. For an external range, the last internal port is derived from the first internal port and the number of external ports.",
+                                                    "id_str": "updateLocalPortForwardingRule___input___localPortForwardingRule___internalPortRange",
+                                                    "name": "internalPortRange",
+                                                    "path": "updateLocalPortForwardingRule.input.localPortForwardingRule.internalPortRange",
+                                                    "requestStr": "$portRangeInput:PortRangeInput ",
+                                                    "required": false,
+                                                    "responseStr": "internalPortRange:$portRangeInput ",
+                                                    "type": {
+                                                        "definition": {
+                                                            "description": "Inclusive network port range",
+                                                            "enumValues": null,
+                                                            "fields": null,
+                                                            "inputFields": {
+                                                                "from": {
+                                                                    "defaultValue": null,
+                                                                    "description": "Inclusive first port in the range.",
+                                                                    "id_str": "updateLocalPortForwardingRule___input___localPortForwardingRule___internalPortRange___from",
+                                                                    "name": "from",
+                                                                    "path": "updateLocalPortForwardingRule.input.localPortForwardingRule.internalPortRange.from",
+                                                                    "requestStr": "$from:Port! ",
+                                                                    "required": true,
+                                                                    "responseStr": "from:$from ",
+                                                                    "type": {
+                                                                        "kind": [
+                                                                            "NON_NULL",
+                                                                            "SCALAR"
+                                                                        ],
+                                                                        "name": "Port",
+                                                                        "non_null": false
+                                                                    },
+                                                                    "varName": "from"
+                                                                },
+                                                                "to": {
+                                                                    "defaultValue": null,
+                                                                    "description": "Inclusive last port in the range.",
+                                                                    "id_str": "updateLocalPortForwardingRule___input___localPortForwardingRule___internalPortRange___to",
+                                                                    "name": "to",
+                                                                    "path": "updateLocalPortForwardingRule.input.localPortForwardingRule.internalPortRange.to",
+                                                                    "requestStr": "$to:Port! ",
+                                                                    "required": true,
+                                                                    "responseStr": "to:$to ",
+                                                                    "type": {
+                                                                        "kind": [
+                                                                            "NON_NULL",
+                                                                            "SCALAR"
+                                                                        ],
+                                                                        "name": "Port",
+                                                                        "non_null": false
+                                                                    },
+                                                                    "varName": "to"
+                                                                }
+                                                            },
+                                                            "interfaces": null,
+                                                            "kind": "INPUT_OBJECT",
+                                                            "name": "PortRangeInput",
+                                                            "possibleTypes": null
+                                                        },
+                                                        "indexType": "input_object",
+                                                        "kind": [
+                                                            "INPUT_OBJECT"
+                                                        ],
+                                                        "name": "PortRangeInput",
+                                                        "non_null": false
+                                                    },
+                                                    "varName": "portRangeInput"
+                                                },
+                                                "name": {
+                                                    "defaultValue": null,
+                                                    "description": "Name of the rule.",
+                                                    "id_str": "updateLocalPortForwardingRule___input___localPortForwardingRule___name",
+                                                    "name": "name",
+                                                    "path": "updateLocalPortForwardingRule.input.localPortForwardingRule.name",
+                                                    "requestStr": "$name:String ",
+                                                    "required": false,
+                                                    "responseStr": "name:$name ",
+                                                    "type": {
+                                                        "kind": [
+                                                            "SCALAR"
+                                                        ],
+                                                        "name": "String",
+                                                        "non_null": false
+                                                    },
+                                                    "varName": "name"
+                                                }
+                                            },
+                                            "interfaces": null,
+                                            "kind": "INPUT_OBJECT",
+                                            "name": "SiteLocalPortForwardingRuleUpdateInput",
+                                            "possibleTypes": null
+                                        },
+                                        "indexType": "input_object",
+                                        "kind": [
+                                            "NON_NULL",
+                                            "LIST",
+                                            "NON_NULL",
+                                            "INPUT_OBJECT"
+                                        ],
+                                        "name": "SiteLocalPortForwardingRuleUpdateInput",
+                                        "non_null": false
+                                    },
+                                    "varName": "siteLocalPortForwardingRuleUpdateInput"
+                                },
+                                "site": {
+                                    "defaultValue": null,
+                                    "description": "Site that owns every rule in the request.",
+                                    "id_str": "updateLocalPortForwardingRule___input___site",
+                                    "name": "site",
+                                    "path": "updateLocalPortForwardingRule.input.site",
+                                    "requestStr": "$siteRefInput:SiteRefInput! ",
+                                    "required": true,
+                                    "responseStr": "site:$siteRefInput ",
+                                    "type": {
+                                        "definition": {
+                                            "description": null,
+                                            "enumValues": null,
+                                            "fields": null,
+                                            "inputFields": {
+                                                "by": {
+                                                    "defaultValue": "ID",
+                                                    "description": null,
+                                                    "id_str": "updateLocalPortForwardingRule___input___site___by",
+                                                    "name": "by",
+                                                    "path": "updateLocalPortForwardingRule.input.site.by",
+                                                    "requestStr": "$by:ObjectRefBy! ",
+                                                    "required": true,
+                                                    "responseStr": "by:$by ",
+                                                    "type": {
+                                                        "definition": {
+                                                            "description": "Specifies whether an object is identified by its ID or name.",
+                                                            "enumValues": [
+                                                                {
+                                                                    "deprecationReason": null,
+                                                                    "description": null,
+                                                                    "isDeprecated": false,
+                                                                    "name": "ID"
+                                                                },
+                                                                {
+                                                                    "deprecationReason": null,
+                                                                    "description": null,
+                                                                    "isDeprecated": false,
+                                                                    "name": "NAME"
+                                                                }
+                                                            ],
+                                                            "fields": null,
+                                                            "inputFields": null,
+                                                            "interfaces": null,
+                                                            "kind": "ENUM",
+                                                            "name": "ObjectRefBy",
+                                                            "possibleTypes": null
+                                                        },
+                                                        "indexType": "enum",
+                                                        "kind": [
+                                                            "NON_NULL",
+                                                            "ENUM"
+                                                        ],
+                                                        "name": "ObjectRefBy",
+                                                        "non_null": false
+                                                    },
+                                                    "varName": "by"
+                                                },
+                                                "input": {
+                                                    "defaultValue": null,
+                                                    "description": null,
+                                                    "id_str": "updateLocalPortForwardingRule___input___site___input",
+                                                    "name": "input",
+                                                    "path": "updateLocalPortForwardingRule.input.site.input",
+                                                    "requestStr": "$input:String! ",
+                                                    "required": true,
+                                                    "responseStr": "input:$input ",
+                                                    "type": {
+                                                        "kind": [
+                                                            "NON_NULL",
+                                                            "SCALAR"
+                                                        ],
+                                                        "name": "String",
+                                                        "non_null": false
+                                                    },
+                                                    "varName": "input"
+                                                }
+                                            },
+                                            "interfaces": null,
+                                            "kind": "INPUT_OBJECT",
+                                            "name": "SiteRefInput",
+                                            "possibleTypes": null
+                                        },
+                                        "indexType": "input_object",
+                                        "kind": [
+                                            "NON_NULL",
+                                            "INPUT_OBJECT"
+                                        ],
+                                        "name": "SiteRefInput",
+                                        "non_null": false
+                                    },
+                                    "varName": "siteRefInput"
+                                }
+                            },
+                            "interfaces": null,
+                            "kind": "INPUT_OBJECT",
+                            "name": "SiteUpdateLocalPortForwardingRuleInput",
+                            "possibleTypes": null
+                        },
+                        "indexType": "input_object",
+                        "kind": [
+                            "NON_NULL",
+                            "INPUT_OBJECT"
+                        ],
+                        "name": "SiteUpdateLocalPortForwardingRuleInput",
+                        "non_null": false
+                    },
+                    "varName": "siteUpdateLocalPortForwardingRuleInput"
+                }
+            },
+            "deprecationReason": null,
+            "description": "Updates one or more Local Port Forwarding rules on one site in a single atomic request.",
+            "isDeprecated": false,
+            "name": "updateLocalPortForwardingRule",
+            "type": {
+                "kind": "OBJECT",
+                "name": "SiteUpdateLocalPortForwardingRulePayload",
+                "ofType": null
+            }
+        }
+    },
+    "deprecationReason": null,
+    "description": null,
+    "fieldTypes": {},
+    "isDeprecated": false,
+    "name": "site",
+    "operationArgs": {
+        "accountId": {
+            "defaultValue": null,
+            "description": null,
+            "id_str": "accountId",
+            "name": "accountId",
+            "path": "accountId",
+            "requestStr": "$accountId:ID! ",
+            "required": true,
+            "responseStr": "accountId:$accountId ",
+            "type": {
+                "kind": [
+                    "NON_NULL",
+                    "SCALAR"
+                ],
+                "name": "ID",
+                "non_null": false
+            },
+            "varName": "accountId"
+        },
+        "siteUpdateLocalPortForwardingRuleInput": {
+            "defaultValue": null,
+            "description": null,
+            "id_str": "updateLocalPortForwardingRule___input",
+            "name": "input",
+            "path": "updateLocalPortForwardingRule.input",
+            "requestStr": "$siteUpdateLocalPortForwardingRuleInput:SiteUpdateLocalPortForwardingRuleInput! ",
+            "required": true,
+            "responseStr": "input:$siteUpdateLocalPortForwardingRuleInput ",
+            "type": {
+                "definition": {
+                    "description": "Updates existing Local Port Forwarding rules on one site.",
+                    "enumValues": null,
+                    "fields": null,
+                    "inputFields": {
+                        "localPortForwardingRule": {
+                            "defaultValue": null,
+                            "description": "Non-empty list of updates with distinct rule IDs.",
+                            "id_str": "updateLocalPortForwardingRule___input___localPortForwardingRule",
+                            "name": "localPortForwardingRule",
+                            "path": "updateLocalPortForwardingRule.input.localPortForwardingRule",
+                            "requestStr": "$siteLocalPortForwardingRuleUpdateInput:[SiteLocalPortForwardingRuleUpdateInput!]! ",
+                            "required": true,
+                            "responseStr": "localPortForwardingRule:$siteLocalPortForwardingRuleUpdateInput ",
+                            "type": {
+                                "definition": {
+                                    "description": "Changes to one rule. The API reads the existing rule before it submits the edit.\nOmitted or null fields use the values from that read.",
+                                    "enumValues": null,
+                                    "fields": null,
+                                    "inputFields": {
+                                        "allowedRemoteSource": {
+                                            "defaultValue": null,
+                                            "description": "Replacement allowed remote sources. An empty list clears the source restriction.",
+                                            "id_str": "updateLocalPortForwardingRule___input___localPortForwardingRule___allowedRemoteSource",
+                                            "name": "allowedRemoteSource",
+                                            "path": "updateLocalPortForwardingRule.input.localPortForwardingRule.allowedRemoteSource",
+                                            "requestStr": "$siteLocalPortForwardingSourceInput:[SiteLocalPortForwardingSourceInput!] ",
+                                            "required": false,
+                                            "responseStr": "allowedRemoteSource:$siteLocalPortForwardingSourceInput ",
+                                            "type": {
+                                                "definition": {
+                                                    "description": "An allowed remote source. Supply exactly one of ip, subnet, or ipRange.",
+                                                    "enumValues": null,
+                                                    "fields": null,
+                                                    "inputFields": {
+                                                        "ip": {
+                                                            "defaultValue": null,
+                                                            "description": "A single IPv4 address.",
+                                                            "id_str": "updateLocalPortForwardingRule___input___localPortForwardingRule___allowedRemoteSource___ip",
+                                                            "name": "ip",
+                                                            "path": "updateLocalPortForwardingRule.input.localPortForwardingRule.allowedRemoteSource.ip",
+                                                            "requestStr": "$ip:IPAddress ",
+                                                            "required": false,
+                                                            "responseStr": "ip:$ip ",
+                                                            "type": {
+                                                                "kind": [
+                                                                    "SCALAR"
+                                                                ],
+                                                                "name": "IPAddress",
+                                                                "non_null": false
+                                                            },
+                                                            "varName": "ip"
+                                                        },
+                                                        "ipRange": {
+                                                            "defaultValue": null,
+                                                            "description": "An inclusive range of IPv4 addresses.",
+                                                            "id_str": "updateLocalPortForwardingRule___input___localPortForwardingRule___allowedRemoteSource___ipRange",
+                                                            "name": "ipRange",
+                                                            "path": "updateLocalPortForwardingRule.input.localPortForwardingRule.allowedRemoteSource.ipRange",
+                                                            "requestStr": "$ipAddressRangeInput:IpAddressRangeInput ",
+                                                            "required": false,
+                                                            "responseStr": "ipRange:$ipAddressRangeInput ",
+                                                            "type": {
+                                                                "definition": {
+                                                                    "description": "Inclusive range of IPs",
+                                                                    "enumValues": null,
+                                                                    "fields": null,
+                                                                    "inputFields": {
+                                                                        "from": {
+                                                                            "defaultValue": null,
+                                                                            "description": "First IP address included in the range.",
+                                                                            "id_str": "updateLocalPortForwardingRule___input___localPortForwardingRule___allowedRemoteSource___ipRange___from",
+                                                                            "name": "from",
+                                                                            "path": "updateLocalPortForwardingRule.input.localPortForwardingRule.allowedRemoteSource.ipRange.from",
+                                                                            "requestStr": "$from:IPAddress! ",
+                                                                            "required": true,
+                                                                            "responseStr": "from:$from ",
+                                                                            "type": {
+                                                                                "kind": [
+                                                                                    "NON_NULL",
+                                                                                    "SCALAR"
+                                                                                ],
+                                                                                "name": "IPAddress",
+                                                                                "non_null": false
+                                                                            },
+                                                                            "varName": "from"
+                                                                        },
+                                                                        "to": {
+                                                                            "defaultValue": null,
+                                                                            "description": "Last IP address included in the range.",
+                                                                            "id_str": "updateLocalPortForwardingRule___input___localPortForwardingRule___allowedRemoteSource___ipRange___to",
+                                                                            "name": "to",
+                                                                            "path": "updateLocalPortForwardingRule.input.localPortForwardingRule.allowedRemoteSource.ipRange.to",
+                                                                            "requestStr": "$to:IPAddress! ",
+                                                                            "required": true,
+                                                                            "responseStr": "to:$to ",
+                                                                            "type": {
+                                                                                "kind": [
+                                                                                    "NON_NULL",
+                                                                                    "SCALAR"
+                                                                                ],
+                                                                                "name": "IPAddress",
+                                                                                "non_null": false
+                                                                            },
+                                                                            "varName": "to"
+                                                                        }
+                                                                    },
+                                                                    "interfaces": null,
+                                                                    "kind": "INPUT_OBJECT",
+                                                                    "name": "IpAddressRangeInput",
+                                                                    "possibleTypes": null
+                                                                },
+                                                                "indexType": "input_object",
+                                                                "kind": [
+                                                                    "INPUT_OBJECT"
+                                                                ],
+                                                                "name": "IpAddressRangeInput",
+                                                                "non_null": false
+                                                            },
+                                                            "varName": "ipAddressRangeInput"
+                                                        },
+                                                        "subnet": {
+                                                            "defaultValue": null,
+                                                            "description": "An IPv4 subnet in CIDR notation.",
+                                                            "id_str": "updateLocalPortForwardingRule___input___localPortForwardingRule___allowedRemoteSource___subnet",
+                                                            "name": "subnet",
+                                                            "path": "updateLocalPortForwardingRule.input.localPortForwardingRule.allowedRemoteSource.subnet",
+                                                            "requestStr": "$subnet:NetworkSubnet ",
+                                                            "required": false,
+                                                            "responseStr": "subnet:$subnet ",
+                                                            "type": {
+                                                                "kind": [
+                                                                    "SCALAR"
+                                                                ],
+                                                                "name": "NetworkSubnet",
+                                                                "non_null": false
+                                                            },
+                                                            "varName": "subnet"
+                                                        }
+                                                    },
+                                                    "interfaces": null,
+                                                    "kind": "INPUT_OBJECT",
+                                                    "name": "SiteLocalPortForwardingSourceInput",
+                                                    "possibleTypes": null
+                                                },
+                                                "indexType": "input_object",
+                                                "kind": [
+                                                    "LIST",
+                                                    "NON_NULL",
+                                                    "INPUT_OBJECT"
+                                                ],
+                                                "name": "SiteLocalPortForwardingSourceInput",
+                                                "non_null": false
+                                            },
+                                            "varName": "siteLocalPortForwardingSourceInput"
+                                        },
+                                        "externalPortRange": {
+                                            "defaultValue": null,
+                                            "description": "External port range. It must not overlap any other rule on the site.",
+                                            "id_str": "updateLocalPortForwardingRule___input___localPortForwardingRule___externalPortRange",
+                                            "name": "externalPortRange",
+                                            "path": "updateLocalPortForwardingRule.input.localPortForwardingRule.externalPortRange",
+                                            "requestStr": "$portRangeInput:PortRangeInput ",
+                                            "required": false,
+                                            "responseStr": "externalPortRange:$portRangeInput ",
+                                            "type": {
+                                                "definition": {
+                                                    "description": "Inclusive network port range",
+                                                    "enumValues": null,
+                                                    "fields": null,
+                                                    "inputFields": {
+                                                        "from": {
+                                                            "defaultValue": null,
+                                                            "description": "Inclusive first port in the range.",
+                                                            "id_str": "updateLocalPortForwardingRule___input___localPortForwardingRule___externalPortRange___from",
+                                                            "name": "from",
+                                                            "path": "updateLocalPortForwardingRule.input.localPortForwardingRule.externalPortRange.from",
+                                                            "requestStr": "$from:Port! ",
+                                                            "required": true,
+                                                            "responseStr": "from:$from ",
+                                                            "type": {
+                                                                "kind": [
+                                                                    "NON_NULL",
+                                                                    "SCALAR"
+                                                                ],
+                                                                "name": "Port",
+                                                                "non_null": false
+                                                            },
+                                                            "varName": "from"
+                                                        },
+                                                        "to": {
+                                                            "defaultValue": null,
+                                                            "description": "Inclusive last port in the range.",
+                                                            "id_str": "updateLocalPortForwardingRule___input___localPortForwardingRule___externalPortRange___to",
+                                                            "name": "to",
+                                                            "path": "updateLocalPortForwardingRule.input.localPortForwardingRule.externalPortRange.to",
+                                                            "requestStr": "$to:Port! ",
+                                                            "required": true,
+                                                            "responseStr": "to:$to ",
+                                                            "type": {
+                                                                "kind": [
+                                                                    "NON_NULL",
+                                                                    "SCALAR"
+                                                                ],
+                                                                "name": "Port",
+                                                                "non_null": false
+                                                            },
+                                                            "varName": "to"
+                                                        }
+                                                    },
+                                                    "interfaces": null,
+                                                    "kind": "INPUT_OBJECT",
+                                                    "name": "PortRangeInput",
+                                                    "possibleTypes": null
+                                                },
+                                                "indexType": "input_object",
+                                                "kind": [
+                                                    "INPUT_OBJECT"
+                                                ],
+                                                "name": "PortRangeInput",
+                                                "non_null": false
+                                            },
+                                            "varName": "portRangeInput"
+                                        },
+                                        "id": {
+                                            "defaultValue": null,
+                                            "description": "ID of the rule to update.",
+                                            "id_str": "updateLocalPortForwardingRule___input___localPortForwardingRule___id",
+                                            "name": "id",
+                                            "path": "updateLocalPortForwardingRule.input.localPortForwardingRule.id",
+                                            "requestStr": "$id:ID! ",
+                                            "required": true,
+                                            "responseStr": "id:$id ",
+                                            "type": {
+                                                "kind": [
+                                                    "NON_NULL",
+                                                    "SCALAR"
+                                                ],
+                                                "name": "ID",
+                                                "non_null": false
+                                            },
+                                            "varName": "id"
+                                        },
+                                        "internalIp": {
+                                            "defaultValue": null,
+                                            "description": "IPv4 address of the internal destination.",
+                                            "id_str": "updateLocalPortForwardingRule___input___localPortForwardingRule___internalIp",
+                                            "name": "internalIp",
+                                            "path": "updateLocalPortForwardingRule.input.localPortForwardingRule.internalIp",
+                                            "requestStr": "$internalIp:IPAddress ",
+                                            "required": false,
+                                            "responseStr": "internalIp:$internalIp ",
+                                            "type": {
+                                                "kind": [
+                                                    "SCALAR"
+                                                ],
+                                                "name": "IPAddress",
+                                                "non_null": false
+                                            },
+                                            "varName": "internalIp"
+                                        },
+                                        "internalPortRange": {
+                                            "defaultValue": null,
+                                            "description": "Destination port range. For an external range, the last internal port is derived from the first internal port and the number of external ports.",
+                                            "id_str": "updateLocalPortForwardingRule___input___localPortForwardingRule___internalPortRange",
+                                            "name": "internalPortRange",
+                                            "path": "updateLocalPortForwardingRule.input.localPortForwardingRule.internalPortRange",
+                                            "requestStr": "$portRangeInput:PortRangeInput ",
+                                            "required": false,
+                                            "responseStr": "internalPortRange:$portRangeInput ",
+                                            "type": {
+                                                "definition": {
+                                                    "description": "Inclusive network port range",
+                                                    "enumValues": null,
+                                                    "fields": null,
+                                                    "inputFields": {
+                                                        "from": {
+                                                            "defaultValue": null,
+                                                            "description": "Inclusive first port in the range.",
+                                                            "id_str": "updateLocalPortForwardingRule___input___localPortForwardingRule___internalPortRange___from",
+                                                            "name": "from",
+                                                            "path": "updateLocalPortForwardingRule.input.localPortForwardingRule.internalPortRange.from",
+                                                            "requestStr": "$from:Port! ",
+                                                            "required": true,
+                                                            "responseStr": "from:$from ",
+                                                            "type": {
+                                                                "kind": [
+                                                                    "NON_NULL",
+                                                                    "SCALAR"
+                                                                ],
+                                                                "name": "Port",
+                                                                "non_null": false
+                                                            },
+                                                            "varName": "from"
+                                                        },
+                                                        "to": {
+                                                            "defaultValue": null,
+                                                            "description": "Inclusive last port in the range.",
+                                                            "id_str": "updateLocalPortForwardingRule___input___localPortForwardingRule___internalPortRange___to",
+                                                            "name": "to",
+                                                            "path": "updateLocalPortForwardingRule.input.localPortForwardingRule.internalPortRange.to",
+                                                            "requestStr": "$to:Port! ",
+                                                            "required": true,
+                                                            "responseStr": "to:$to ",
+                                                            "type": {
+                                                                "kind": [
+                                                                    "NON_NULL",
+                                                                    "SCALAR"
+                                                                ],
+                                                                "name": "Port",
+                                                                "non_null": false
+                                                            },
+                                                            "varName": "to"
+                                                        }
+                                                    },
+                                                    "interfaces": null,
+                                                    "kind": "INPUT_OBJECT",
+                                                    "name": "PortRangeInput",
+                                                    "possibleTypes": null
+                                                },
+                                                "indexType": "input_object",
+                                                "kind": [
+                                                    "INPUT_OBJECT"
+                                                ],
+                                                "name": "PortRangeInput",
+                                                "non_null": false
+                                            },
+                                            "varName": "portRangeInput"
+                                        },
+                                        "name": {
+                                            "defaultValue": null,
+                                            "description": "Name of the rule.",
+                                            "id_str": "updateLocalPortForwardingRule___input___localPortForwardingRule___name",
+                                            "name": "name",
+                                            "path": "updateLocalPortForwardingRule.input.localPortForwardingRule.name",
+                                            "requestStr": "$name:String ",
+                                            "required": false,
+                                            "responseStr": "name:$name ",
+                                            "type": {
+                                                "kind": [
+                                                    "SCALAR"
+                                                ],
+                                                "name": "String",
+                                                "non_null": false
+                                            },
+                                            "varName": "name"
+                                        }
+                                    },
+                                    "interfaces": null,
+                                    "kind": "INPUT_OBJECT",
+                                    "name": "SiteLocalPortForwardingRuleUpdateInput",
+                                    "possibleTypes": null
+                                },
+                                "indexType": "input_object",
+                                "kind": [
+                                    "NON_NULL",
+                                    "LIST",
+                                    "NON_NULL",
+                                    "INPUT_OBJECT"
+                                ],
+                                "name": "SiteLocalPortForwardingRuleUpdateInput",
+                                "non_null": false
+                            },
+                            "varName": "siteLocalPortForwardingRuleUpdateInput"
+                        },
+                        "site": {
+                            "defaultValue": null,
+                            "description": "Site that owns every rule in the request.",
+                            "id_str": "updateLocalPortForwardingRule___input___site",
+                            "name": "site",
+                            "path": "updateLocalPortForwardingRule.input.site",
+                            "requestStr": "$siteRefInput:SiteRefInput! ",
+                            "required": true,
+                            "responseStr": "site:$siteRefInput ",
+                            "type": {
+                                "definition": {
+                                    "description": null,
+                                    "enumValues": null,
+                                    "fields": null,
+                                    "inputFields": {
+                                        "by": {
+                                            "defaultValue": "ID",
+                                            "description": null,
+                                            "id_str": "updateLocalPortForwardingRule___input___site___by",
+                                            "name": "by",
+                                            "path": "updateLocalPortForwardingRule.input.site.by",
+                                            "requestStr": "$by:ObjectRefBy! ",
+                                            "required": true,
+                                            "responseStr": "by:$by ",
+                                            "type": {
+                                                "definition": {
+                                                    "description": "Specifies whether an object is identified by its ID or name.",
+                                                    "enumValues": [
+                                                        {
+                                                            "deprecationReason": null,
+                                                            "description": null,
+                                                            "isDeprecated": false,
+                                                            "name": "ID"
+                                                        },
+                                                        {
+                                                            "deprecationReason": null,
+                                                            "description": null,
+                                                            "isDeprecated": false,
+                                                            "name": "NAME"
+                                                        }
+                                                    ],
+                                                    "fields": null,
+                                                    "inputFields": null,
+                                                    "interfaces": null,
+                                                    "kind": "ENUM",
+                                                    "name": "ObjectRefBy",
+                                                    "possibleTypes": null
+                                                },
+                                                "indexType": "enum",
+                                                "kind": [
+                                                    "NON_NULL",
+                                                    "ENUM"
+                                                ],
+                                                "name": "ObjectRefBy",
+                                                "non_null": false
+                                            },
+                                            "varName": "by"
+                                        },
+                                        "input": {
+                                            "defaultValue": null,
+                                            "description": null,
+                                            "id_str": "updateLocalPortForwardingRule___input___site___input",
+                                            "name": "input",
+                                            "path": "updateLocalPortForwardingRule.input.site.input",
+                                            "requestStr": "$input:String! ",
+                                            "required": true,
+                                            "responseStr": "input:$input ",
+                                            "type": {
+                                                "kind": [
+                                                    "NON_NULL",
+                                                    "SCALAR"
+                                                ],
+                                                "name": "String",
+                                                "non_null": false
+                                            },
+                                            "varName": "input"
+                                        }
+                                    },
+                                    "interfaces": null,
+                                    "kind": "INPUT_OBJECT",
+                                    "name": "SiteRefInput",
+                                    "possibleTypes": null
+                                },
+                                "indexType": "input_object",
+                                "kind": [
+                                    "NON_NULL",
+                                    "INPUT_OBJECT"
+                                ],
+                                "name": "SiteRefInput",
+                                "non_null": false
+                            },
+                            "varName": "siteRefInput"
+                        }
+                    },
+                    "interfaces": null,
+                    "kind": "INPUT_OBJECT",
+                    "name": "SiteUpdateLocalPortForwardingRuleInput",
+                    "possibleTypes": null
+                },
+                "indexType": "input_object",
+                "kind": [
+                    "NON_NULL",
+                    "INPUT_OBJECT"
+                ],
+                "name": "SiteUpdateLocalPortForwardingRuleInput",
+                "non_null": false
+            },
+            "varName": "siteUpdateLocalPortForwardingRuleInput"
+        }
+    },
+    "path": "mutation.site.updateLocalPortForwardingRule",
+    "type": {
+        "definition": {
+            "description": null,
+            "enumValues": null,
+            "fields": {
+                "updateLocalPortForwardingRule": {
+                    "args": {
+                        "updateLocalPortForwardingRule___input": {
+                            "defaultValue": null,
+                            "description": null,
+                            "id_str": "updateLocalPortForwardingRule___input",
+                            "name": "input",
+                            "path": "updateLocalPortForwardingRule.input",
+                            "requestStr": "$siteUpdateLocalPortForwardingRuleInput:SiteUpdateLocalPortForwardingRuleInput! ",
+                            "required": true,
+                            "responseStr": "input:$siteUpdateLocalPortForwardingRuleInput ",
+                            "type": {
+                                "definition": {
+                                    "description": "Updates existing Local Port Forwarding rules on one site.",
+                                    "enumValues": null,
+                                    "fields": null,
+                                    "inputFields": {
+                                        "localPortForwardingRule": {
+                                            "defaultValue": null,
+                                            "description": "Non-empty list of updates with distinct rule IDs.",
+                                            "id_str": "updateLocalPortForwardingRule___input___localPortForwardingRule",
+                                            "name": "localPortForwardingRule",
+                                            "path": "updateLocalPortForwardingRule.input.localPortForwardingRule",
+                                            "requestStr": "$siteLocalPortForwardingRuleUpdateInput:[SiteLocalPortForwardingRuleUpdateInput!]! ",
+                                            "required": true,
+                                            "responseStr": "localPortForwardingRule:$siteLocalPortForwardingRuleUpdateInput ",
+                                            "type": {
+                                                "definition": {
+                                                    "description": "Changes to one rule. The API reads the existing rule before it submits the edit.\nOmitted or null fields use the values from that read.",
+                                                    "enumValues": null,
+                                                    "fields": null,
+                                                    "inputFields": {
+                                                        "allowedRemoteSource": {
+                                                            "defaultValue": null,
+                                                            "description": "Replacement allowed remote sources. An empty list clears the source restriction.",
+                                                            "id_str": "updateLocalPortForwardingRule___input___localPortForwardingRule___allowedRemoteSource",
+                                                            "name": "allowedRemoteSource",
+                                                            "path": "updateLocalPortForwardingRule.input.localPortForwardingRule.allowedRemoteSource",
+                                                            "requestStr": "$siteLocalPortForwardingSourceInput:[SiteLocalPortForwardingSourceInput!] ",
+                                                            "required": false,
+                                                            "responseStr": "allowedRemoteSource:$siteLocalPortForwardingSourceInput ",
+                                                            "type": {
+                                                                "definition": {
+                                                                    "description": "An allowed remote source. Supply exactly one of ip, subnet, or ipRange.",
+                                                                    "enumValues": null,
+                                                                    "fields": null,
+                                                                    "inputFields": {
+                                                                        "ip": {
+                                                                            "defaultValue": null,
+                                                                            "description": "A single IPv4 address.",
+                                                                            "id_str": "updateLocalPortForwardingRule___input___localPortForwardingRule___allowedRemoteSource___ip",
+                                                                            "name": "ip",
+                                                                            "path": "updateLocalPortForwardingRule.input.localPortForwardingRule.allowedRemoteSource.ip",
+                                                                            "requestStr": "$ip:IPAddress ",
+                                                                            "required": false,
+                                                                            "responseStr": "ip:$ip ",
+                                                                            "type": {
+                                                                                "kind": [
+                                                                                    "SCALAR"
+                                                                                ],
+                                                                                "name": "IPAddress",
+                                                                                "non_null": false
+                                                                            },
+                                                                            "varName": "ip"
+                                                                        },
+                                                                        "ipRange": {
+                                                                            "defaultValue": null,
+                                                                            "description": "An inclusive range of IPv4 addresses.",
+                                                                            "id_str": "updateLocalPortForwardingRule___input___localPortForwardingRule___allowedRemoteSource___ipRange",
+                                                                            "name": "ipRange",
+                                                                            "path": "updateLocalPortForwardingRule.input.localPortForwardingRule.allowedRemoteSource.ipRange",
+                                                                            "requestStr": "$ipAddressRangeInput:IpAddressRangeInput ",
+                                                                            "required": false,
+                                                                            "responseStr": "ipRange:$ipAddressRangeInput ",
+                                                                            "type": {
+                                                                                "definition": {
+                                                                                    "description": "Inclusive range of IPs",
+                                                                                    "enumValues": null,
+                                                                                    "fields": null,
+                                                                                    "inputFields": {
+                                                                                        "from": {
+                                                                                            "defaultValue": null,
+                                                                                            "description": "First IP address included in the range.",
+                                                                                            "id_str": "updateLocalPortForwardingRule___input___localPortForwardingRule___allowedRemoteSource___ipRange___from",
+                                                                                            "name": "from",
+                                                                                            "path": "updateLocalPortForwardingRule.input.localPortForwardingRule.allowedRemoteSource.ipRange.from",
+                                                                                            "requestStr": "$from:IPAddress! ",
+                                                                                            "required": true,
+                                                                                            "responseStr": "from:$from ",
+                                                                                            "type": {
+                                                                                                "kind": [
+                                                                                                    "NON_NULL",
+                                                                                                    "SCALAR"
+                                                                                                ],
+                                                                                                "name": "IPAddress",
+                                                                                                "non_null": false
+                                                                                            },
+                                                                                            "varName": "from"
+                                                                                        },
+                                                                                        "to": {
+                                                                                            "defaultValue": null,
+                                                                                            "description": "Last IP address included in the range.",
+                                                                                            "id_str": "updateLocalPortForwardingRule___input___localPortForwardingRule___allowedRemoteSource___ipRange___to",
+                                                                                            "name": "to",
+                                                                                            "path": "updateLocalPortForwardingRule.input.localPortForwardingRule.allowedRemoteSource.ipRange.to",
+                                                                                            "requestStr": "$to:IPAddress! ",
+                                                                                            "required": true,
+                                                                                            "responseStr": "to:$to ",
+                                                                                            "type": {
+                                                                                                "kind": [
+                                                                                                    "NON_NULL",
+                                                                                                    "SCALAR"
+                                                                                                ],
+                                                                                                "name": "IPAddress",
+                                                                                                "non_null": false
+                                                                                            },
+                                                                                            "varName": "to"
+                                                                                        }
+                                                                                    },
+                                                                                    "interfaces": null,
+                                                                                    "kind": "INPUT_OBJECT",
+                                                                                    "name": "IpAddressRangeInput",
+                                                                                    "possibleTypes": null
+                                                                                },
+                                                                                "indexType": "input_object",
+                                                                                "kind": [
+                                                                                    "INPUT_OBJECT"
+                                                                                ],
+                                                                                "name": "IpAddressRangeInput",
+                                                                                "non_null": false
+                                                                            },
+                                                                            "varName": "ipAddressRangeInput"
+                                                                        },
+                                                                        "subnet": {
+                                                                            "defaultValue": null,
+                                                                            "description": "An IPv4 subnet in CIDR notation.",
+                                                                            "id_str": "updateLocalPortForwardingRule___input___localPortForwardingRule___allowedRemoteSource___subnet",
+                                                                            "name": "subnet",
+                                                                            "path": "updateLocalPortForwardingRule.input.localPortForwardingRule.allowedRemoteSource.subnet",
+                                                                            "requestStr": "$subnet:NetworkSubnet ",
+                                                                            "required": false,
+                                                                            "responseStr": "subnet:$subnet ",
+                                                                            "type": {
+                                                                                "kind": [
+                                                                                    "SCALAR"
+                                                                                ],
+                                                                                "name": "NetworkSubnet",
+                                                                                "non_null": false
+                                                                            },
+                                                                            "varName": "subnet"
+                                                                        }
+                                                                    },
+                                                                    "interfaces": null,
+                                                                    "kind": "INPUT_OBJECT",
+                                                                    "name": "SiteLocalPortForwardingSourceInput",
+                                                                    "possibleTypes": null
+                                                                },
+                                                                "indexType": "input_object",
+                                                                "kind": [
+                                                                    "LIST",
+                                                                    "NON_NULL",
+                                                                    "INPUT_OBJECT"
+                                                                ],
+                                                                "name": "SiteLocalPortForwardingSourceInput",
+                                                                "non_null": false
+                                                            },
+                                                            "varName": "siteLocalPortForwardingSourceInput"
+                                                        },
+                                                        "externalPortRange": {
+                                                            "defaultValue": null,
+                                                            "description": "External port range. It must not overlap any other rule on the site.",
+                                                            "id_str": "updateLocalPortForwardingRule___input___localPortForwardingRule___externalPortRange",
+                                                            "name": "externalPortRange",
+                                                            "path": "updateLocalPortForwardingRule.input.localPortForwardingRule.externalPortRange",
+                                                            "requestStr": "$portRangeInput:PortRangeInput ",
+                                                            "required": false,
+                                                            "responseStr": "externalPortRange:$portRangeInput ",
+                                                            "type": {
+                                                                "definition": {
+                                                                    "description": "Inclusive network port range",
+                                                                    "enumValues": null,
+                                                                    "fields": null,
+                                                                    "inputFields": {
+                                                                        "from": {
+                                                                            "defaultValue": null,
+                                                                            "description": "Inclusive first port in the range.",
+                                                                            "id_str": "updateLocalPortForwardingRule___input___localPortForwardingRule___externalPortRange___from",
+                                                                            "name": "from",
+                                                                            "path": "updateLocalPortForwardingRule.input.localPortForwardingRule.externalPortRange.from",
+                                                                            "requestStr": "$from:Port! ",
+                                                                            "required": true,
+                                                                            "responseStr": "from:$from ",
+                                                                            "type": {
+                                                                                "kind": [
+                                                                                    "NON_NULL",
+                                                                                    "SCALAR"
+                                                                                ],
+                                                                                "name": "Port",
+                                                                                "non_null": false
+                                                                            },
+                                                                            "varName": "from"
+                                                                        },
+                                                                        "to": {
+                                                                            "defaultValue": null,
+                                                                            "description": "Inclusive last port in the range.",
+                                                                            "id_str": "updateLocalPortForwardingRule___input___localPortForwardingRule___externalPortRange___to",
+                                                                            "name": "to",
+                                                                            "path": "updateLocalPortForwardingRule.input.localPortForwardingRule.externalPortRange.to",
+                                                                            "requestStr": "$to:Port! ",
+                                                                            "required": true,
+                                                                            "responseStr": "to:$to ",
+                                                                            "type": {
+                                                                                "kind": [
+                                                                                    "NON_NULL",
+                                                                                    "SCALAR"
+                                                                                ],
+                                                                                "name": "Port",
+                                                                                "non_null": false
+                                                                            },
+                                                                            "varName": "to"
+                                                                        }
+                                                                    },
+                                                                    "interfaces": null,
+                                                                    "kind": "INPUT_OBJECT",
+                                                                    "name": "PortRangeInput",
+                                                                    "possibleTypes": null
+                                                                },
+                                                                "indexType": "input_object",
+                                                                "kind": [
+                                                                    "INPUT_OBJECT"
+                                                                ],
+                                                                "name": "PortRangeInput",
+                                                                "non_null": false
+                                                            },
+                                                            "varName": "portRangeInput"
+                                                        },
+                                                        "id": {
+                                                            "defaultValue": null,
+                                                            "description": "ID of the rule to update.",
+                                                            "id_str": "updateLocalPortForwardingRule___input___localPortForwardingRule___id",
+                                                            "name": "id",
+                                                            "path": "updateLocalPortForwardingRule.input.localPortForwardingRule.id",
+                                                            "requestStr": "$id:ID! ",
+                                                            "required": true,
+                                                            "responseStr": "id:$id ",
+                                                            "type": {
+                                                                "kind": [
+                                                                    "NON_NULL",
+                                                                    "SCALAR"
+                                                                ],
+                                                                "name": "ID",
+                                                                "non_null": false
+                                                            },
+                                                            "varName": "id"
+                                                        },
+                                                        "internalIp": {
+                                                            "defaultValue": null,
+                                                            "description": "IPv4 address of the internal destination.",
+                                                            "id_str": "updateLocalPortForwardingRule___input___localPortForwardingRule___internalIp",
+                                                            "name": "internalIp",
+                                                            "path": "updateLocalPortForwardingRule.input.localPortForwardingRule.internalIp",
+                                                            "requestStr": "$internalIp:IPAddress ",
+                                                            "required": false,
+                                                            "responseStr": "internalIp:$internalIp ",
+                                                            "type": {
+                                                                "kind": [
+                                                                    "SCALAR"
+                                                                ],
+                                                                "name": "IPAddress",
+                                                                "non_null": false
+                                                            },
+                                                            "varName": "internalIp"
+                                                        },
+                                                        "internalPortRange": {
+                                                            "defaultValue": null,
+                                                            "description": "Destination port range. For an external range, the last internal port is derived from the first internal port and the number of external ports.",
+                                                            "id_str": "updateLocalPortForwardingRule___input___localPortForwardingRule___internalPortRange",
+                                                            "name": "internalPortRange",
+                                                            "path": "updateLocalPortForwardingRule.input.localPortForwardingRule.internalPortRange",
+                                                            "requestStr": "$portRangeInput:PortRangeInput ",
+                                                            "required": false,
+                                                            "responseStr": "internalPortRange:$portRangeInput ",
+                                                            "type": {
+                                                                "definition": {
+                                                                    "description": "Inclusive network port range",
+                                                                    "enumValues": null,
+                                                                    "fields": null,
+                                                                    "inputFields": {
+                                                                        "from": {
+                                                                            "defaultValue": null,
+                                                                            "description": "Inclusive first port in the range.",
+                                                                            "id_str": "updateLocalPortForwardingRule___input___localPortForwardingRule___internalPortRange___from",
+                                                                            "name": "from",
+                                                                            "path": "updateLocalPortForwardingRule.input.localPortForwardingRule.internalPortRange.from",
+                                                                            "requestStr": "$from:Port! ",
+                                                                            "required": true,
+                                                                            "responseStr": "from:$from ",
+                                                                            "type": {
+                                                                                "kind": [
+                                                                                    "NON_NULL",
+                                                                                    "SCALAR"
+                                                                                ],
+                                                                                "name": "Port",
+                                                                                "non_null": false
+                                                                            },
+                                                                            "varName": "from"
+                                                                        },
+                                                                        "to": {
+                                                                            "defaultValue": null,
+                                                                            "description": "Inclusive last port in the range.",
+                                                                            "id_str": "updateLocalPortForwardingRule___input___localPortForwardingRule___internalPortRange___to",
+                                                                            "name": "to",
+                                                                            "path": "updateLocalPortForwardingRule.input.localPortForwardingRule.internalPortRange.to",
+                                                                            "requestStr": "$to:Port! ",
+                                                                            "required": true,
+                                                                            "responseStr": "to:$to ",
+                                                                            "type": {
+                                                                                "kind": [
+                                                                                    "NON_NULL",
+                                                                                    "SCALAR"
+                                                                                ],
+                                                                                "name": "Port",
+                                                                                "non_null": false
+                                                                            },
+                                                                            "varName": "to"
+                                                                        }
+                                                                    },
+                                                                    "interfaces": null,
+                                                                    "kind": "INPUT_OBJECT",
+                                                                    "name": "PortRangeInput",
+                                                                    "possibleTypes": null
+                                                                },
+                                                                "indexType": "input_object",
+                                                                "kind": [
+                                                                    "INPUT_OBJECT"
+                                                                ],
+                                                                "name": "PortRangeInput",
+                                                                "non_null": false
+                                                            },
+                                                            "varName": "portRangeInput"
+                                                        },
+                                                        "name": {
+                                                            "defaultValue": null,
+                                                            "description": "Name of the rule.",
+                                                            "id_str": "updateLocalPortForwardingRule___input___localPortForwardingRule___name",
+                                                            "name": "name",
+                                                            "path": "updateLocalPortForwardingRule.input.localPortForwardingRule.name",
+                                                            "requestStr": "$name:String ",
+                                                            "required": false,
+                                                            "responseStr": "name:$name ",
+                                                            "type": {
+                                                                "kind": [
+                                                                    "SCALAR"
+                                                                ],
+                                                                "name": "String",
+                                                                "non_null": false
+                                                            },
+                                                            "varName": "name"
+                                                        }
+                                                    },
+                                                    "interfaces": null,
+                                                    "kind": "INPUT_OBJECT",
+                                                    "name": "SiteLocalPortForwardingRuleUpdateInput",
+                                                    "possibleTypes": null
+                                                },
+                                                "indexType": "input_object",
+                                                "kind": [
+                                                    "NON_NULL",
+                                                    "LIST",
+                                                    "NON_NULL",
+                                                    "INPUT_OBJECT"
+                                                ],
+                                                "name": "SiteLocalPortForwardingRuleUpdateInput",
+                                                "non_null": false
+                                            },
+                                            "varName": "siteLocalPortForwardingRuleUpdateInput"
+                                        },
+                                        "site": {
+                                            "defaultValue": null,
+                                            "description": "Site that owns every rule in the request.",
+                                            "id_str": "updateLocalPortForwardingRule___input___site",
+                                            "name": "site",
+                                            "path": "updateLocalPortForwardingRule.input.site",
+                                            "requestStr": "$siteRefInput:SiteRefInput! ",
+                                            "required": true,
+                                            "responseStr": "site:$siteRefInput ",
+                                            "type": {
+                                                "definition": {
+                                                    "description": null,
+                                                    "enumValues": null,
+                                                    "fields": null,
+                                                    "inputFields": {
+                                                        "by": {
+                                                            "defaultValue": "ID",
+                                                            "description": null,
+                                                            "id_str": "updateLocalPortForwardingRule___input___site___by",
+                                                            "name": "by",
+                                                            "path": "updateLocalPortForwardingRule.input.site.by",
+                                                            "requestStr": "$by:ObjectRefBy! ",
+                                                            "required": true,
+                                                            "responseStr": "by:$by ",
+                                                            "type": {
+                                                                "definition": {
+                                                                    "description": "Specifies whether an object is identified by its ID or name.",
+                                                                    "enumValues": [
+                                                                        {
+                                                                            "deprecationReason": null,
+                                                                            "description": null,
+                                                                            "isDeprecated": false,
+                                                                            "name": "ID"
+                                                                        },
+                                                                        {
+                                                                            "deprecationReason": null,
+                                                                            "description": null,
+                                                                            "isDeprecated": false,
+                                                                            "name": "NAME"
+                                                                        }
+                                                                    ],
+                                                                    "fields": null,
+                                                                    "inputFields": null,
+                                                                    "interfaces": null,
+                                                                    "kind": "ENUM",
+                                                                    "name": "ObjectRefBy",
+                                                                    "possibleTypes": null
+                                                                },
+                                                                "indexType": "enum",
+                                                                "kind": [
+                                                                    "NON_NULL",
+                                                                    "ENUM"
+                                                                ],
+                                                                "name": "ObjectRefBy",
+                                                                "non_null": false
+                                                            },
+                                                            "varName": "by"
+                                                        },
+                                                        "input": {
+                                                            "defaultValue": null,
+                                                            "description": null,
+                                                            "id_str": "updateLocalPortForwardingRule___input___site___input",
+                                                            "name": "input",
+                                                            "path": "updateLocalPortForwardingRule.input.site.input",
+                                                            "requestStr": "$input:String! ",
+                                                            "required": true,
+                                                            "responseStr": "input:$input ",
+                                                            "type": {
+                                                                "kind": [
+                                                                    "NON_NULL",
+                                                                    "SCALAR"
+                                                                ],
+                                                                "name": "String",
+                                                                "non_null": false
+                                                            },
+                                                            "varName": "input"
+                                                        }
+                                                    },
+                                                    "interfaces": null,
+                                                    "kind": "INPUT_OBJECT",
+                                                    "name": "SiteRefInput",
+                                                    "possibleTypes": null
+                                                },
+                                                "indexType": "input_object",
+                                                "kind": [
+                                                    "NON_NULL",
+                                                    "INPUT_OBJECT"
+                                                ],
+                                                "name": "SiteRefInput",
+                                                "non_null": false
+                                            },
+                                            "varName": "siteRefInput"
+                                        }
+                                    },
+                                    "interfaces": null,
+                                    "kind": "INPUT_OBJECT",
+                                    "name": "SiteUpdateLocalPortForwardingRuleInput",
+                                    "possibleTypes": null
+                                },
+                                "indexType": "input_object",
+                                "kind": [
+                                    "NON_NULL",
+                                    "INPUT_OBJECT"
+                                ],
+                                "name": "SiteUpdateLocalPortForwardingRuleInput",
+                                "non_null": false
+                            },
+                            "varName": "siteUpdateLocalPortForwardingRuleInput"
+                        }
+                    },
+                    "deprecationReason": null,
+                    "description": "Updates one or more Local Port Forwarding rules on one site in a single atomic request.",
+                    "id_str": "updateLocalPortForwardingRule",
+                    "isDeprecated": false,
+                    "name": "updateLocalPortForwardingRule",
+                    "path": "updateLocalPortForwardingRule",
+                    "requestStr": "$siteUpdateLocalPortForwardingRulePayload:SiteUpdateLocalPortForwardingRulePayload ",
+                    "required": false,
+                    "responseStr": "updateLocalPortForwardingRule:$siteUpdateLocalPortForwardingRulePayload ",
+                    "type": {
+                        "definition": {
+                            "description": "Rules saved by an update request.",
+                            "enumValues": null,
+                            "fields": {
+                                "localPortForwardingRule": {
+                                    "args": {},
+                                    "deprecationReason": null,
+                                    "description": "Updated rules in request order, with their existing IDs.",
+                                    "id_str": "updateLocalPortForwardingRule___localPortForwardingRule",
+                                    "isDeprecated": false,
+                                    "name": "localPortForwardingRule",
+                                    "path": "updateLocalPortForwardingRule.localPortForwardingRule",
+                                    "requestStr": "$siteLocalPortForwardingRule:[SiteLocalPortForwardingRule!]! ",
+                                    "required": true,
+                                    "responseStr": "localPortForwardingRule:$siteLocalPortForwardingRule ",
+                                    "type": {
+                                        "definition": {
+                                            "description": "A rule that forwards incoming Socket traffic to an internal IPv4 address and port range.",
+                                            "enumValues": null,
+                                            "fields": {
+                                                "allowedRemoteSource": {
+                                                    "args": {},
+                                                    "deprecationReason": null,
+                                                    "description": "Remote sources allowed by this rule. An empty list means the rule applies to any remote source.",
+                                                    "id_str": "updateLocalPortForwardingRule___localPortForwardingRule___allowedRemoteSource",
+                                                    "isDeprecated": false,
+                                                    "name": "allowedRemoteSource",
+                                                    "path": "updateLocalPortForwardingRule.localPortForwardingRule.allowedRemoteSource",
+                                                    "requestStr": "$siteLocalPortForwardingSource:[SiteLocalPortForwardingSource!]! ",
+                                                    "required": true,
+                                                    "responseStr": "allowedRemoteSource:$siteLocalPortForwardingSource ",
+                                                    "type": {
+                                                        "definition": {
+                                                            "description": "An allowed remote source represented by exactly one IPv4 address, subnet, or address range.",
+                                                            "enumValues": null,
+                                                            "fields": {
+                                                                "ip": {
+                                                                    "args": {},
+                                                                    "deprecationReason": null,
+                                                                    "description": "A single IPv4 address.",
+                                                                    "id_str": "updateLocalPortForwardingRule___localPortForwardingRule___allowedRemoteSource___ip",
+                                                                    "isDeprecated": false,
+                                                                    "name": "ip",
+                                                                    "path": "updateLocalPortForwardingRule.localPortForwardingRule.allowedRemoteSource.ip",
+                                                                    "requestStr": "$ip:IPAddress ",
+                                                                    "required": false,
+                                                                    "responseStr": "ip:$ip ",
+                                                                    "type": {
+                                                                        "kind": [
+                                                                            "SCALAR"
+                                                                        ],
+                                                                        "name": "IPAddress",
+                                                                        "non_null": false
+                                                                    },
+                                                                    "varName": "ip"
+                                                                },
+                                                                "ipRange": {
+                                                                    "args": {},
+                                                                    "deprecationReason": null,
+                                                                    "description": "An inclusive range of IPv4 addresses.",
+                                                                    "id_str": "updateLocalPortForwardingRule___localPortForwardingRule___allowedRemoteSource___ipRange",
+                                                                    "isDeprecated": false,
+                                                                    "name": "ipRange",
+                                                                    "path": "updateLocalPortForwardingRule.localPortForwardingRule.allowedRemoteSource.ipRange",
+                                                                    "requestStr": "$ipAddressRange:IpAddressRange ",
+                                                                    "required": false,
+                                                                    "responseStr": "ipRange:$ipAddressRange ",
+                                                                    "type": {
+                                                                        "definition": {
+                                                                            "description": "Inclusive range of IPs",
+                                                                            "enumValues": null,
+                                                                            "fields": {
+                                                                                "from": {
+                                                                                    "args": {},
+                                                                                    "deprecationReason": null,
+                                                                                    "description": null,
+                                                                                    "id_str": "updateLocalPortForwardingRule___localPortForwardingRule___allowedRemoteSource___ipRange___from",
+                                                                                    "isDeprecated": false,
+                                                                                    "name": "from",
+                                                                                    "path": "updateLocalPortForwardingRule.localPortForwardingRule.allowedRemoteSource.ipRange.from",
+                                                                                    "requestStr": "$from:IPAddress! ",
+                                                                                    "required": true,
+                                                                                    "responseStr": "from:$from ",
+                                                                                    "type": {
+                                                                                        "kind": [
+                                                                                            "NON_NULL",
+                                                                                            "SCALAR"
+                                                                                        ],
+                                                                                        "name": "IPAddress",
+                                                                                        "non_null": false
+                                                                                    },
+                                                                                    "varName": "from"
+                                                                                },
+                                                                                "to": {
+                                                                                    "args": {},
+                                                                                    "deprecationReason": null,
+                                                                                    "description": null,
+                                                                                    "id_str": "updateLocalPortForwardingRule___localPortForwardingRule___allowedRemoteSource___ipRange___to",
+                                                                                    "isDeprecated": false,
+                                                                                    "name": "to",
+                                                                                    "path": "updateLocalPortForwardingRule.localPortForwardingRule.allowedRemoteSource.ipRange.to",
+                                                                                    "requestStr": "$to:IPAddress! ",
+                                                                                    "required": true,
+                                                                                    "responseStr": "to:$to ",
+                                                                                    "type": {
+                                                                                        "kind": [
+                                                                                            "NON_NULL",
+                                                                                            "SCALAR"
+                                                                                        ],
+                                                                                        "name": "IPAddress",
+                                                                                        "non_null": false
+                                                                                    },
+                                                                                    "varName": "to"
+                                                                                }
+                                                                            },
+                                                                            "inputFields": null,
+                                                                            "interfaces": {},
+                                                                            "kind": "OBJECT",
+                                                                            "name": "IpAddressRange",
+                                                                            "possibleTypes": null
+                                                                        },
+                                                                        "indexType": "object",
+                                                                        "kind": [
+                                                                            "OBJECT"
+                                                                        ],
+                                                                        "name": "IpAddressRange",
+                                                                        "non_null": false
+                                                                    },
+                                                                    "varName": "ipAddressRange"
+                                                                },
+                                                                "subnet": {
+                                                                    "args": {},
+                                                                    "deprecationReason": null,
+                                                                    "description": "An IPv4 subnet in CIDR notation.",
+                                                                    "id_str": "updateLocalPortForwardingRule___localPortForwardingRule___allowedRemoteSource___subnet",
+                                                                    "isDeprecated": false,
+                                                                    "name": "subnet",
+                                                                    "path": "updateLocalPortForwardingRule.localPortForwardingRule.allowedRemoteSource.subnet",
+                                                                    "requestStr": "$subnet:NetworkSubnet ",
+                                                                    "required": false,
+                                                                    "responseStr": "subnet:$subnet ",
+                                                                    "type": {
+                                                                        "kind": [
+                                                                            "SCALAR"
+                                                                        ],
+                                                                        "name": "NetworkSubnet",
+                                                                        "non_null": false
+                                                                    },
+                                                                    "varName": "subnet"
+                                                                }
+                                                            },
+                                                            "inputFields": null,
+                                                            "interfaces": {},
+                                                            "kind": "OBJECT",
+                                                            "name": "SiteLocalPortForwardingSource",
+                                                            "possibleTypes": null
+                                                        },
+                                                        "indexType": "object",
+                                                        "kind": [
+                                                            "NON_NULL",
+                                                            "LIST",
+                                                            "NON_NULL",
+                                                            "OBJECT"
+                                                        ],
+                                                        "name": "SiteLocalPortForwardingSource",
+                                                        "non_null": false
+                                                    },
+                                                    "varName": "siteLocalPortForwardingSource"
+                                                },
+                                                "externalPortRange": {
+                                                    "args": {},
+                                                    "deprecationReason": null,
+                                                    "description": "Inclusive range of external ports. Equal endpoints represent a single port.",
+                                                    "id_str": "updateLocalPortForwardingRule___localPortForwardingRule___externalPortRange",
+                                                    "isDeprecated": false,
+                                                    "name": "externalPortRange",
+                                                    "path": "updateLocalPortForwardingRule.localPortForwardingRule.externalPortRange",
+                                                    "requestStr": "$portRange:PortRange! ",
+                                                    "required": true,
+                                                    "responseStr": "externalPortRange:$portRange ",
+                                                    "type": {
+                                                        "definition": {
+                                                            "description": "Inclusive network port range",
+                                                            "enumValues": null,
+                                                            "fields": {
+                                                                "from": {
+                                                                    "args": {},
+                                                                    "deprecationReason": null,
+                                                                    "description": "Inclusive first port in the range.",
+                                                                    "id_str": "updateLocalPortForwardingRule___localPortForwardingRule___externalPortRange___from",
+                                                                    "isDeprecated": false,
+                                                                    "name": "from",
+                                                                    "path": "updateLocalPortForwardingRule.localPortForwardingRule.externalPortRange.from",
+                                                                    "requestStr": "$from:Port! ",
+                                                                    "required": true,
+                                                                    "responseStr": "from:$from ",
+                                                                    "type": {
+                                                                        "kind": [
+                                                                            "NON_NULL",
+                                                                            "SCALAR"
+                                                                        ],
+                                                                        "name": "Port",
+                                                                        "non_null": false
+                                                                    },
+                                                                    "varName": "from"
+                                                                },
+                                                                "to": {
+                                                                    "args": {},
+                                                                    "deprecationReason": null,
+                                                                    "description": "Inclusive last port in the range.",
+                                                                    "id_str": "updateLocalPortForwardingRule___localPortForwardingRule___externalPortRange___to",
+                                                                    "isDeprecated": false,
+                                                                    "name": "to",
+                                                                    "path": "updateLocalPortForwardingRule.localPortForwardingRule.externalPortRange.to",
+                                                                    "requestStr": "$to:Port! ",
+                                                                    "required": true,
+                                                                    "responseStr": "to:$to ",
+                                                                    "type": {
+                                                                        "kind": [
+                                                                            "NON_NULL",
+                                                                            "SCALAR"
+                                                                        ],
+                                                                        "name": "Port",
+                                                                        "non_null": false
+                                                                    },
+                                                                    "varName": "to"
+                                                                }
+                                                            },
+                                                            "inputFields": null,
+                                                            "interfaces": {},
+                                                            "kind": "OBJECT",
+                                                            "name": "PortRange",
+                                                            "possibleTypes": null
+                                                        },
+                                                        "indexType": "object",
+                                                        "kind": [
+                                                            "NON_NULL",
+                                                            "OBJECT"
+                                                        ],
+                                                        "name": "PortRange",
+                                                        "non_null": false
+                                                    },
+                                                    "varName": "portRange"
+                                                },
+                                                "id": {
+                                                    "args": {},
+                                                    "deprecationReason": null,
+                                                    "description": "Stable identifier of the rule.",
+                                                    "id_str": "updateLocalPortForwardingRule___localPortForwardingRule___id",
+                                                    "isDeprecated": false,
+                                                    "name": "id",
+                                                    "path": "updateLocalPortForwardingRule.localPortForwardingRule.id",
+                                                    "requestStr": "$id:ID! ",
+                                                    "required": true,
+                                                    "responseStr": "id:$id ",
+                                                    "type": {
+                                                        "kind": [
+                                                            "NON_NULL",
+                                                            "SCALAR"
+                                                        ],
+                                                        "name": "ID",
+                                                        "non_null": false
+                                                    },
+                                                    "varName": "id"
+                                                },
+                                                "internalIp": {
+                                                    "args": {},
+                                                    "deprecationReason": null,
+                                                    "description": "IPv4 address of the internal destination.",
+                                                    "id_str": "updateLocalPortForwardingRule___localPortForwardingRule___internalIp",
+                                                    "isDeprecated": false,
+                                                    "name": "internalIp",
+                                                    "path": "updateLocalPortForwardingRule.localPortForwardingRule.internalIp",
+                                                    "requestStr": "$internalIp:IPAddress! ",
+                                                    "required": true,
+                                                    "responseStr": "internalIp:$internalIp ",
+                                                    "type": {
+                                                        "kind": [
+                                                            "NON_NULL",
+                                                            "SCALAR"
+                                                        ],
+                                                        "name": "IPAddress",
+                                                        "non_null": false
+                                                    },
+                                                    "varName": "internalIp"
+                                                },
+                                                "internalPortRange": {
+                                                    "args": {},
+                                                    "deprecationReason": null,
+                                                    "description": "Inclusive range of destination ports. It contains the same number of ports as the external range.",
+                                                    "id_str": "updateLocalPortForwardingRule___localPortForwardingRule___internalPortRange",
+                                                    "isDeprecated": false,
+                                                    "name": "internalPortRange",
+                                                    "path": "updateLocalPortForwardingRule.localPortForwardingRule.internalPortRange",
+                                                    "requestStr": "$portRange:PortRange! ",
+                                                    "required": true,
+                                                    "responseStr": "internalPortRange:$portRange ",
+                                                    "type": {
+                                                        "definition": {
+                                                            "description": "Inclusive network port range",
+                                                            "enumValues": null,
+                                                            "fields": {
+                                                                "from": {
+                                                                    "args": {},
+                                                                    "deprecationReason": null,
+                                                                    "description": "Inclusive first port in the range.",
+                                                                    "id_str": "updateLocalPortForwardingRule___localPortForwardingRule___internalPortRange___from",
+                                                                    "isDeprecated": false,
+                                                                    "name": "from",
+                                                                    "path": "updateLocalPortForwardingRule.localPortForwardingRule.internalPortRange.from",
+                                                                    "requestStr": "$from:Port! ",
+                                                                    "required": true,
+                                                                    "responseStr": "from:$from ",
+                                                                    "type": {
+                                                                        "kind": [
+                                                                            "NON_NULL",
+                                                                            "SCALAR"
+                                                                        ],
+                                                                        "name": "Port",
+                                                                        "non_null": false
+                                                                    },
+                                                                    "varName": "from"
+                                                                },
+                                                                "to": {
+                                                                    "args": {},
+                                                                    "deprecationReason": null,
+                                                                    "description": "Inclusive last port in the range.",
+                                                                    "id_str": "updateLocalPortForwardingRule___localPortForwardingRule___internalPortRange___to",
+                                                                    "isDeprecated": false,
+                                                                    "name": "to",
+                                                                    "path": "updateLocalPortForwardingRule.localPortForwardingRule.internalPortRange.to",
+                                                                    "requestStr": "$to:Port! ",
+                                                                    "required": true,
+                                                                    "responseStr": "to:$to ",
+                                                                    "type": {
+                                                                        "kind": [
+                                                                            "NON_NULL",
+                                                                            "SCALAR"
+                                                                        ],
+                                                                        "name": "Port",
+                                                                        "non_null": false
+                                                                    },
+                                                                    "varName": "to"
+                                                                }
+                                                            },
+                                                            "inputFields": null,
+                                                            "interfaces": {},
+                                                            "kind": "OBJECT",
+                                                            "name": "PortRange",
+                                                            "possibleTypes": null
+                                                        },
+                                                        "indexType": "object",
+                                                        "kind": [
+                                                            "NON_NULL",
+                                                            "OBJECT"
+                                                        ],
+                                                        "name": "PortRange",
+                                                        "non_null": false
+                                                    },
+                                                    "varName": "portRange"
+                                                },
+                                                "name": {
+                                                    "args": {},
+                                                    "deprecationReason": null,
+                                                    "description": "Display name of the rule.",
+                                                    "id_str": "updateLocalPortForwardingRule___localPortForwardingRule___name",
+                                                    "isDeprecated": false,
+                                                    "name": "name",
+                                                    "path": "updateLocalPortForwardingRule.localPortForwardingRule.name",
+                                                    "requestStr": "$name:String! ",
+                                                    "required": true,
+                                                    "responseStr": "name:$name ",
+                                                    "type": {
+                                                        "kind": [
+                                                            "NON_NULL",
+                                                            "SCALAR"
+                                                        ],
+                                                        "name": "String",
+                                                        "non_null": false
+                                                    },
+                                                    "varName": "name"
+                                                }
+                                            },
+                                            "inputFields": null,
+                                            "interfaces": {},
+                                            "kind": "OBJECT",
+                                            "name": "SiteLocalPortForwardingRule",
+                                            "possibleTypes": null
+                                        },
+                                        "indexType": "object",
+                                        "kind": [
+                                            "NON_NULL",
+                                            "LIST",
+                                            "NON_NULL",
+                                            "OBJECT"
+                                        ],
+                                        "name": "SiteLocalPortForwardingRule",
+                                        "non_null": false
+                                    },
+                                    "varName": "siteLocalPortForwardingRule"
+                                }
+                            },
+                            "inputFields": null,
+                            "interfaces": {},
+                            "kind": "OBJECT",
+                            "name": "SiteUpdateLocalPortForwardingRulePayload",
+                            "possibleTypes": null
+                        },
+                        "indexType": "object",
+                        "kind": [
+                            "OBJECT"
+                        ],
+                        "name": "SiteUpdateLocalPortForwardingRulePayload",
+                        "non_null": false
+                    },
+                    "varName": "siteUpdateLocalPortForwardingRulePayload"
+                }
+            },
+            "inputFields": null,
+            "interfaces": [],
+            "kind": "OBJECT",
+            "name": "SiteMutations",
+            "possibleTypes": null
+        },
+        "indexType": "object",
+        "kind": [
+            "NON_NULL",
+            "OBJECT"
+        ],
+        "name": "SiteMutations",
+        "non_null": false
+    },
+    "variablesPayload": {
+        "siteUpdateLocalPortForwardingRuleInput": {
+            "localPortForwardingRule": [
+                {
+                    "allowedRemoteSource": [
+                        {
+                            "ip": "192.0.2.1",
+                            "ipRange": {
+                                "from": "192.0.2.1",
+                                "to": "192.0.2.1"
+                            },
+                            "subnet": "192.0.2.0/24"
+                        }
+                    ],
+                    "externalPortRange": {
+                        "from": 443,
+                        "to": 443
+                    },
+                    "id": "id",
+                    "internalIp": "192.0.2.1",
+                    "internalPortRange": {
+                        "from": 443,
+                        "to": 443
+                    },
+                    "name": "string"
+                }
+            ],
+            "site": {
+                "by": "ID",
+                "input": "string"
+            }
+        }
+    }
+}

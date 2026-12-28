@@ -23,5 +23,5 @@ catocli mutation licensing startServiceTrial '{
 
 #### Operation Arguments for mutation.licensing.startServiceTrial ####
 
-`accountId` [ID] - (required) N/A
-`licensingStartServiceTrialInput` [LicensingStartServiceTrialInput] - (required) N/A
+`accountId` [ID] - (required) Identifier of the account in which to perform the operation.
+`licensingStartServiceTrialInput` [LicensingStartServiceTrialInput] - (required) Input values for starting the service trial.

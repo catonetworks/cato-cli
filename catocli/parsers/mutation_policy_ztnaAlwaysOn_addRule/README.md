@@ -67,5 +67,5 @@ catocli mutation policy ztnaAlwaysOn addRule '{
 #### Operation Arguments for mutation.policy.ztnaAlwaysOn.addRule ####
 
 `accountId` [ID] - (required) Identifier of the account whose policy configuration is changed.
-`ztnaAlwaysOnAddRuleInput` [ZtnaAlwaysOnAddRuleInput] - (required) Parameters for this policy operation.
+`ztnaAlwaysOnAddRuleInput` [ZtnaAlwaysOnAddRuleInput] - (required) The input that supplies the requested policy change or query options.
 `ztnaAlwaysOnPolicyMutationInput` [ZtnaAlwaysOnPolicyMutationInput] - (required) Parameters for this policy operation.

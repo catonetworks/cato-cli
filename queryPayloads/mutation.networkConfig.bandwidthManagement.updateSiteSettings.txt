@@ -1,0 +1,58 @@
+mutation networkConfigBandwidthManagementUpdateSiteSettings ( $accountId:ID! $networkConfigBandwidthManagementUpdateSiteSettingsInput:NetworkConfigBandwidthManagementUpdateSiteSettingsInput!) {
+	networkConfig ( accountId:$accountId ) {
+		bandwidthManagement {
+			updateSiteSettings ( input:$networkConfigBandwidthManagementUpdateSiteSettingsInput   ) {
+				siteSetting {
+					id
+					site {
+						id
+						name
+					}
+					useSingleWanQosPolicy
+					inherited
+					allWanOverride {
+						priority {
+							id
+							name
+						}
+						settings {
+							limitType
+							upload {
+								scale
+								value
+							}
+							download {
+								scale
+								value
+							}
+							dscpRemarking
+							dscpRemarkingOuterHeader
+						}
+					}
+					interfaceOverride {
+						interfaceId
+						override {
+							priority {
+								id
+								name
+							}
+							settings {
+								limitType
+								upload {
+									scale
+									value
+								}
+								download {
+									scale
+									value
+								}
+								dscpRemarking
+								dscpRemarkingOuterHeader
+							}
+						}
+					}
+				}
+			}
+		}
+	}	
+}

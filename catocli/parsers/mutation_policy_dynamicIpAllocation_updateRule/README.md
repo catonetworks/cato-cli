@@ -69,4 +69,4 @@ catocli mutation policy dynamicIpAllocation updateRule '{
 
 `accountId` [ID] - (required) Identifier of the account whose policy configuration is changed.
 `dynamicIpAllocationPolicyMutationInput` [DynamicIpAllocationPolicyMutationInput] - (required) Parameters for this policy operation.
-`dynamicIpAllocationUpdateRuleInput` [DynamicIpAllocationUpdateRuleInput] - (required) Parameters for this policy operation.
+`dynamicIpAllocationUpdateRuleInput` [DynamicIpAllocationUpdateRuleInput] - (required) The input that supplies the requested policy change or query options.

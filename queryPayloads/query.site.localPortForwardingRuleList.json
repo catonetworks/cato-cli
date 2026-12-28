@@ -1,0 +1,36 @@
+{
+    "operationName": "siteLocalPortForwardingRuleList",
+    "query": "query siteLocalPortForwardingRuleList ( $accountId:ID! $siteLocalPortForwardingRuleListInput:SiteLocalPortForwardingRuleListInput!) {\n\tsite ( accountId:$accountId ) {\n\t\tlocalPortForwardingRuleList ( input:$siteLocalPortForwardingRuleListInput  )  {\n\t\t\titems {\n\t\t\t\tid\n\t\t\t\tname\n\t\t\t\tinternalIp\n\t\t\t\tinternalPortRange {\n\t\t\t\t\tfrom\n\t\t\t\t\tto\n\t\t\t\t}\n\t\t\t\texternalPortRange {\n\t\t\t\t\tfrom\n\t\t\t\t\tto\n\t\t\t\t}\n\t\t\t\tallowedRemoteSource {\n\t\t\t\t\tip\n\t\t\t\t\tsubnet\n\t\t\t\t\tipRange {\n\t\t\t\t\t\tfrom\n\t\t\t\t\t\tto\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t}\n\t\t\tpaging {\n\t\t\t\ttotal\n\t\t\t}\n\t\t}\n\t}\t\n}",
+    "variables": {
+        "siteLocalPortForwardingRuleListInput": {
+            "filter": {
+                "name": {
+                    "eq": "string",
+                    "in": [
+                        "string1",
+                        "string2"
+                    ],
+                    "neq": "string",
+                    "nin": [
+                        "string1",
+                        "string2"
+                    ]
+                },
+                "site": {
+                    "by": "ID",
+                    "input": "string"
+                }
+            },
+            "paging": {
+                "from": 1,
+                "limit": 1
+            },
+            "sort": {
+                "name": {
+                    "direction": "ASC",
+                    "priority": 1
+                }
+            }
+        }
+    }
+}

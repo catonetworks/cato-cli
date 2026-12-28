@@ -1,0 +1,33 @@
+mutation policyCatalogPublishExecutionReview ( $accountId:ID! $policyCatalogPublishExecutionReviewInput:PolicyCatalogPublishExecutionReviewInput!) {
+	policyCatalog ( accountId:$accountId ) {
+		publishExecutionReview ( input:$policyCatalogPublishExecutionReviewInput  )  {
+			execution {
+				id
+				displayRunId
+				useCaseId
+				version
+				status
+				policy {
+					policyType
+					revisionId
+					ruleId
+					publishOutcome
+				}
+				rollback {
+					status
+					policy {
+						policyType
+						rollbackRevisionId
+						removedRuleId
+						outcome
+					}
+				}
+			}
+			error {
+				code
+				message
+				runId
+			}
+		}
+	}	
+}

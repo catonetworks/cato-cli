@@ -1,0 +1,61 @@
+query networkConfigBandwidthManagementSiteSettingsList ( $accountId:ID! $networkConfigBandwidthManagementSiteSettingsListInput:NetworkConfigBandwidthManagementSiteSettingsListInput!) {
+	networkConfig ( accountId:$accountId ) {
+		bandwidthManagement {
+			siteSettingsList ( input:$networkConfigBandwidthManagementSiteSettingsListInput   ) {
+				items {
+					id
+					site {
+						id
+						name
+					}
+					useSingleWanQosPolicy
+					inherited
+					allWanOverride {
+						priority {
+							id
+							name
+						}
+						settings {
+							limitType
+							upload {
+								scale
+								value
+							}
+							download {
+								scale
+								value
+							}
+							dscpRemarking
+							dscpRemarkingOuterHeader
+						}
+					}
+					interfaceOverride {
+						interfaceId
+						override {
+							priority {
+								id
+								name
+							}
+							settings {
+								limitType
+								upload {
+									scale
+									value
+								}
+								download {
+									scale
+									value
+								}
+								dscpRemarking
+								dscpRemarkingOuterHeader
+							}
+						}
+					}
+				}
+				paging {
+					total
+				}
+			}
+		}
+	}	
+}

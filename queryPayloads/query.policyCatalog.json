@@ -1,0 +1,110 @@
+{
+    "operationName": "policyCatalog",
+    "query": "query policyCatalog ( $accountId:ID! $policyCatalogGroupListInput:PolicyCatalogGroupListInput! $policyCatalogUseCaseListInput:PolicyCatalogUseCaseListInput! $id:ID!) {\n\tpolicyCatalog ( accountId:$accountId ) {\n\t\tmetadata {\n\t\t\tdomain {\n\t\t\t\tid\n\t\t\t\tdisplayName\n\t\t\t\tdescription\n\t\t\t}\n\t\t\tcompliance {\n\t\t\t\tid\n\t\t\t\tdisplayName\n\t\t\t\tdescription\n\t\t\t}\n\t\t\tcriticality {\n\t\t\t\tid\n\t\t\t\tdisplayName\n\t\t\t\tdescription\n\t\t\t}\n\t\t}\n\t\tgroupList ( input:$policyCatalogGroupListInput  )  {\n\t\t\titems {\n\t\t\t\tid\n\t\t\t\ttype\n\t\t\t\tuseCaseCount\n\t\t\t\tappliedUseCaseCount\n\t\t\t}\n\t\t\tpaging {\n\t\t\t\ttotal\n\t\t\t}\n\t\t}\n\t\tuseCaseList ( input:$policyCatalogUseCaseListInput  )  {\n\t\t\titems {\n\t\t\t\tid\n\t\t\t\tversion\n\t\t\t\tlatestRun {\n\t\t\t\t\tstatus\n\t\t\t\t\tversion\n\t\t\t\t\tpublishedPolicyCount\n\t\t\t\t\tdate\n\t\t\t\t}\n\t\t\t\ttitle\n\t\t\t\tdescription\n\t\t\t\tcriticality\n\t\t\t\tdomain\n\t\t\t\tcompliance\n\t\t\t\tuserInput {\n\t\t\t\t\tid\n\t\t\t\t\tdisplayName\n\t\t\t\t\tuiRepresentation\n\t\t\t\t\tdataType\n\t\t\t\t\tuserInputRequired\n\t\t\t\t\tdefaultValue\n\t\t\t\t\thelp\n\t\t\t\t\tplaceholder\n\t\t\t\t\toption {\n\t\t\t\t\t\tdisplayName\n\t\t\t\t\t\tvalue\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t\tknownLimitation\n\t\t\t\tpolicy {\n\t\t\t\t\tpolicyType\n\t\t\t\t\thasMissingLicenses\n\t\t\t\t\thasMissingPermissions\n\t\t\t\t\thasDisabledPolicy\n\t\t\t\t\trule {\n\t\t\t\t\t\tname\n\t\t\t\t\t\tdescription\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t}\n\t\t\tpaging {\n\t\t\t\ttotal\n\t\t\t}\n\t\t}\n\t\tuseCase ( id:$id  )  {\n\t\t\tid\n\t\t\tversion\n\t\t\tlatestRun {\n\t\t\t\tstatus\n\t\t\t\tversion\n\t\t\t\tpublishedPolicyCount\n\t\t\t\tdate\n\t\t\t}\n\t\t\ttitle\n\t\t\tdescription\n\t\t\tcriticality\n\t\t\tdomain\n\t\t\tcompliance\n\t\t\tuserInput {\n\t\t\t\tid\n\t\t\t\tdisplayName\n\t\t\t\tuiRepresentation\n\t\t\t\tdataType\n\t\t\t\tuserInputRequired\n\t\t\t\tdefaultValue\n\t\t\t\thelp\n\t\t\t\tplaceholder\n\t\t\t\toption {\n\t\t\t\t\tdisplayName\n\t\t\t\t\tvalue\n\t\t\t\t}\n\t\t\t}\n\t\t\tknownLimitation\n\t\t\tpolicy {\n\t\t\t\tpolicyType\n\t\t\t\thasMissingLicenses\n\t\t\t\thasMissingPermissions\n\t\t\t\thasDisabledPolicy\n\t\t\t\trule {\n\t\t\t\t\tname\n\t\t\t\t\tdescription\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t}\t\n}",
+    "variables": {
+        "id": "id",
+        "policyCatalogGroupListInput": {
+            "filter": {
+                "type": "DOMAIN"
+            },
+            "paging": {
+                "from": 1,
+                "limit": 1
+            },
+            "sort": {
+                "useCaseCount": {
+                    "direction": "ASC",
+                    "priority": 1
+                }
+            }
+        },
+        "policyCatalogUseCaseListInput": {
+            "filter": {
+                "compliance": [
+                    {
+                        "eq": "id",
+                        "in": [
+                            "id1",
+                            "id2"
+                        ],
+                        "neq": "id",
+                        "nin": [
+                            "id1",
+                            "id2"
+                        ]
+                    }
+                ],
+                "criticality": [
+                    {
+                        "eq": "string",
+                        "in": [
+                            "string1",
+                            "string2"
+                        ],
+                        "neq": "string",
+                        "nin": [
+                            "string1",
+                            "string2"
+                        ]
+                    }
+                ],
+                "domain": [
+                    {
+                        "eq": "id",
+                        "in": [
+                            "id1",
+                            "id2"
+                        ],
+                        "neq": "id",
+                        "nin": [
+                            "id1",
+                            "id2"
+                        ]
+                    }
+                ],
+                "id": [
+                    {
+                        "eq": "id",
+                        "in": [
+                            "id1",
+                            "id2"
+                        ],
+                        "neq": "id",
+                        "nin": [
+                            "id1",
+                            "id2"
+                        ]
+                    }
+                ],
+                "title": [
+                    {
+                        "eq": "string",
+                        "in": [
+                            "string1",
+                            "string2"
+                        ],
+                        "neq": "string",
+                        "nin": [
+                            "string1",
+                            "string2"
+                        ]
+                    }
+                ]
+            },
+            "paging": {
+                "from": 1,
+                "limit": 1
+            },
+            "sort": {
+                "id": {
+                    "direction": "ASC",
+                    "priority": 1
+                },
+                "title": {
+                    "direction": "ASC",
+                    "priority": 1
+                }
+            }
+        }
+    }
+}

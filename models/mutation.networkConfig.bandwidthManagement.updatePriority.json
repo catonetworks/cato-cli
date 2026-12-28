@@ -1,0 +1,1915 @@
+{
+    "args": {
+        "accountId": {
+            "defaultValue": null,
+            "description": "ID of the account whose network configuration is modified.",
+            "id_str": "accountId",
+            "name": "accountId",
+            "path": "accountId",
+            "requestStr": "$accountId:ID! ",
+            "required": true,
+            "responseStr": "accountId:$accountId ",
+            "type": {
+                "kind": [
+                    "NON_NULL",
+                    "SCALAR"
+                ],
+                "name": "ID",
+                "non_null": false
+            },
+            "varName": "accountId"
+        }
+    },
+    "childOperations": {
+        "bandwidthManagement": {
+            "args": {},
+            "deprecationReason": null,
+            "description": "Bandwidth Management write operations.",
+            "isDeprecated": false,
+            "name": "bandwidthManagement",
+            "type": {
+                "kind": "NON_NULL",
+                "name": null,
+                "ofType": {
+                    "kind": "OBJECT",
+                    "name": "NetworkConfigBandwidthManagementMutations",
+                    "ofType": null
+                }
+            }
+        },
+        "updatePriority": {
+            "args": {
+                "updatePriority___input": {
+                    "defaultValue": null,
+                    "description": null,
+                    "id_str": "updatePriority___input",
+                    "name": "input",
+                    "path": "updatePriority.input",
+                    "requestStr": "$networkConfigBandwidthManagementUpdatePriorityInput:NetworkConfigBandwidthManagementUpdatePriorityInput! ",
+                    "required": true,
+                    "responseStr": "input:$networkConfigBandwidthManagementUpdatePriorityInput ",
+                    "type": {
+                        "definition": {
+                            "description": "Priorities to update. The list must not be empty.",
+                            "enumValues": null,
+                            "fields": null,
+                            "inputFields": {
+                                "priority": {
+                                    "defaultValue": null,
+                                    "description": "Priority changes. Each priority may appear once.",
+                                    "id_str": "updatePriority___input___priority",
+                                    "name": "priority",
+                                    "path": "updatePriority.input.priority",
+                                    "requestStr": "$networkConfigBandwidthManagementPriorityUpdateInput:[NetworkConfigBandwidthManagementPriorityUpdateInput!]! ",
+                                    "required": true,
+                                    "responseStr": "priority:$networkConfigBandwidthManagementPriorityUpdateInput ",
+                                    "type": {
+                                        "definition": {
+                                            "description": "Account priority changes. Omitted fields remain unchanged; null is invalid except for dscpRemarking. Writing either DSCP field, including clearing dscpRemarking, requires DSCP remarking to be enabled for the account.",
+                                            "enumValues": null,
+                                            "fields": null,
+                                            "inputFields": {
+                                                "download": {
+                                                    "defaultValue": null,
+                                                    "description": "Download bandwidth configuration.",
+                                                    "id_str": "updatePriority___input___priority___download",
+                                                    "name": "download",
+                                                    "path": "updatePriority.input.priority.download",
+                                                    "requestStr": "$networkConfigBandwidthManagementLimitInput:NetworkConfigBandwidthManagementLimitInput ",
+                                                    "required": false,
+                                                    "responseStr": "download:$networkConfigBandwidthManagementLimitInput ",
+                                                    "type": {
+                                                        "definition": {
+                                                            "description": "Bandwidth limit changes. Changing units requires a value. On create, specifying units also requires a value. Null fields are invalid.",
+                                                            "enumValues": null,
+                                                            "fields": null,
+                                                            "inputFields": {
+                                                                "scale": {
+                                                                    "defaultValue": null,
+                                                                    "description": "Whole Mbps or percentage units.",
+                                                                    "id_str": "updatePriority___input___priority___download___scale",
+                                                                    "name": "scale",
+                                                                    "path": "updatePriority.input.priority.download.scale",
+                                                                    "requestStr": "$scale:NetworkConfigBandwidthManagementScale ",
+                                                                    "required": false,
+                                                                    "responseStr": "scale:$scale ",
+                                                                    "type": {
+                                                                        "definition": {
+                                                                            "description": "Bandwidth value units.",
+                                                                            "enumValues": [
+                                                                                {
+                                                                                    "deprecationReason": null,
+                                                                                    "description": "Whole Mbps, from 1 through 2147483647.",
+                                                                                    "isDeprecated": false,
+                                                                                    "name": "ABSOLUTE"
+                                                                                },
+                                                                                {
+                                                                                    "deprecationReason": null,
+                                                                                    "description": "Whole percentage, from 1 through 100.",
+                                                                                    "isDeprecated": false,
+                                                                                    "name": "RELATIVE"
+                                                                                }
+                                                                            ],
+                                                                            "fields": null,
+                                                                            "inputFields": null,
+                                                                            "interfaces": null,
+                                                                            "kind": "ENUM",
+                                                                            "name": "NetworkConfigBandwidthManagementScale",
+                                                                            "possibleTypes": null
+                                                                        },
+                                                                        "indexType": "enum",
+                                                                        "kind": [
+                                                                            "ENUM"
+                                                                        ],
+                                                                        "name": "NetworkConfigBandwidthManagementScale",
+                                                                        "non_null": false
+                                                                    },
+                                                                    "varName": "scale"
+                                                                },
+                                                                "value": {
+                                                                    "defaultValue": null,
+                                                                    "description": "Whole number: RELATIVE 1\u2013100; ABSOLUTE 1\u20132147483647.",
+                                                                    "id_str": "updatePriority___input___priority___download___value",
+                                                                    "name": "value",
+                                                                    "path": "updatePriority.input.priority.download.value",
+                                                                    "requestStr": "$value:Int ",
+                                                                    "required": false,
+                                                                    "responseStr": "value:$value ",
+                                                                    "type": {
+                                                                        "kind": [
+                                                                            "SCALAR"
+                                                                        ],
+                                                                        "name": "Int",
+                                                                        "non_null": false
+                                                                    },
+                                                                    "varName": "value"
+                                                                }
+                                                            },
+                                                            "interfaces": null,
+                                                            "kind": "INPUT_OBJECT",
+                                                            "name": "NetworkConfigBandwidthManagementLimitInput",
+                                                            "possibleTypes": null
+                                                        },
+                                                        "indexType": "input_object",
+                                                        "kind": [
+                                                            "INPUT_OBJECT"
+                                                        ],
+                                                        "name": "NetworkConfigBandwidthManagementLimitInput",
+                                                        "non_null": false
+                                                    },
+                                                    "varName": "networkConfigBandwidthManagementLimitInput"
+                                                },
+                                                "dscpRemarking": {
+                                                    "defaultValue": null,
+                                                    "description": "DSCP codepoint. Null disables remarking; omitted outer-header settings remain unchanged. Supported values: 0, 1, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30, 32, 34, 36, 38, 40, 44, 45, 46, 48, 56.",
+                                                    "id_str": "updatePriority___input___priority___dscpRemarking",
+                                                    "name": "dscpRemarking",
+                                                    "path": "updatePriority.input.priority.dscpRemarking",
+                                                    "requestStr": "$dscpRemarking:Int ",
+                                                    "required": false,
+                                                    "responseStr": "dscpRemarking:$dscpRemarking ",
+                                                    "type": {
+                                                        "kind": [
+                                                            "SCALAR"
+                                                        ],
+                                                        "name": "Int",
+                                                        "non_null": false
+                                                    },
+                                                    "varName": "dscpRemarking"
+                                                },
+                                                "dscpRemarkingOuterHeader": {
+                                                    "defaultValue": null,
+                                                    "description": "Whether to also remark the outer IP header. Retained while DSCP remarking is disabled. Null is invalid.",
+                                                    "id_str": "updatePriority___input___priority___dscpRemarkingOuterHeader",
+                                                    "name": "dscpRemarkingOuterHeader",
+                                                    "path": "updatePriority.input.priority.dscpRemarkingOuterHeader",
+                                                    "requestStr": "$dscpRemarkingOuterHeader:Boolean ",
+                                                    "required": false,
+                                                    "responseStr": "dscpRemarkingOuterHeader:$dscpRemarkingOuterHeader ",
+                                                    "type": {
+                                                        "kind": [
+                                                            "SCALAR"
+                                                        ],
+                                                        "name": "Boolean",
+                                                        "non_null": false
+                                                    },
+                                                    "varName": "dscpRemarkingOuterHeader"
+                                                },
+                                                "limitType": {
+                                                    "defaultValue": null,
+                                                    "description": "When to apply bandwidth limits. Enabling limits from NO_LIMIT requires upload and download values.",
+                                                    "id_str": "updatePriority___input___priority___limitType",
+                                                    "name": "limitType",
+                                                    "path": "updatePriority.input.priority.limitType",
+                                                    "requestStr": "$limitType:NetworkConfigBandwidthManagementLimitType ",
+                                                    "required": false,
+                                                    "responseStr": "limitType:$limitType ",
+                                                    "type": {
+                                                        "definition": {
+                                                            "description": "When bandwidth limits apply.",
+                                                            "enumValues": [
+                                                                {
+                                                                    "deprecationReason": null,
+                                                                    "description": "No bandwidth limit. Upload and download values are retained.",
+                                                                    "isDeprecated": false,
+                                                                    "name": "NO_LIMIT"
+                                                                },
+                                                                {
+                                                                    "deprecationReason": null,
+                                                                    "description": "Always apply the bandwidth limit.",
+                                                                    "isDeprecated": false,
+                                                                    "name": "ALWAYS_LIMIT"
+                                                                },
+                                                                {
+                                                                    "deprecationReason": null,
+                                                                    "description": "Apply the bandwidth limit during congestion.",
+                                                                    "isDeprecated": false,
+                                                                    "name": "LIMIT_WHEN_CONGESTED"
+                                                                }
+                                                            ],
+                                                            "fields": null,
+                                                            "inputFields": null,
+                                                            "interfaces": null,
+                                                            "kind": "ENUM",
+                                                            "name": "NetworkConfigBandwidthManagementLimitType",
+                                                            "possibleTypes": null
+                                                        },
+                                                        "indexType": "enum",
+                                                        "kind": [
+                                                            "ENUM"
+                                                        ],
+                                                        "name": "NetworkConfigBandwidthManagementLimitType",
+                                                        "non_null": false
+                                                    },
+                                                    "varName": "limitType"
+                                                },
+                                                "priority": {
+                                                    "defaultValue": null,
+                                                    "description": "New priority number, 2\u2013254.",
+                                                    "id_str": "updatePriority___input___priority___priority",
+                                                    "name": "priority",
+                                                    "path": "updatePriority.input.priority.priority",
+                                                    "requestStr": "$priority:Int ",
+                                                    "required": false,
+                                                    "responseStr": "priority:$priority ",
+                                                    "type": {
+                                                        "kind": [
+                                                            "SCALAR"
+                                                        ],
+                                                        "name": "Int",
+                                                        "non_null": false
+                                                    },
+                                                    "varName": "priority"
+                                                },
+                                                "ref": {
+                                                    "defaultValue": null,
+                                                    "description": "The priority to update, by ID or numeric name.",
+                                                    "id_str": "updatePriority___input___priority___ref",
+                                                    "name": "ref",
+                                                    "path": "updatePriority.input.priority.ref",
+                                                    "requestStr": "$bandwidthManagementRefInput:BandwidthManagementRefInput! ",
+                                                    "required": true,
+                                                    "responseStr": "ref:$bandwidthManagementRefInput ",
+                                                    "type": {
+                                                        "definition": {
+                                                            "description": null,
+                                                            "enumValues": null,
+                                                            "fields": null,
+                                                            "inputFields": {
+                                                                "by": {
+                                                                    "defaultValue": "ID",
+                                                                    "description": null,
+                                                                    "id_str": "updatePriority___input___priority___ref___by",
+                                                                    "name": "by",
+                                                                    "path": "updatePriority.input.priority.ref.by",
+                                                                    "requestStr": "$by:ObjectRefBy! ",
+                                                                    "required": true,
+                                                                    "responseStr": "by:$by ",
+                                                                    "type": {
+                                                                        "definition": {
+                                                                            "description": "Specifies whether an object is identified by its ID or name.",
+                                                                            "enumValues": [
+                                                                                {
+                                                                                    "deprecationReason": null,
+                                                                                    "description": null,
+                                                                                    "isDeprecated": false,
+                                                                                    "name": "ID"
+                                                                                },
+                                                                                {
+                                                                                    "deprecationReason": null,
+                                                                                    "description": null,
+                                                                                    "isDeprecated": false,
+                                                                                    "name": "NAME"
+                                                                                }
+                                                                            ],
+                                                                            "fields": null,
+                                                                            "inputFields": null,
+                                                                            "interfaces": null,
+                                                                            "kind": "ENUM",
+                                                                            "name": "ObjectRefBy",
+                                                                            "possibleTypes": null
+                                                                        },
+                                                                        "indexType": "enum",
+                                                                        "kind": [
+                                                                            "NON_NULL",
+                                                                            "ENUM"
+                                                                        ],
+                                                                        "name": "ObjectRefBy",
+                                                                        "non_null": false
+                                                                    },
+                                                                    "varName": "by"
+                                                                },
+                                                                "input": {
+                                                                    "defaultValue": null,
+                                                                    "description": null,
+                                                                    "id_str": "updatePriority___input___priority___ref___input",
+                                                                    "name": "input",
+                                                                    "path": "updatePriority.input.priority.ref.input",
+                                                                    "requestStr": "$input:String! ",
+                                                                    "required": true,
+                                                                    "responseStr": "input:$input ",
+                                                                    "type": {
+                                                                        "kind": [
+                                                                            "NON_NULL",
+                                                                            "SCALAR"
+                                                                        ],
+                                                                        "name": "String",
+                                                                        "non_null": false
+                                                                    },
+                                                                    "varName": "input"
+                                                                }
+                                                            },
+                                                            "interfaces": null,
+                                                            "kind": "INPUT_OBJECT",
+                                                            "name": "BandwidthManagementRefInput",
+                                                            "possibleTypes": null
+                                                        },
+                                                        "indexType": "input_object",
+                                                        "kind": [
+                                                            "NON_NULL",
+                                                            "INPUT_OBJECT"
+                                                        ],
+                                                        "name": "BandwidthManagementRefInput",
+                                                        "non_null": false
+                                                    },
+                                                    "varName": "bandwidthManagementRefInput"
+                                                },
+                                                "upload": {
+                                                    "defaultValue": null,
+                                                    "description": "Upload bandwidth configuration.",
+                                                    "id_str": "updatePriority___input___priority___upload",
+                                                    "name": "upload",
+                                                    "path": "updatePriority.input.priority.upload",
+                                                    "requestStr": "$networkConfigBandwidthManagementLimitInput:NetworkConfigBandwidthManagementLimitInput ",
+                                                    "required": false,
+                                                    "responseStr": "upload:$networkConfigBandwidthManagementLimitInput ",
+                                                    "type": {
+                                                        "definition": {
+                                                            "description": "Bandwidth limit changes. Changing units requires a value. On create, specifying units also requires a value. Null fields are invalid.",
+                                                            "enumValues": null,
+                                                            "fields": null,
+                                                            "inputFields": {
+                                                                "scale": {
+                                                                    "defaultValue": null,
+                                                                    "description": "Whole Mbps or percentage units.",
+                                                                    "id_str": "updatePriority___input___priority___upload___scale",
+                                                                    "name": "scale",
+                                                                    "path": "updatePriority.input.priority.upload.scale",
+                                                                    "requestStr": "$scale:NetworkConfigBandwidthManagementScale ",
+                                                                    "required": false,
+                                                                    "responseStr": "scale:$scale ",
+                                                                    "type": {
+                                                                        "definition": {
+                                                                            "description": "Bandwidth value units.",
+                                                                            "enumValues": [
+                                                                                {
+                                                                                    "deprecationReason": null,
+                                                                                    "description": "Whole Mbps, from 1 through 2147483647.",
+                                                                                    "isDeprecated": false,
+                                                                                    "name": "ABSOLUTE"
+                                                                                },
+                                                                                {
+                                                                                    "deprecationReason": null,
+                                                                                    "description": "Whole percentage, from 1 through 100.",
+                                                                                    "isDeprecated": false,
+                                                                                    "name": "RELATIVE"
+                                                                                }
+                                                                            ],
+                                                                            "fields": null,
+                                                                            "inputFields": null,
+                                                                            "interfaces": null,
+                                                                            "kind": "ENUM",
+                                                                            "name": "NetworkConfigBandwidthManagementScale",
+                                                                            "possibleTypes": null
+                                                                        },
+                                                                        "indexType": "enum",
+                                                                        "kind": [
+                                                                            "ENUM"
+                                                                        ],
+                                                                        "name": "NetworkConfigBandwidthManagementScale",
+                                                                        "non_null": false
+                                                                    },
+                                                                    "varName": "scale"
+                                                                },
+                                                                "value": {
+                                                                    "defaultValue": null,
+                                                                    "description": "Whole number: RELATIVE 1\u2013100; ABSOLUTE 1\u20132147483647.",
+                                                                    "id_str": "updatePriority___input___priority___upload___value",
+                                                                    "name": "value",
+                                                                    "path": "updatePriority.input.priority.upload.value",
+                                                                    "requestStr": "$value:Int ",
+                                                                    "required": false,
+                                                                    "responseStr": "value:$value ",
+                                                                    "type": {
+                                                                        "kind": [
+                                                                            "SCALAR"
+                                                                        ],
+                                                                        "name": "Int",
+                                                                        "non_null": false
+                                                                    },
+                                                                    "varName": "value"
+                                                                }
+                                                            },
+                                                            "interfaces": null,
+                                                            "kind": "INPUT_OBJECT",
+                                                            "name": "NetworkConfigBandwidthManagementLimitInput",
+                                                            "possibleTypes": null
+                                                        },
+                                                        "indexType": "input_object",
+                                                        "kind": [
+                                                            "INPUT_OBJECT"
+                                                        ],
+                                                        "name": "NetworkConfigBandwidthManagementLimitInput",
+                                                        "non_null": false
+                                                    },
+                                                    "varName": "networkConfigBandwidthManagementLimitInput"
+                                                }
+                                            },
+                                            "interfaces": null,
+                                            "kind": "INPUT_OBJECT",
+                                            "name": "NetworkConfigBandwidthManagementPriorityUpdateInput",
+                                            "possibleTypes": null
+                                        },
+                                        "indexType": "input_object",
+                                        "kind": [
+                                            "NON_NULL",
+                                            "LIST",
+                                            "NON_NULL",
+                                            "INPUT_OBJECT"
+                                        ],
+                                        "name": "NetworkConfigBandwidthManagementPriorityUpdateInput",
+                                        "non_null": false
+                                    },
+                                    "varName": "networkConfigBandwidthManagementPriorityUpdateInput"
+                                }
+                            },
+                            "interfaces": null,
+                            "kind": "INPUT_OBJECT",
+                            "name": "NetworkConfigBandwidthManagementUpdatePriorityInput",
+                            "possibleTypes": null
+                        },
+                        "indexType": "input_object",
+                        "kind": [
+                            "NON_NULL",
+                            "INPUT_OBJECT"
+                        ],
+                        "name": "NetworkConfigBandwidthManagementUpdatePriorityInput",
+                        "non_null": false
+                    },
+                    "varName": "networkConfigBandwidthManagementUpdatePriorityInput"
+                }
+            },
+            "deprecationReason": null,
+            "description": "Update account priorities. Omitted fields remain unchanged. Renumbering retains the priority ID and leaves site overrides at their original priority.",
+            "isDeprecated": false,
+            "name": "updatePriority",
+            "type": {
+                "kind": "OBJECT",
+                "name": "NetworkConfigBandwidthManagementUpdatePriorityPayload",
+                "ofType": null
+            }
+        }
+    },
+    "deprecationReason": null,
+    "description": "All network-configuration write operations for an account.",
+    "fieldTypes": {},
+    "isDeprecated": false,
+    "name": "networkConfig",
+    "operationArgs": {
+        "accountId": {
+            "defaultValue": null,
+            "description": "ID of the account whose network configuration is modified.",
+            "id_str": "accountId",
+            "name": "accountId",
+            "path": "accountId",
+            "requestStr": "$accountId:ID! ",
+            "required": true,
+            "responseStr": "accountId:$accountId ",
+            "type": {
+                "kind": [
+                    "NON_NULL",
+                    "SCALAR"
+                ],
+                "name": "ID",
+                "non_null": false
+            },
+            "varName": "accountId"
+        },
+        "networkConfigBandwidthManagementUpdatePriorityInput": {
+            "defaultValue": null,
+            "description": null,
+            "id_str": "updatePriority___input",
+            "name": "input",
+            "path": "updatePriority.input",
+            "requestStr": "$networkConfigBandwidthManagementUpdatePriorityInput:NetworkConfigBandwidthManagementUpdatePriorityInput! ",
+            "required": true,
+            "responseStr": "input:$networkConfigBandwidthManagementUpdatePriorityInput ",
+            "type": {
+                "definition": {
+                    "description": "Priorities to update. The list must not be empty.",
+                    "enumValues": null,
+                    "fields": null,
+                    "inputFields": {
+                        "priority": {
+                            "defaultValue": null,
+                            "description": "Priority changes. Each priority may appear once.",
+                            "id_str": "updatePriority___input___priority",
+                            "name": "priority",
+                            "path": "updatePriority.input.priority",
+                            "requestStr": "$networkConfigBandwidthManagementPriorityUpdateInput:[NetworkConfigBandwidthManagementPriorityUpdateInput!]! ",
+                            "required": true,
+                            "responseStr": "priority:$networkConfigBandwidthManagementPriorityUpdateInput ",
+                            "type": {
+                                "definition": {
+                                    "description": "Account priority changes. Omitted fields remain unchanged; null is invalid except for dscpRemarking. Writing either DSCP field, including clearing dscpRemarking, requires DSCP remarking to be enabled for the account.",
+                                    "enumValues": null,
+                                    "fields": null,
+                                    "inputFields": {
+                                        "download": {
+                                            "defaultValue": null,
+                                            "description": "Download bandwidth configuration.",
+                                            "id_str": "updatePriority___input___priority___download",
+                                            "name": "download",
+                                            "path": "updatePriority.input.priority.download",
+                                            "requestStr": "$networkConfigBandwidthManagementLimitInput:NetworkConfigBandwidthManagementLimitInput ",
+                                            "required": false,
+                                            "responseStr": "download:$networkConfigBandwidthManagementLimitInput ",
+                                            "type": {
+                                                "definition": {
+                                                    "description": "Bandwidth limit changes. Changing units requires a value. On create, specifying units also requires a value. Null fields are invalid.",
+                                                    "enumValues": null,
+                                                    "fields": null,
+                                                    "inputFields": {
+                                                        "scale": {
+                                                            "defaultValue": null,
+                                                            "description": "Whole Mbps or percentage units.",
+                                                            "id_str": "updatePriority___input___priority___download___scale",
+                                                            "name": "scale",
+                                                            "path": "updatePriority.input.priority.download.scale",
+                                                            "requestStr": "$scale:NetworkConfigBandwidthManagementScale ",
+                                                            "required": false,
+                                                            "responseStr": "scale:$scale ",
+                                                            "type": {
+                                                                "definition": {
+                                                                    "description": "Bandwidth value units.",
+                                                                    "enumValues": [
+                                                                        {
+                                                                            "deprecationReason": null,
+                                                                            "description": "Whole Mbps, from 1 through 2147483647.",
+                                                                            "isDeprecated": false,
+                                                                            "name": "ABSOLUTE"
+                                                                        },
+                                                                        {
+                                                                            "deprecationReason": null,
+                                                                            "description": "Whole percentage, from 1 through 100.",
+                                                                            "isDeprecated": false,
+                                                                            "name": "RELATIVE"
+                                                                        }
+                                                                    ],
+                                                                    "fields": null,
+                                                                    "inputFields": null,
+                                                                    "interfaces": null,
+                                                                    "kind": "ENUM",
+                                                                    "name": "NetworkConfigBandwidthManagementScale",
+                                                                    "possibleTypes": null
+                                                                },
+                                                                "indexType": "enum",
+                                                                "kind": [
+                                                                    "ENUM"
+                                                                ],
+                                                                "name": "NetworkConfigBandwidthManagementScale",
+                                                                "non_null": false
+                                                            },
+                                                            "varName": "scale"
+                                                        },
+                                                        "value": {
+                                                            "defaultValue": null,
+                                                            "description": "Whole number: RELATIVE 1\u2013100; ABSOLUTE 1\u20132147483647.",
+                                                            "id_str": "updatePriority___input___priority___download___value",
+                                                            "name": "value",
+                                                            "path": "updatePriority.input.priority.download.value",
+                                                            "requestStr": "$value:Int ",
+                                                            "required": false,
+                                                            "responseStr": "value:$value ",
+                                                            "type": {
+                                                                "kind": [
+                                                                    "SCALAR"
+                                                                ],
+                                                                "name": "Int",
+                                                                "non_null": false
+                                                            },
+                                                            "varName": "value"
+                                                        }
+                                                    },
+                                                    "interfaces": null,
+                                                    "kind": "INPUT_OBJECT",
+                                                    "name": "NetworkConfigBandwidthManagementLimitInput",
+                                                    "possibleTypes": null
+                                                },
+                                                "indexType": "input_object",
+                                                "kind": [
+                                                    "INPUT_OBJECT"
+                                                ],
+                                                "name": "NetworkConfigBandwidthManagementLimitInput",
+                                                "non_null": false
+                                            },
+                                            "varName": "networkConfigBandwidthManagementLimitInput"
+                                        },
+                                        "dscpRemarking": {
+                                            "defaultValue": null,
+                                            "description": "DSCP codepoint. Null disables remarking; omitted outer-header settings remain unchanged. Supported values: 0, 1, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30, 32, 34, 36, 38, 40, 44, 45, 46, 48, 56.",
+                                            "id_str": "updatePriority___input___priority___dscpRemarking",
+                                            "name": "dscpRemarking",
+                                            "path": "updatePriority.input.priority.dscpRemarking",
+                                            "requestStr": "$dscpRemarking:Int ",
+                                            "required": false,
+                                            "responseStr": "dscpRemarking:$dscpRemarking ",
+                                            "type": {
+                                                "kind": [
+                                                    "SCALAR"
+                                                ],
+                                                "name": "Int",
+                                                "non_null": false
+                                            },
+                                            "varName": "dscpRemarking"
+                                        },
+                                        "dscpRemarkingOuterHeader": {
+                                            "defaultValue": null,
+                                            "description": "Whether to also remark the outer IP header. Retained while DSCP remarking is disabled. Null is invalid.",
+                                            "id_str": "updatePriority___input___priority___dscpRemarkingOuterHeader",
+                                            "name": "dscpRemarkingOuterHeader",
+                                            "path": "updatePriority.input.priority.dscpRemarkingOuterHeader",
+                                            "requestStr": "$dscpRemarkingOuterHeader:Boolean ",
+                                            "required": false,
+                                            "responseStr": "dscpRemarkingOuterHeader:$dscpRemarkingOuterHeader ",
+                                            "type": {
+                                                "kind": [
+                                                    "SCALAR"
+                                                ],
+                                                "name": "Boolean",
+                                                "non_null": false
+                                            },
+                                            "varName": "dscpRemarkingOuterHeader"
+                                        },
+                                        "limitType": {
+                                            "defaultValue": null,
+                                            "description": "When to apply bandwidth limits. Enabling limits from NO_LIMIT requires upload and download values.",
+                                            "id_str": "updatePriority___input___priority___limitType",
+                                            "name": "limitType",
+                                            "path": "updatePriority.input.priority.limitType",
+                                            "requestStr": "$limitType:NetworkConfigBandwidthManagementLimitType ",
+                                            "required": false,
+                                            "responseStr": "limitType:$limitType ",
+                                            "type": {
+                                                "definition": {
+                                                    "description": "When bandwidth limits apply.",
+                                                    "enumValues": [
+                                                        {
+                                                            "deprecationReason": null,
+                                                            "description": "No bandwidth limit. Upload and download values are retained.",
+                                                            "isDeprecated": false,
+                                                            "name": "NO_LIMIT"
+                                                        },
+                                                        {
+                                                            "deprecationReason": null,
+                                                            "description": "Always apply the bandwidth limit.",
+                                                            "isDeprecated": false,
+                                                            "name": "ALWAYS_LIMIT"
+                                                        },
+                                                        {
+                                                            "deprecationReason": null,
+                                                            "description": "Apply the bandwidth limit during congestion.",
+                                                            "isDeprecated": false,
+                                                            "name": "LIMIT_WHEN_CONGESTED"
+                                                        }
+                                                    ],
+                                                    "fields": null,
+                                                    "inputFields": null,
+                                                    "interfaces": null,
+                                                    "kind": "ENUM",
+                                                    "name": "NetworkConfigBandwidthManagementLimitType",
+                                                    "possibleTypes": null
+                                                },
+                                                "indexType": "enum",
+                                                "kind": [
+                                                    "ENUM"
+                                                ],
+                                                "name": "NetworkConfigBandwidthManagementLimitType",
+                                                "non_null": false
+                                            },
+                                            "varName": "limitType"
+                                        },
+                                        "priority": {
+                                            "defaultValue": null,
+                                            "description": "New priority number, 2\u2013254.",
+                                            "id_str": "updatePriority___input___priority___priority",
+                                            "name": "priority",
+                                            "path": "updatePriority.input.priority.priority",
+                                            "requestStr": "$priority:Int ",
+                                            "required": false,
+                                            "responseStr": "priority:$priority ",
+                                            "type": {
+                                                "kind": [
+                                                    "SCALAR"
+                                                ],
+                                                "name": "Int",
+                                                "non_null": false
+                                            },
+                                            "varName": "priority"
+                                        },
+                                        "ref": {
+                                            "defaultValue": null,
+                                            "description": "The priority to update, by ID or numeric name.",
+                                            "id_str": "updatePriority___input___priority___ref",
+                                            "name": "ref",
+                                            "path": "updatePriority.input.priority.ref",
+                                            "requestStr": "$bandwidthManagementRefInput:BandwidthManagementRefInput! ",
+                                            "required": true,
+                                            "responseStr": "ref:$bandwidthManagementRefInput ",
+                                            "type": {
+                                                "definition": {
+                                                    "description": null,
+                                                    "enumValues": null,
+                                                    "fields": null,
+                                                    "inputFields": {
+                                                        "by": {
+                                                            "defaultValue": "ID",
+                                                            "description": null,
+                                                            "id_str": "updatePriority___input___priority___ref___by",
+                                                            "name": "by",
+                                                            "path": "updatePriority.input.priority.ref.by",
+                                                            "requestStr": "$by:ObjectRefBy! ",
+                                                            "required": true,
+                                                            "responseStr": "by:$by ",
+                                                            "type": {
+                                                                "definition": {
+                                                                    "description": "Specifies whether an object is identified by its ID or name.",
+                                                                    "enumValues": [
+                                                                        {
+                                                                            "deprecationReason": null,
+                                                                            "description": null,
+                                                                            "isDeprecated": false,
+                                                                            "name": "ID"
+                                                                        },
+                                                                        {
+                                                                            "deprecationReason": null,
+                                                                            "description": null,
+                                                                            "isDeprecated": false,
+                                                                            "name": "NAME"
+                                                                        }
+                                                                    ],
+                                                                    "fields": null,
+                                                                    "inputFields": null,
+                                                                    "interfaces": null,
+                                                                    "kind": "ENUM",
+                                                                    "name": "ObjectRefBy",
+                                                                    "possibleTypes": null
+                                                                },
+                                                                "indexType": "enum",
+                                                                "kind": [
+                                                                    "NON_NULL",
+                                                                    "ENUM"
+                                                                ],
+                                                                "name": "ObjectRefBy",
+                                                                "non_null": false
+                                                            },
+                                                            "varName": "by"
+                                                        },
+                                                        "input": {
+                                                            "defaultValue": null,
+                                                            "description": null,
+                                                            "id_str": "updatePriority___input___priority___ref___input",
+                                                            "name": "input",
+                                                            "path": "updatePriority.input.priority.ref.input",
+                                                            "requestStr": "$input:String! ",
+                                                            "required": true,
+                                                            "responseStr": "input:$input ",
+                                                            "type": {
+                                                                "kind": [
+                                                                    "NON_NULL",
+                                                                    "SCALAR"
+                                                                ],
+                                                                "name": "String",
+                                                                "non_null": false
+                                                            },
+                                                            "varName": "input"
+                                                        }
+                                                    },
+                                                    "interfaces": null,
+                                                    "kind": "INPUT_OBJECT",
+                                                    "name": "BandwidthManagementRefInput",
+                                                    "possibleTypes": null
+                                                },
+                                                "indexType": "input_object",
+                                                "kind": [
+                                                    "NON_NULL",
+                                                    "INPUT_OBJECT"
+                                                ],
+                                                "name": "BandwidthManagementRefInput",
+                                                "non_null": false
+                                            },
+                                            "varName": "bandwidthManagementRefInput"
+                                        },
+                                        "upload": {
+                                            "defaultValue": null,
+                                            "description": "Upload bandwidth configuration.",
+                                            "id_str": "updatePriority___input___priority___upload",
+                                            "name": "upload",
+                                            "path": "updatePriority.input.priority.upload",
+                                            "requestStr": "$networkConfigBandwidthManagementLimitInput:NetworkConfigBandwidthManagementLimitInput ",
+                                            "required": false,
+                                            "responseStr": "upload:$networkConfigBandwidthManagementLimitInput ",
+                                            "type": {
+                                                "definition": {
+                                                    "description": "Bandwidth limit changes. Changing units requires a value. On create, specifying units also requires a value. Null fields are invalid.",
+                                                    "enumValues": null,
+                                                    "fields": null,
+                                                    "inputFields": {
+                                                        "scale": {
+                                                            "defaultValue": null,
+                                                            "description": "Whole Mbps or percentage units.",
+                                                            "id_str": "updatePriority___input___priority___upload___scale",
+                                                            "name": "scale",
+                                                            "path": "updatePriority.input.priority.upload.scale",
+                                                            "requestStr": "$scale:NetworkConfigBandwidthManagementScale ",
+                                                            "required": false,
+                                                            "responseStr": "scale:$scale ",
+                                                            "type": {
+                                                                "definition": {
+                                                                    "description": "Bandwidth value units.",
+                                                                    "enumValues": [
+                                                                        {
+                                                                            "deprecationReason": null,
+                                                                            "description": "Whole Mbps, from 1 through 2147483647.",
+                                                                            "isDeprecated": false,
+                                                                            "name": "ABSOLUTE"
+                                                                        },
+                                                                        {
+                                                                            "deprecationReason": null,
+                                                                            "description": "Whole percentage, from 1 through 100.",
+                                                                            "isDeprecated": false,
+                                                                            "name": "RELATIVE"
+                                                                        }
+                                                                    ],
+                                                                    "fields": null,
+                                                                    "inputFields": null,
+                                                                    "interfaces": null,
+                                                                    "kind": "ENUM",
+                                                                    "name": "NetworkConfigBandwidthManagementScale",
+                                                                    "possibleTypes": null
+                                                                },
+                                                                "indexType": "enum",
+                                                                "kind": [
+                                                                    "ENUM"
+                                                                ],
+                                                                "name": "NetworkConfigBandwidthManagementScale",
+                                                                "non_null": false
+                                                            },
+                                                            "varName": "scale"
+                                                        },
+                                                        "value": {
+                                                            "defaultValue": null,
+                                                            "description": "Whole number: RELATIVE 1\u2013100; ABSOLUTE 1\u20132147483647.",
+                                                            "id_str": "updatePriority___input___priority___upload___value",
+                                                            "name": "value",
+                                                            "path": "updatePriority.input.priority.upload.value",
+                                                            "requestStr": "$value:Int ",
+                                                            "required": false,
+                                                            "responseStr": "value:$value ",
+                                                            "type": {
+                                                                "kind": [
+                                                                    "SCALAR"
+                                                                ],
+                                                                "name": "Int",
+                                                                "non_null": false
+                                                            },
+                                                            "varName": "value"
+                                                        }
+                                                    },
+                                                    "interfaces": null,
+                                                    "kind": "INPUT_OBJECT",
+                                                    "name": "NetworkConfigBandwidthManagementLimitInput",
+                                                    "possibleTypes": null
+                                                },
+                                                "indexType": "input_object",
+                                                "kind": [
+                                                    "INPUT_OBJECT"
+                                                ],
+                                                "name": "NetworkConfigBandwidthManagementLimitInput",
+                                                "non_null": false
+                                            },
+                                            "varName": "networkConfigBandwidthManagementLimitInput"
+                                        }
+                                    },
+                                    "interfaces": null,
+                                    "kind": "INPUT_OBJECT",
+                                    "name": "NetworkConfigBandwidthManagementPriorityUpdateInput",
+                                    "possibleTypes": null
+                                },
+                                "indexType": "input_object",
+                                "kind": [
+                                    "NON_NULL",
+                                    "LIST",
+                                    "NON_NULL",
+                                    "INPUT_OBJECT"
+                                ],
+                                "name": "NetworkConfigBandwidthManagementPriorityUpdateInput",
+                                "non_null": false
+                            },
+                            "varName": "networkConfigBandwidthManagementPriorityUpdateInput"
+                        }
+                    },
+                    "interfaces": null,
+                    "kind": "INPUT_OBJECT",
+                    "name": "NetworkConfigBandwidthManagementUpdatePriorityInput",
+                    "possibleTypes": null
+                },
+                "indexType": "input_object",
+                "kind": [
+                    "NON_NULL",
+                    "INPUT_OBJECT"
+                ],
+                "name": "NetworkConfigBandwidthManagementUpdatePriorityInput",
+                "non_null": false
+            },
+            "varName": "networkConfigBandwidthManagementUpdatePriorityInput"
+        }
+    },
+    "path": "mutation.networkConfig.bandwidthManagement.updatePriority",
+    "type": {
+        "definition": {
+            "description": "Network-configuration write operations.",
+            "enumValues": null,
+            "fields": {
+                "bandwidthManagement": {
+                    "args": {},
+                    "deprecationReason": null,
+                    "description": "Bandwidth Management write operations.",
+                    "id_str": "bandwidthManagement",
+                    "isDeprecated": false,
+                    "name": "bandwidthManagement",
+                    "path": "bandwidthManagement",
+                    "requestStr": "$networkConfigBandwidthManagementMutations:NetworkConfigBandwidthManagementMutations! ",
+                    "required": true,
+                    "responseStr": "bandwidthManagement:$networkConfigBandwidthManagementMutations ",
+                    "type": {
+                        "definition": {
+                            "description": "Bandwidth Management write operations. Each batch succeeds or fails together.",
+                            "enumValues": null,
+                            "fields": {
+                                "updatePriority": {
+                                    "args": {
+                                        "updatePriority___input": {
+                                            "defaultValue": null,
+                                            "description": null,
+                                            "id_str": "updatePriority___input",
+                                            "name": "input",
+                                            "path": "updatePriority.input",
+                                            "requestStr": "$networkConfigBandwidthManagementUpdatePriorityInput:NetworkConfigBandwidthManagementUpdatePriorityInput! ",
+                                            "required": true,
+                                            "responseStr": "input:$networkConfigBandwidthManagementUpdatePriorityInput ",
+                                            "type": {
+                                                "definition": {
+                                                    "description": "Priorities to update. The list must not be empty.",
+                                                    "enumValues": null,
+                                                    "fields": null,
+                                                    "inputFields": {
+                                                        "priority": {
+                                                            "defaultValue": null,
+                                                            "description": "Priority changes. Each priority may appear once.",
+                                                            "id_str": "updatePriority___input___priority",
+                                                            "name": "priority",
+                                                            "path": "updatePriority.input.priority",
+                                                            "requestStr": "$networkConfigBandwidthManagementPriorityUpdateInput:[NetworkConfigBandwidthManagementPriorityUpdateInput!]! ",
+                                                            "required": true,
+                                                            "responseStr": "priority:$networkConfigBandwidthManagementPriorityUpdateInput ",
+                                                            "type": {
+                                                                "definition": {
+                                                                    "description": "Account priority changes. Omitted fields remain unchanged; null is invalid except for dscpRemarking. Writing either DSCP field, including clearing dscpRemarking, requires DSCP remarking to be enabled for the account.",
+                                                                    "enumValues": null,
+                                                                    "fields": null,
+                                                                    "inputFields": {
+                                                                        "download": {
+                                                                            "defaultValue": null,
+                                                                            "description": "Download bandwidth configuration.",
+                                                                            "id_str": "updatePriority___input___priority___download",
+                                                                            "name": "download",
+                                                                            "path": "updatePriority.input.priority.download",
+                                                                            "requestStr": "$networkConfigBandwidthManagementLimitInput:NetworkConfigBandwidthManagementLimitInput ",
+                                                                            "required": false,
+                                                                            "responseStr": "download:$networkConfigBandwidthManagementLimitInput ",
+                                                                            "type": {
+                                                                                "definition": {
+                                                                                    "description": "Bandwidth limit changes. Changing units requires a value. On create, specifying units also requires a value. Null fields are invalid.",
+                                                                                    "enumValues": null,
+                                                                                    "fields": null,
+                                                                                    "inputFields": {
+                                                                                        "scale": {
+                                                                                            "defaultValue": null,
+                                                                                            "description": "Whole Mbps or percentage units.",
+                                                                                            "id_str": "updatePriority___input___priority___download___scale",
+                                                                                            "name": "scale",
+                                                                                            "path": "updatePriority.input.priority.download.scale",
+                                                                                            "requestStr": "$scale:NetworkConfigBandwidthManagementScale ",
+                                                                                            "required": false,
+                                                                                            "responseStr": "scale:$scale ",
+                                                                                            "type": {
+                                                                                                "definition": {
+                                                                                                    "description": "Bandwidth value units.",
+                                                                                                    "enumValues": [
+                                                                                                        {
+                                                                                                            "deprecationReason": null,
+                                                                                                            "description": "Whole Mbps, from 1 through 2147483647.",
+                                                                                                            "isDeprecated": false,
+                                                                                                            "name": "ABSOLUTE"
+                                                                                                        },
+                                                                                                        {
+                                                                                                            "deprecationReason": null,
+                                                                                                            "description": "Whole percentage, from 1 through 100.",
+                                                                                                            "isDeprecated": false,
+                                                                                                            "name": "RELATIVE"
+                                                                                                        }
+                                                                                                    ],
+                                                                                                    "fields": null,
+                                                                                                    "inputFields": null,
+                                                                                                    "interfaces": null,
+                                                                                                    "kind": "ENUM",
+                                                                                                    "name": "NetworkConfigBandwidthManagementScale",
+                                                                                                    "possibleTypes": null
+                                                                                                },
+                                                                                                "indexType": "enum",
+                                                                                                "kind": [
+                                                                                                    "ENUM"
+                                                                                                ],
+                                                                                                "name": "NetworkConfigBandwidthManagementScale",
+                                                                                                "non_null": false
+                                                                                            },
+                                                                                            "varName": "scale"
+                                                                                        },
+                                                                                        "value": {
+                                                                                            "defaultValue": null,
+                                                                                            "description": "Whole number: RELATIVE 1\u2013100; ABSOLUTE 1\u20132147483647.",
+                                                                                            "id_str": "updatePriority___input___priority___download___value",
+                                                                                            "name": "value",
+                                                                                            "path": "updatePriority.input.priority.download.value",
+                                                                                            "requestStr": "$value:Int ",
+                                                                                            "required": false,
+                                                                                            "responseStr": "value:$value ",
+                                                                                            "type": {
+                                                                                                "kind": [
+                                                                                                    "SCALAR"
+                                                                                                ],
+                                                                                                "name": "Int",
+                                                                                                "non_null": false
+                                                                                            },
+                                                                                            "varName": "value"
+                                                                                        }
+                                                                                    },
+                                                                                    "interfaces": null,
+                                                                                    "kind": "INPUT_OBJECT",
+                                                                                    "name": "NetworkConfigBandwidthManagementLimitInput",
+                                                                                    "possibleTypes": null
+                                                                                },
+                                                                                "indexType": "input_object",
+                                                                                "kind": [
+                                                                                    "INPUT_OBJECT"
+                                                                                ],
+                                                                                "name": "NetworkConfigBandwidthManagementLimitInput",
+                                                                                "non_null": false
+                                                                            },
+                                                                            "varName": "networkConfigBandwidthManagementLimitInput"
+                                                                        },
+                                                                        "dscpRemarking": {
+                                                                            "defaultValue": null,
+                                                                            "description": "DSCP codepoint. Null disables remarking; omitted outer-header settings remain unchanged. Supported values: 0, 1, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30, 32, 34, 36, 38, 40, 44, 45, 46, 48, 56.",
+                                                                            "id_str": "updatePriority___input___priority___dscpRemarking",
+                                                                            "name": "dscpRemarking",
+                                                                            "path": "updatePriority.input.priority.dscpRemarking",
+                                                                            "requestStr": "$dscpRemarking:Int ",
+                                                                            "required": false,
+                                                                            "responseStr": "dscpRemarking:$dscpRemarking ",
+                                                                            "type": {
+                                                                                "kind": [
+                                                                                    "SCALAR"
+                                                                                ],
+                                                                                "name": "Int",
+                                                                                "non_null": false
+                                                                            },
+                                                                            "varName": "dscpRemarking"
+                                                                        },
+                                                                        "dscpRemarkingOuterHeader": {
+                                                                            "defaultValue": null,
+                                                                            "description": "Whether to also remark the outer IP header. Retained while DSCP remarking is disabled. Null is invalid.",
+                                                                            "id_str": "updatePriority___input___priority___dscpRemarkingOuterHeader",
+                                                                            "name": "dscpRemarkingOuterHeader",
+                                                                            "path": "updatePriority.input.priority.dscpRemarkingOuterHeader",
+                                                                            "requestStr": "$dscpRemarkingOuterHeader:Boolean ",
+                                                                            "required": false,
+                                                                            "responseStr": "dscpRemarkingOuterHeader:$dscpRemarkingOuterHeader ",
+                                                                            "type": {
+                                                                                "kind": [
+                                                                                    "SCALAR"
+                                                                                ],
+                                                                                "name": "Boolean",
+                                                                                "non_null": false
+                                                                            },
+                                                                            "varName": "dscpRemarkingOuterHeader"
+                                                                        },
+                                                                        "limitType": {
+                                                                            "defaultValue": null,
+                                                                            "description": "When to apply bandwidth limits. Enabling limits from NO_LIMIT requires upload and download values.",
+                                                                            "id_str": "updatePriority___input___priority___limitType",
+                                                                            "name": "limitType",
+                                                                            "path": "updatePriority.input.priority.limitType",
+                                                                            "requestStr": "$limitType:NetworkConfigBandwidthManagementLimitType ",
+                                                                            "required": false,
+                                                                            "responseStr": "limitType:$limitType ",
+                                                                            "type": {
+                                                                                "definition": {
+                                                                                    "description": "When bandwidth limits apply.",
+                                                                                    "enumValues": [
+                                                                                        {
+                                                                                            "deprecationReason": null,
+                                                                                            "description": "No bandwidth limit. Upload and download values are retained.",
+                                                                                            "isDeprecated": false,
+                                                                                            "name": "NO_LIMIT"
+                                                                                        },
+                                                                                        {
+                                                                                            "deprecationReason": null,
+                                                                                            "description": "Always apply the bandwidth limit.",
+                                                                                            "isDeprecated": false,
+                                                                                            "name": "ALWAYS_LIMIT"
+                                                                                        },
+                                                                                        {
+                                                                                            "deprecationReason": null,
+                                                                                            "description": "Apply the bandwidth limit during congestion.",
+                                                                                            "isDeprecated": false,
+                                                                                            "name": "LIMIT_WHEN_CONGESTED"
+                                                                                        }
+                                                                                    ],
+                                                                                    "fields": null,
+                                                                                    "inputFields": null,
+                                                                                    "interfaces": null,
+                                                                                    "kind": "ENUM",
+                                                                                    "name": "NetworkConfigBandwidthManagementLimitType",
+                                                                                    "possibleTypes": null
+                                                                                },
+                                                                                "indexType": "enum",
+                                                                                "kind": [
+                                                                                    "ENUM"
+                                                                                ],
+                                                                                "name": "NetworkConfigBandwidthManagementLimitType",
+                                                                                "non_null": false
+                                                                            },
+                                                                            "varName": "limitType"
+                                                                        },
+                                                                        "priority": {
+                                                                            "defaultValue": null,
+                                                                            "description": "New priority number, 2\u2013254.",
+                                                                            "id_str": "updatePriority___input___priority___priority",
+                                                                            "name": "priority",
+                                                                            "path": "updatePriority.input.priority.priority",
+                                                                            "requestStr": "$priority:Int ",
+                                                                            "required": false,
+                                                                            "responseStr": "priority:$priority ",
+                                                                            "type": {
+                                                                                "kind": [
+                                                                                    "SCALAR"
+                                                                                ],
+                                                                                "name": "Int",
+                                                                                "non_null": false
+                                                                            },
+                                                                            "varName": "priority"
+                                                                        },
+                                                                        "ref": {
+                                                                            "defaultValue": null,
+                                                                            "description": "The priority to update, by ID or numeric name.",
+                                                                            "id_str": "updatePriority___input___priority___ref",
+                                                                            "name": "ref",
+                                                                            "path": "updatePriority.input.priority.ref",
+                                                                            "requestStr": "$bandwidthManagementRefInput:BandwidthManagementRefInput! ",
+                                                                            "required": true,
+                                                                            "responseStr": "ref:$bandwidthManagementRefInput ",
+                                                                            "type": {
+                                                                                "definition": {
+                                                                                    "description": null,
+                                                                                    "enumValues": null,
+                                                                                    "fields": null,
+                                                                                    "inputFields": {
+                                                                                        "by": {
+                                                                                            "defaultValue": "ID",
+                                                                                            "description": null,
+                                                                                            "id_str": "updatePriority___input___priority___ref___by",
+                                                                                            "name": "by",
+                                                                                            "path": "updatePriority.input.priority.ref.by",
+                                                                                            "requestStr": "$by:ObjectRefBy! ",
+                                                                                            "required": true,
+                                                                                            "responseStr": "by:$by ",
+                                                                                            "type": {
+                                                                                                "definition": {
+                                                                                                    "description": "Specifies whether an object is identified by its ID or name.",
+                                                                                                    "enumValues": [
+                                                                                                        {
+                                                                                                            "deprecationReason": null,
+                                                                                                            "description": null,
+                                                                                                            "isDeprecated": false,
+                                                                                                            "name": "ID"
+                                                                                                        },
+                                                                                                        {
+                                                                                                            "deprecationReason": null,
+                                                                                                            "description": null,
+                                                                                                            "isDeprecated": false,
+                                                                                                            "name": "NAME"
+                                                                                                        }
+                                                                                                    ],
+                                                                                                    "fields": null,
+                                                                                                    "inputFields": null,
+                                                                                                    "interfaces": null,
+                                                                                                    "kind": "ENUM",
+                                                                                                    "name": "ObjectRefBy",
+                                                                                                    "possibleTypes": null
+                                                                                                },
+                                                                                                "indexType": "enum",
+                                                                                                "kind": [
+                                                                                                    "NON_NULL",
+                                                                                                    "ENUM"
+                                                                                                ],
+                                                                                                "name": "ObjectRefBy",
+                                                                                                "non_null": false
+                                                                                            },
+                                                                                            "varName": "by"
+                                                                                        },
+                                                                                        "input": {
+                                                                                            "defaultValue": null,
+                                                                                            "description": null,
+                                                                                            "id_str": "updatePriority___input___priority___ref___input",
+                                                                                            "name": "input",
+                                                                                            "path": "updatePriority.input.priority.ref.input",
+                                                                                            "requestStr": "$input:String! ",
+                                                                                            "required": true,
+                                                                                            "responseStr": "input:$input ",
+                                                                                            "type": {
+                                                                                                "kind": [
+                                                                                                    "NON_NULL",
+                                                                                                    "SCALAR"
+                                                                                                ],
+                                                                                                "name": "String",
+                                                                                                "non_null": false
+                                                                                            },
+                                                                                            "varName": "input"
+                                                                                        }
+                                                                                    },
+                                                                                    "interfaces": null,
+                                                                                    "kind": "INPUT_OBJECT",
+                                                                                    "name": "BandwidthManagementRefInput",
+                                                                                    "possibleTypes": null
+                                                                                },
+                                                                                "indexType": "input_object",
+                                                                                "kind": [
+                                                                                    "NON_NULL",
+                                                                                    "INPUT_OBJECT"
+                                                                                ],
+                                                                                "name": "BandwidthManagementRefInput",
+                                                                                "non_null": false
+                                                                            },
+                                                                            "varName": "bandwidthManagementRefInput"
+                                                                        },
+                                                                        "upload": {
+                                                                            "defaultValue": null,
+                                                                            "description": "Upload bandwidth configuration.",
+                                                                            "id_str": "updatePriority___input___priority___upload",
+                                                                            "name": "upload",
+                                                                            "path": "updatePriority.input.priority.upload",
+                                                                            "requestStr": "$networkConfigBandwidthManagementLimitInput:NetworkConfigBandwidthManagementLimitInput ",
+                                                                            "required": false,
+                                                                            "responseStr": "upload:$networkConfigBandwidthManagementLimitInput ",
+                                                                            "type": {
+                                                                                "definition": {
+                                                                                    "description": "Bandwidth limit changes. Changing units requires a value. On create, specifying units also requires a value. Null fields are invalid.",
+                                                                                    "enumValues": null,
+                                                                                    "fields": null,
+                                                                                    "inputFields": {
+                                                                                        "scale": {
+                                                                                            "defaultValue": null,
+                                                                                            "description": "Whole Mbps or percentage units.",
+                                                                                            "id_str": "updatePriority___input___priority___upload___scale",
+                                                                                            "name": "scale",
+                                                                                            "path": "updatePriority.input.priority.upload.scale",
+                                                                                            "requestStr": "$scale:NetworkConfigBandwidthManagementScale ",
+                                                                                            "required": false,
+                                                                                            "responseStr": "scale:$scale ",
+                                                                                            "type": {
+                                                                                                "definition": {
+                                                                                                    "description": "Bandwidth value units.",
+                                                                                                    "enumValues": [
+                                                                                                        {
+                                                                                                            "deprecationReason": null,
+                                                                                                            "description": "Whole Mbps, from 1 through 2147483647.",
+                                                                                                            "isDeprecated": false,
+                                                                                                            "name": "ABSOLUTE"
+                                                                                                        },
+                                                                                                        {
+                                                                                                            "deprecationReason": null,
+                                                                                                            "description": "Whole percentage, from 1 through 100.",
+                                                                                                            "isDeprecated": false,
+                                                                                                            "name": "RELATIVE"
+                                                                                                        }
+                                                                                                    ],
+                                                                                                    "fields": null,
+                                                                                                    "inputFields": null,
+                                                                                                    "interfaces": null,
+                                                                                                    "kind": "ENUM",
+                                                                                                    "name": "NetworkConfigBandwidthManagementScale",
+                                                                                                    "possibleTypes": null
+                                                                                                },
+                                                                                                "indexType": "enum",
+                                                                                                "kind": [
+                                                                                                    "ENUM"
+                                                                                                ],
+                                                                                                "name": "NetworkConfigBandwidthManagementScale",
+                                                                                                "non_null": false
+                                                                                            },
+                                                                                            "varName": "scale"
+                                                                                        },
+                                                                                        "value": {
+                                                                                            "defaultValue": null,
+                                                                                            "description": "Whole number: RELATIVE 1\u2013100; ABSOLUTE 1\u20132147483647.",
+                                                                                            "id_str": "updatePriority___input___priority___upload___value",
+                                                                                            "name": "value",
+                                                                                            "path": "updatePriority.input.priority.upload.value",
+                                                                                            "requestStr": "$value:Int ",
+                                                                                            "required": false,
+                                                                                            "responseStr": "value:$value ",
+                                                                                            "type": {
+                                                                                                "kind": [
+                                                                                                    "SCALAR"
+                                                                                                ],
+                                                                                                "name": "Int",
+                                                                                                "non_null": false
+                                                                                            },
+                                                                                            "varName": "value"
+                                                                                        }
+                                                                                    },
+                                                                                    "interfaces": null,
+                                                                                    "kind": "INPUT_OBJECT",
+                                                                                    "name": "NetworkConfigBandwidthManagementLimitInput",
+                                                                                    "possibleTypes": null
+                                                                                },
+                                                                                "indexType": "input_object",
+                                                                                "kind": [
+                                                                                    "INPUT_OBJECT"
+                                                                                ],
+                                                                                "name": "NetworkConfigBandwidthManagementLimitInput",
+                                                                                "non_null": false
+                                                                            },
+                                                                            "varName": "networkConfigBandwidthManagementLimitInput"
+                                                                        }
+                                                                    },
+                                                                    "interfaces": null,
+                                                                    "kind": "INPUT_OBJECT",
+                                                                    "name": "NetworkConfigBandwidthManagementPriorityUpdateInput",
+                                                                    "possibleTypes": null
+                                                                },
+                                                                "indexType": "input_object",
+                                                                "kind": [
+                                                                    "NON_NULL",
+                                                                    "LIST",
+                                                                    "NON_NULL",
+                                                                    "INPUT_OBJECT"
+                                                                ],
+                                                                "name": "NetworkConfigBandwidthManagementPriorityUpdateInput",
+                                                                "non_null": false
+                                                            },
+                                                            "varName": "networkConfigBandwidthManagementPriorityUpdateInput"
+                                                        }
+                                                    },
+                                                    "interfaces": null,
+                                                    "kind": "INPUT_OBJECT",
+                                                    "name": "NetworkConfigBandwidthManagementUpdatePriorityInput",
+                                                    "possibleTypes": null
+                                                },
+                                                "indexType": "input_object",
+                                                "kind": [
+                                                    "NON_NULL",
+                                                    "INPUT_OBJECT"
+                                                ],
+                                                "name": "NetworkConfigBandwidthManagementUpdatePriorityInput",
+                                                "non_null": false
+                                            },
+                                            "varName": "networkConfigBandwidthManagementUpdatePriorityInput"
+                                        }
+                                    },
+                                    "deprecationReason": null,
+                                    "description": "Update account priorities. Omitted fields remain unchanged. Renumbering retains the priority ID and leaves site overrides at their original priority.",
+                                    "id_str": "bandwidthManagement___updatePriority",
+                                    "isDeprecated": false,
+                                    "name": "updatePriority",
+                                    "path": "bandwidthManagement.updatePriority",
+                                    "requestStr": "$networkConfigBandwidthManagementUpdatePriorityPayload:NetworkConfigBandwidthManagementUpdatePriorityPayload ",
+                                    "required": false,
+                                    "responseStr": "updatePriority:$networkConfigBandwidthManagementUpdatePriorityPayload ",
+                                    "type": {
+                                        "definition": {
+                                            "description": "The result of updating account priorities.",
+                                            "enumValues": null,
+                                            "fields": {
+                                                "priority": {
+                                                    "args": {},
+                                                    "deprecationReason": null,
+                                                    "description": "Updated priorities, in request order.",
+                                                    "id_str": "bandwidthManagement___updatePriority___priority",
+                                                    "isDeprecated": false,
+                                                    "name": "priority",
+                                                    "path": "bandwidthManagement.updatePriority.priority",
+                                                    "requestStr": "$networkConfigBandwidthManagementPriority:[NetworkConfigBandwidthManagementPriority!]! ",
+                                                    "required": true,
+                                                    "responseStr": "priority:$networkConfigBandwidthManagementPriority ",
+                                                    "type": {
+                                                        "definition": {
+                                                            "description": "An account bandwidth priority.",
+                                                            "enumValues": null,
+                                                            "fields": {
+                                                                "classOfTraffic": {
+                                                                    "args": {},
+                                                                    "deprecationReason": null,
+                                                                    "description": "Class-of-traffic label.",
+                                                                    "id_str": "bandwidthManagement___updatePriority___priority___classOfTraffic",
+                                                                    "isDeprecated": false,
+                                                                    "name": "classOfTraffic",
+                                                                    "path": "bandwidthManagement.updatePriority.priority.classOfTraffic",
+                                                                    "requestStr": "$classOfTraffic:String ",
+                                                                    "required": false,
+                                                                    "responseStr": "classOfTraffic:$classOfTraffic ",
+                                                                    "type": {
+                                                                        "kind": [
+                                                                            "SCALAR"
+                                                                        ],
+                                                                        "name": "String",
+                                                                        "non_null": false
+                                                                    },
+                                                                    "varName": "classOfTraffic"
+                                                                },
+                                                                "download": {
+                                                                    "args": {},
+                                                                    "deprecationReason": null,
+                                                                    "description": "Download bandwidth limit.",
+                                                                    "id_str": "bandwidthManagement___updatePriority___priority___download",
+                                                                    "isDeprecated": false,
+                                                                    "name": "download",
+                                                                    "path": "bandwidthManagement.updatePriority.priority.download",
+                                                                    "requestStr": "$networkConfigBandwidthManagementLimit:NetworkConfigBandwidthManagementLimit! ",
+                                                                    "required": true,
+                                                                    "responseStr": "download:$networkConfigBandwidthManagementLimit ",
+                                                                    "type": {
+                                                                        "definition": {
+                                                                            "description": "A bandwidth limit and its units.",
+                                                                            "enumValues": null,
+                                                                            "fields": {
+                                                                                "scale": {
+                                                                                    "args": {},
+                                                                                    "deprecationReason": null,
+                                                                                    "description": "Bandwidth units.",
+                                                                                    "id_str": "bandwidthManagement___updatePriority___priority___download___scale",
+                                                                                    "isDeprecated": false,
+                                                                                    "name": "scale",
+                                                                                    "path": "bandwidthManagement.updatePriority.priority.download.scale",
+                                                                                    "requestStr": "$scale:NetworkConfigBandwidthManagementScale! ",
+                                                                                    "required": true,
+                                                                                    "responseStr": "scale:$scale ",
+                                                                                    "type": {
+                                                                                        "definition": {
+                                                                                            "description": "Bandwidth value units.",
+                                                                                            "enumValues": [
+                                                                                                {
+                                                                                                    "deprecationReason": null,
+                                                                                                    "description": "Whole Mbps, from 1 through 2147483647.",
+                                                                                                    "isDeprecated": false,
+                                                                                                    "name": "ABSOLUTE"
+                                                                                                },
+                                                                                                {
+                                                                                                    "deprecationReason": null,
+                                                                                                    "description": "Whole percentage, from 1 through 100.",
+                                                                                                    "isDeprecated": false,
+                                                                                                    "name": "RELATIVE"
+                                                                                                }
+                                                                                            ],
+                                                                                            "fields": null,
+                                                                                            "inputFields": null,
+                                                                                            "interfaces": null,
+                                                                                            "kind": "ENUM",
+                                                                                            "name": "NetworkConfigBandwidthManagementScale",
+                                                                                            "possibleTypes": null
+                                                                                        },
+                                                                                        "indexType": "enum",
+                                                                                        "kind": [
+                                                                                            "NON_NULL",
+                                                                                            "ENUM"
+                                                                                        ],
+                                                                                        "name": "NetworkConfigBandwidthManagementScale",
+                                                                                        "non_null": false
+                                                                                    },
+                                                                                    "varName": "scale"
+                                                                                },
+                                                                                "value": {
+                                                                                    "args": {},
+                                                                                    "deprecationReason": null,
+                                                                                    "description": "Whole Mbps or percentage, according to scale.",
+                                                                                    "id_str": "bandwidthManagement___updatePriority___priority___download___value",
+                                                                                    "isDeprecated": false,
+                                                                                    "name": "value",
+                                                                                    "path": "bandwidthManagement.updatePriority.priority.download.value",
+                                                                                    "requestStr": "$value:Int! ",
+                                                                                    "required": true,
+                                                                                    "responseStr": "value:$value ",
+                                                                                    "type": {
+                                                                                        "kind": [
+                                                                                            "NON_NULL",
+                                                                                            "SCALAR"
+                                                                                        ],
+                                                                                        "name": "Int",
+                                                                                        "non_null": false
+                                                                                    },
+                                                                                    "varName": "value"
+                                                                                }
+                                                                            },
+                                                                            "inputFields": null,
+                                                                            "interfaces": {},
+                                                                            "kind": "OBJECT",
+                                                                            "name": "NetworkConfigBandwidthManagementLimit",
+                                                                            "possibleTypes": null
+                                                                        },
+                                                                        "indexType": "object",
+                                                                        "kind": [
+                                                                            "NON_NULL",
+                                                                            "OBJECT"
+                                                                        ],
+                                                                        "name": "NetworkConfigBandwidthManagementLimit",
+                                                                        "non_null": false
+                                                                    },
+                                                                    "varName": "networkConfigBandwidthManagementLimit"
+                                                                },
+                                                                "dscpRemarking": {
+                                                                    "args": {},
+                                                                    "deprecationReason": null,
+                                                                    "description": "DSCP codepoint, or null when remarking is disabled. Includes CS0 (0).",
+                                                                    "id_str": "bandwidthManagement___updatePriority___priority___dscpRemarking",
+                                                                    "isDeprecated": false,
+                                                                    "name": "dscpRemarking",
+                                                                    "path": "bandwidthManagement.updatePriority.priority.dscpRemarking",
+                                                                    "requestStr": "$dscpRemarking:Int ",
+                                                                    "required": false,
+                                                                    "responseStr": "dscpRemarking:$dscpRemarking ",
+                                                                    "type": {
+                                                                        "kind": [
+                                                                            "SCALAR"
+                                                                        ],
+                                                                        "name": "Int",
+                                                                        "non_null": false
+                                                                    },
+                                                                    "varName": "dscpRemarking"
+                                                                },
+                                                                "dscpRemarkingOuterHeader": {
+                                                                    "args": {},
+                                                                    "deprecationReason": null,
+                                                                    "description": "Whether to also remark the outer IP header. Defaults to false. Retained while DSCP remarking is disabled.",
+                                                                    "id_str": "bandwidthManagement___updatePriority___priority___dscpRemarkingOuterHeader",
+                                                                    "isDeprecated": false,
+                                                                    "name": "dscpRemarkingOuterHeader",
+                                                                    "path": "bandwidthManagement.updatePriority.priority.dscpRemarkingOuterHeader",
+                                                                    "requestStr": "$dscpRemarkingOuterHeader:Boolean! ",
+                                                                    "required": true,
+                                                                    "responseStr": "dscpRemarkingOuterHeader:$dscpRemarkingOuterHeader ",
+                                                                    "type": {
+                                                                        "kind": [
+                                                                            "NON_NULL",
+                                                                            "SCALAR"
+                                                                        ],
+                                                                        "name": "Boolean",
+                                                                        "non_null": false
+                                                                    },
+                                                                    "varName": "dscpRemarkingOuterHeader"
+                                                                },
+                                                                "id": {
+                                                                    "args": {},
+                                                                    "deprecationReason": null,
+                                                                    "description": "Priority ID.",
+                                                                    "id_str": "bandwidthManagement___updatePriority___priority___id",
+                                                                    "isDeprecated": false,
+                                                                    "name": "id",
+                                                                    "path": "bandwidthManagement.updatePriority.priority.id",
+                                                                    "requestStr": "$id:ID! ",
+                                                                    "required": true,
+                                                                    "responseStr": "id:$id ",
+                                                                    "type": {
+                                                                        "kind": [
+                                                                            "NON_NULL",
+                                                                            "SCALAR"
+                                                                        ],
+                                                                        "name": "ID",
+                                                                        "non_null": false
+                                                                    },
+                                                                    "varName": "id"
+                                                                },
+                                                                "limitType": {
+                                                                    "args": {},
+                                                                    "deprecationReason": null,
+                                                                    "description": "When limits apply.",
+                                                                    "id_str": "bandwidthManagement___updatePriority___priority___limitType",
+                                                                    "isDeprecated": false,
+                                                                    "name": "limitType",
+                                                                    "path": "bandwidthManagement.updatePriority.priority.limitType",
+                                                                    "requestStr": "$limitType:NetworkConfigBandwidthManagementLimitType! ",
+                                                                    "required": true,
+                                                                    "responseStr": "limitType:$limitType ",
+                                                                    "type": {
+                                                                        "definition": {
+                                                                            "description": "When bandwidth limits apply.",
+                                                                            "enumValues": [
+                                                                                {
+                                                                                    "deprecationReason": null,
+                                                                                    "description": "No bandwidth limit. Upload and download values are retained.",
+                                                                                    "isDeprecated": false,
+                                                                                    "name": "NO_LIMIT"
+                                                                                },
+                                                                                {
+                                                                                    "deprecationReason": null,
+                                                                                    "description": "Always apply the bandwidth limit.",
+                                                                                    "isDeprecated": false,
+                                                                                    "name": "ALWAYS_LIMIT"
+                                                                                },
+                                                                                {
+                                                                                    "deprecationReason": null,
+                                                                                    "description": "Apply the bandwidth limit during congestion.",
+                                                                                    "isDeprecated": false,
+                                                                                    "name": "LIMIT_WHEN_CONGESTED"
+                                                                                }
+                                                                            ],
+                                                                            "fields": null,
+                                                                            "inputFields": null,
+                                                                            "interfaces": null,
+                                                                            "kind": "ENUM",
+                                                                            "name": "NetworkConfigBandwidthManagementLimitType",
+                                                                            "possibleTypes": null
+                                                                        },
+                                                                        "indexType": "enum",
+                                                                        "kind": [
+                                                                            "NON_NULL",
+                                                                            "ENUM"
+                                                                        ],
+                                                                        "name": "NetworkConfigBandwidthManagementLimitType",
+                                                                        "non_null": false
+                                                                    },
+                                                                    "varName": "limitType"
+                                                                },
+                                                                "priority": {
+                                                                    "args": {},
+                                                                    "deprecationReason": null,
+                                                                    "description": "Priority number, 2\u2013254. Priority 255 is the read-only default.",
+                                                                    "id_str": "bandwidthManagement___updatePriority___priority___priority",
+                                                                    "isDeprecated": false,
+                                                                    "name": "priority",
+                                                                    "path": "bandwidthManagement.updatePriority.priority.priority",
+                                                                    "requestStr": "$priority:Int! ",
+                                                                    "required": true,
+                                                                    "responseStr": "priority:$priority ",
+                                                                    "type": {
+                                                                        "kind": [
+                                                                            "NON_NULL",
+                                                                            "SCALAR"
+                                                                        ],
+                                                                        "name": "Int",
+                                                                        "non_null": false
+                                                                    },
+                                                                    "varName": "priority"
+                                                                },
+                                                                "readOnly": {
+                                                                    "args": {},
+                                                                    "deprecationReason": null,
+                                                                    "description": "Whether this is the read-only default priority.",
+                                                                    "id_str": "bandwidthManagement___updatePriority___priority___readOnly",
+                                                                    "isDeprecated": false,
+                                                                    "name": "readOnly",
+                                                                    "path": "bandwidthManagement.updatePriority.priority.readOnly",
+                                                                    "requestStr": "$readOnly:Boolean! ",
+                                                                    "required": true,
+                                                                    "responseStr": "readOnly:$readOnly ",
+                                                                    "type": {
+                                                                        "kind": [
+                                                                            "NON_NULL",
+                                                                            "SCALAR"
+                                                                        ],
+                                                                        "name": "Boolean",
+                                                                        "non_null": false
+                                                                    },
+                                                                    "varName": "readOnly"
+                                                                },
+                                                                "upload": {
+                                                                    "args": {},
+                                                                    "deprecationReason": null,
+                                                                    "description": "Upload bandwidth limit.",
+                                                                    "id_str": "bandwidthManagement___updatePriority___priority___upload",
+                                                                    "isDeprecated": false,
+                                                                    "name": "upload",
+                                                                    "path": "bandwidthManagement.updatePriority.priority.upload",
+                                                                    "requestStr": "$networkConfigBandwidthManagementLimit:NetworkConfigBandwidthManagementLimit! ",
+                                                                    "required": true,
+                                                                    "responseStr": "upload:$networkConfigBandwidthManagementLimit ",
+                                                                    "type": {
+                                                                        "definition": {
+                                                                            "description": "A bandwidth limit and its units.",
+                                                                            "enumValues": null,
+                                                                            "fields": {
+                                                                                "scale": {
+                                                                                    "args": {},
+                                                                                    "deprecationReason": null,
+                                                                                    "description": "Bandwidth units.",
+                                                                                    "id_str": "bandwidthManagement___updatePriority___priority___upload___scale",
+                                                                                    "isDeprecated": false,
+                                                                                    "name": "scale",
+                                                                                    "path": "bandwidthManagement.updatePriority.priority.upload.scale",
+                                                                                    "requestStr": "$scale:NetworkConfigBandwidthManagementScale! ",
+                                                                                    "required": true,
+                                                                                    "responseStr": "scale:$scale ",
+                                                                                    "type": {
+                                                                                        "definition": {
+                                                                                            "description": "Bandwidth value units.",
+                                                                                            "enumValues": [
+                                                                                                {
+                                                                                                    "deprecationReason": null,
+                                                                                                    "description": "Whole Mbps, from 1 through 2147483647.",
+                                                                                                    "isDeprecated": false,
+                                                                                                    "name": "ABSOLUTE"
+                                                                                                },
+                                                                                                {
+                                                                                                    "deprecationReason": null,
+                                                                                                    "description": "Whole percentage, from 1 through 100.",
+                                                                                                    "isDeprecated": false,
+                                                                                                    "name": "RELATIVE"
+                                                                                                }
+                                                                                            ],
+                                                                                            "fields": null,
+                                                                                            "inputFields": null,
+                                                                                            "interfaces": null,
+                                                                                            "kind": "ENUM",
+                                                                                            "name": "NetworkConfigBandwidthManagementScale",
+                                                                                            "possibleTypes": null
+                                                                                        },
+                                                                                        "indexType": "enum",
+                                                                                        "kind": [
+                                                                                            "NON_NULL",
+                                                                                            "ENUM"
+                                                                                        ],
+                                                                                        "name": "NetworkConfigBandwidthManagementScale",
+                                                                                        "non_null": false
+                                                                                    },
+                                                                                    "varName": "scale"
+                                                                                },
+                                                                                "value": {
+                                                                                    "args": {},
+                                                                                    "deprecationReason": null,
+                                                                                    "description": "Whole Mbps or percentage, according to scale.",
+                                                                                    "id_str": "bandwidthManagement___updatePriority___priority___upload___value",
+                                                                                    "isDeprecated": false,
+                                                                                    "name": "value",
+                                                                                    "path": "bandwidthManagement.updatePriority.priority.upload.value",
+                                                                                    "requestStr": "$value:Int! ",
+                                                                                    "required": true,
+                                                                                    "responseStr": "value:$value ",
+                                                                                    "type": {
+                                                                                        "kind": [
+                                                                                            "NON_NULL",
+                                                                                            "SCALAR"
+                                                                                        ],
+                                                                                        "name": "Int",
+                                                                                        "non_null": false
+                                                                                    },
+                                                                                    "varName": "value"
+                                                                                }
+                                                                            },
+                                                                            "inputFields": null,
+                                                                            "interfaces": {},
+                                                                            "kind": "OBJECT",
+                                                                            "name": "NetworkConfigBandwidthManagementLimit",
+                                                                            "possibleTypes": null
+                                                                        },
+                                                                        "indexType": "object",
+                                                                        "kind": [
+                                                                            "NON_NULL",
+                                                                            "OBJECT"
+                                                                        ],
+                                                                        "name": "NetworkConfigBandwidthManagementLimit",
+                                                                        "non_null": false
+                                                                    },
+                                                                    "varName": "networkConfigBandwidthManagementLimit"
+                                                                }
+                                                            },
+                                                            "inputFields": null,
+                                                            "interfaces": {},
+                                                            "kind": "OBJECT",
+                                                            "name": "NetworkConfigBandwidthManagementPriority",
+                                                            "possibleTypes": null
+                                                        },
+                                                        "indexType": "object",
+                                                        "kind": [
+                                                            "NON_NULL",
+                                                            "LIST",
+                                                            "NON_NULL",
+                                                            "OBJECT"
+                                                        ],
+                                                        "name": "NetworkConfigBandwidthManagementPriority",
+                                                        "non_null": false
+                                                    },
+                                                    "varName": "networkConfigBandwidthManagementPriority"
+                                                }
+                                            },
+                                            "inputFields": null,
+                                            "interfaces": {},
+                                            "kind": "OBJECT",
+                                            "name": "NetworkConfigBandwidthManagementUpdatePriorityPayload",
+                                            "possibleTypes": null
+                                        },
+                                        "indexType": "object",
+                                        "kind": [
+                                            "OBJECT"
+                                        ],
+                                        "name": "NetworkConfigBandwidthManagementUpdatePriorityPayload",
+                                        "non_null": false
+                                    },
+                                    "varName": "networkConfigBandwidthManagementUpdatePriorityPayload"
+                                }
+                            },
+                            "inputFields": null,
+                            "interfaces": {},
+                            "kind": "OBJECT",
+                            "name": "NetworkConfigBandwidthManagementMutations",
+                            "possibleTypes": null
+                        },
+                        "indexType": "object",
+                        "kind": [
+                            "NON_NULL",
+                            "OBJECT"
+                        ],
+                        "name": "NetworkConfigBandwidthManagementMutations",
+                        "non_null": false
+                    },
+                    "varName": "networkConfigBandwidthManagementMutations"
+                }
+            },
+            "inputFields": null,
+            "interfaces": [],
+            "kind": "OBJECT",
+            "name": "NetworkConfigMutations",
+            "possibleTypes": null
+        },
+        "indexType": "object",
+        "kind": [
+            "OBJECT"
+        ],
+        "name": "NetworkConfigMutations",
+        "non_null": false
+    },
+    "variablesPayload": {
+        "networkConfigBandwidthManagementUpdatePriorityInput": {
+            "priority": [
+                {
+                    "download": {
+                        "scale": "ABSOLUTE",
+                        "value": 1
+                    },
+                    "dscpRemarking": 1,
+                    "dscpRemarkingOuterHeader": true,
+                    "limitType": "NO_LIMIT",
+                    "priority": 1,
+                    "ref": {
+                        "by": "ID",
+                        "input": "string"
+                    },
+                    "upload": {
+                        "scale": "ABSOLUTE",
+                        "value": 1
+                    }
+                }
+            ]
+        }
+    }
+}

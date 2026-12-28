@@ -11,10 +11,12 @@ catocli query socketPortMetricsTimeSeries <json>
 
 catocli query socketPortMetricsTimeSeries --json-file query.socketPortMetricsTimeSeries.json
 
-catocli query socketPortMetricsTimeSeries '{"buckets":1,"perSecond":true,"socketPortMetricsDimension":[{"fieldName":"account_id"}],"socketPortMetricsFilter":[[{"fieldName":"account_id","operator":"is","values":["string1","string2"]}]],"socketPortMetricsMeasure":[{"aggType":"sum","alias":"string","fieldName":"account_id","trend":true}],"timeFrame":"last.P1D","useDefaultSizeBucket":true,"withMissingData":true}'
+catocli query socketPortMetricsTimeSeries '{"buckets":1,"cursor":"string","paginated":true,"perSecond":true,"socketPortMetricsDimension":[{"fieldName":"account_id"}],"socketPortMetricsFilter":[[{"fieldName":"account_id","operator":"is","values":["string1","string2"]}]],"socketPortMetricsMeasure":[{"aggType":"sum","alias":"string","fieldName":"account_id","trend":true}],"timeFrame":"last.P1D","useDefaultSizeBucket":true,"withMissingData":true}'
 
 catocli query socketPortMetricsTimeSeries '{
     "buckets": 1,
+    "cursor": "string",
+    "paginated": true,
     "perSecond": true,
     "socketPortMetricsDimension": [
         {
@@ -319,11 +321,13 @@ Format: `"utc.YYYY-MM-{DD/HH:MM:SS--DD/HH:MM:SS}"`
 #### Operation Arguments for query.socketPortMetricsTimeSeries ####
 
 `accountID` [ID] - (required) Account ID
-`buckets` [Int] - (required) N/A
+`buckets` [Int] - (required) Number of time buckets to return.
+`cursor` [String] - (required) nextCursor of the previous page, sent with the same arguments; omit it for the first page.
+`paginated` [Boolean] - (required) Returns the result in pages, keeping all the buckets of each dimension value on the same page.
 `perSecond` [Boolean] - (required) whether to normalize the data into per second (i.e. divide by granularity)
-`socketPortMetricsDimension` [SocketPortMetricsDimension[]] - (required) N/A
+`socketPortMetricsDimension` [SocketPortMetricsDimension[]] - (required) Fields used to group the result.
 `socketPortMetricsFilter` [SocketPortMetricsFilter[]] - (required) Defines groups of conditions. A row matches if it meets every condition in at least one group. Note: Use instead of legacy filters field.
-`socketPortMetricsMeasure` [SocketPortMetricsMeasure[]] - (required) N/A
-`timeFrame` [TimeFrame] - (required) N/A
+`socketPortMetricsMeasure` [SocketPortMetricsMeasure[]] - (required) Calculations to include in the result.
+`timeFrame` [TimeFrame] - (required) Time range covered by the requested data.
 `useDefaultSizeBucket` [Boolean] - (required) In case we want to have the default size bucket (from properties)
 `withMissingData` [Boolean] - (required) If false, the data field will be set to '0' for buckets with no reported data. Otherwise it will be set to -1

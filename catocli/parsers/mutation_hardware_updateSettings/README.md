@@ -11,7 +11,7 @@ catocli mutation hardware updateSettings <json>
 
 catocli mutation hardware updateSettings --json-file mutation.hardware.updateSettings.json
 
-catocli mutation hardware updateSettings '{"hardwareShippingSettingsUpdateSettingsInput":{"allowEditing":true,"allowEditingAudience":"ALL","allowedCountryCodes":["string1","string2"],"countryRestrictionIncludeSelf":true,"incotermRestrictionIncludeSelf":true,"restrictedIncoterm":["EXW"],"shippingCostVisibility":true,"shippingCostVisibilityAudience":"ALL"}}'
+catocli mutation hardware updateSettings '{"hardwareShippingSettingsUpdateSettingsInput":{"allowEditing":true,"allowEditingAudience":"ALL","allowedCountryCodes":["string1","string2"],"countryRestrictionIncludeSelf":true,"exceptionalIncoterms":[{"accountIds":["id1","id2"],"incoterms":["EXW"]}],"incotermRestrictionIncludeSelf":true,"restrictedIncoterm":["EXW"],"shippingCostVisibility":true,"shippingCostVisibilityAudience":"ALL"}}'
 
 catocli mutation hardware updateSettings '{
     "hardwareShippingSettingsUpdateSettingsInput": {
@@ -22,6 +22,17 @@ catocli mutation hardware updateSettings '{
             "string2"
         ],
         "countryRestrictionIncludeSelf": true,
+        "exceptionalIncoterms": [
+            {
+                "accountIds": [
+                    "id1",
+                    "id2"
+                ],
+                "incoterms": [
+                    "EXW"
+                ]
+            }
+        ],
         "incotermRestrictionIncludeSelf": true,
         "restrictedIncoterm": [
             "EXW"

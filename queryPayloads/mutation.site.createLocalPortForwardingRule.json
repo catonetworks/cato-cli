@@ -1,0 +1,36 @@
+{
+    "operationName": "siteCreateLocalPortForwardingRule",
+    "query": "mutation siteCreateLocalPortForwardingRule ( $accountId:ID! $siteCreateLocalPortForwardingRuleInput:SiteCreateLocalPortForwardingRuleInput!) {\n\tsite ( accountId:$accountId ) {\n\t\tcreateLocalPortForwardingRule ( input:$siteCreateLocalPortForwardingRuleInput  )  {\n\t\t\tlocalPortForwardingRule {\n\t\t\t\tid\n\t\t\t\tname\n\t\t\t\tinternalIp\n\t\t\t\tinternalPortRange {\n\t\t\t\t\tfrom\n\t\t\t\t\tto\n\t\t\t\t}\n\t\t\t\texternalPortRange {\n\t\t\t\t\tfrom\n\t\t\t\t\tto\n\t\t\t\t}\n\t\t\t\tallowedRemoteSource {\n\t\t\t\t\tip\n\t\t\t\t\tsubnet\n\t\t\t\t\tipRange {\n\t\t\t\t\t\tfrom\n\t\t\t\t\t\tto\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t}\t\n}",
+    "variables": {
+        "siteCreateLocalPortForwardingRuleInput": {
+            "localPortForwardingRule": [
+                {
+                    "allowedRemoteSource": [
+                        {
+                            "ip": "192.0.2.1",
+                            "ipRange": {
+                                "from": "192.0.2.1",
+                                "to": "192.0.2.1"
+                            },
+                            "subnet": "192.0.2.0/24"
+                        }
+                    ],
+                    "externalPortRange": {
+                        "from": 443,
+                        "to": 443
+                    },
+                    "internalIp": "192.0.2.1",
+                    "internalPortRange": {
+                        "from": 443,
+                        "to": 443
+                    },
+                    "name": "string"
+                }
+            ],
+            "site": {
+                "by": "ID",
+                "input": "string"
+            }
+        }
+    }
+}

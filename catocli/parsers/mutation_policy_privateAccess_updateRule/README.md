@@ -136,4 +136,4 @@ catocli mutation policy privateAccess updateRule '{
 
 `accountId` [ID] - (required) Identifier of the account whose policy configuration is changed.
 `privateAccessPolicyMutationInput` [PrivateAccessPolicyMutationInput] - (required) Parameters for this policy operation.
-`privateAccessUpdateRuleInput` [PrivateAccessUpdateRuleInput] - (required) Parameters for this policy operation.
+`privateAccessUpdateRuleInput` [PrivateAccessUpdateRuleInput] - (required) The input that supplies the requested policy change or query options.

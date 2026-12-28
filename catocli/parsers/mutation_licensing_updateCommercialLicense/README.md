@@ -23,5 +23,5 @@ catocli mutation licensing updateCommercialLicense '{
 
 #### Operation Arguments for mutation.licensing.updateCommercialLicense ####
 
-`accountId` [ID] - (required) N/A
-`updateCommercialLicenseInput` [UpdateCommercialLicenseInput] - (required) N/A
+`accountId` [ID] - (required) Identifier of the account in which to perform the operation.
+`updateCommercialLicenseInput` [UpdateCommercialLicenseInput] - (required) Input for the update-commercial-license operation.

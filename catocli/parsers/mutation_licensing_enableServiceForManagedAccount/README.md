@@ -23,5 +23,5 @@ catocli mutation licensing enableServiceForManagedAccount '{
 
 #### Operation Arguments for mutation.licensing.enableServiceForManagedAccount ####
 
-`accountId` [ID] - (required) N/A
-`enableServiceForManagedAccountInput` [EnableServiceForManagedAccountInput] - (required) N/A
+`accountId` [ID] - (required) Identifier of the account in which to perform the operation.
+`enableServiceForManagedAccountInput` [EnableServiceForManagedAccountInput] - (required) Input for the enable-service-for-managed-account operation.

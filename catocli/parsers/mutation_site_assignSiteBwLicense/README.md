@@ -28,4 +28,4 @@ catocli mutation site assignSiteBwLicense '{
 #### Operation Arguments for mutation.site.assignSiteBwLicense ####
 
 `accountId` [ID] - (required) N/A
-`assignSiteBwLicenseInput` [AssignSiteBwLicenseInput] - (required) N/A
+`assignSiteBwLicenseInput` [AssignSiteBwLicenseInput] - (required) Input values to assign a license to a site.

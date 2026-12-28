@@ -1,0 +1,40 @@
+{
+    "operationName": "networkConfigBandwidthManagementPriorityList",
+    "query": "query networkConfigBandwidthManagementPriorityList ( $accountId:ID! $networkConfigBandwidthManagementPriorityListInput:NetworkConfigBandwidthManagementPriorityListInput!) {\n\tnetworkConfig ( accountId:$accountId ) {\n\t\tbandwidthManagement {\n\t\t\tpriorityList ( input:$networkConfigBandwidthManagementPriorityListInput   ) {\n\t\t\t\titems {\n\t\t\t\t\tid\n\t\t\t\t\tpriority\n\t\t\t\t\treadOnly\n\t\t\t\t\tlimitType\n\t\t\t\t\tupload {\n\t\t\t\t\t\tscale\n\t\t\t\t\t\tvalue\n\t\t\t\t\t}\n\t\t\t\t\tdownload {\n\t\t\t\t\t\tscale\n\t\t\t\t\t\tvalue\n\t\t\t\t\t}\n\t\t\t\t\tdscpRemarking\n\t\t\t\t\tdscpRemarkingOuterHeader\n\t\t\t\t\tclassOfTraffic\n\t\t\t\t}\n\t\t\t\tpaging {\n\t\t\t\t\ttotal\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t}\t\n}",
+    "variables": {
+        "networkConfigBandwidthManagementPriorityListInput": {
+            "filter": {
+                "priority": {
+                    "between": [
+                        1,
+                        2
+                    ],
+                    "eq": 1,
+                    "gt": 1,
+                    "gte": 1,
+                    "in": [
+                        1,
+                        2
+                    ],
+                    "lt": 1,
+                    "lte": 1,
+                    "neq": 1,
+                    "nin": [
+                        1,
+                        2
+                    ]
+                }
+            },
+            "paging": {
+                "from": 1,
+                "limit": 1
+            },
+            "sort": {
+                "priority": {
+                    "direction": "ASC",
+                    "priority": 1
+                }
+            }
+        }
+    }
+}

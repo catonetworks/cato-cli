@@ -1,0 +1,50 @@
+mutation rbacAdminRolesUpdateAssignment ( $accountId:ID! $rbacAdminRolesUpdateAssignmentInput:RbacAdminRolesUpdateAssignmentInput!) {
+	rbac ( accountId:$accountId ) {
+		adminRoles {
+			updateAssignment ( input:$rbacAdminRolesUpdateAssignmentInput   ) {
+				assignment {
+					id
+					admin {
+						id
+						name
+					}
+					role {
+						id
+						name
+						description
+						isPredefined
+					}
+					managedRole {
+						role {
+							id
+							name
+							description
+							isPredefined
+						}
+						allowedAccount {
+							id
+							name
+						}
+					}
+					allowedEntity {
+						id
+						type
+						name
+						action
+					}
+					allowAllSites
+					allowAllUsers
+					dataObfuscationStatus
+					audit {
+						updatedTime
+						updatedBy {
+							id
+							name
+						}
+					}
+					source
+				}
+			}
+		}
+	}	
+}

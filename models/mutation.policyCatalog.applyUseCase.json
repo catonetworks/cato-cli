@@ -1,0 +1,1476 @@
+{
+    "args": {
+        "accountId": {
+            "defaultValue": null,
+            "description": null,
+            "id_str": "accountId",
+            "name": "accountId",
+            "path": "accountId",
+            "requestStr": "$accountId:ID! ",
+            "required": true,
+            "responseStr": "accountId:$accountId ",
+            "type": {
+                "kind": [
+                    "NON_NULL",
+                    "SCALAR"
+                ],
+                "name": "ID",
+                "non_null": false
+            },
+            "varName": "accountId"
+        }
+    },
+    "childOperations": {
+        "applyUseCase": {
+            "args": {
+                "applyUseCase___input": {
+                    "defaultValue": null,
+                    "description": null,
+                    "id_str": "applyUseCase___input",
+                    "name": "input",
+                    "path": "applyUseCase.input",
+                    "requestStr": "$policyCatalogApplyUseCaseInput:PolicyCatalogApplyUseCaseInput! ",
+                    "required": true,
+                    "responseStr": "input:$policyCatalogApplyUseCaseInput ",
+                    "type": {
+                        "definition": {
+                            "description": "A new execution request. Authority and account identity come from the authenticated request.",
+                            "enumValues": null,
+                            "fields": null,
+                            "inputFields": {
+                                "inputValues": {
+                                    "defaultValue": "[]",
+                                    "description": "Submitted input values, with each authored input ID appearing at most once.",
+                                    "id_str": "applyUseCase___input___inputValues",
+                                    "name": "inputValues",
+                                    "path": "applyUseCase.input.inputValues",
+                                    "requestStr": "$policyCatalogApplyInputValue:[PolicyCatalogApplyInputValue!]! ",
+                                    "required": true,
+                                    "responseStr": "inputValues:$policyCatalogApplyInputValue ",
+                                    "type": {
+                                        "definition": {
+                                            "description": "Submitted values remain string lists until catalog-defined binding.",
+                                            "enumValues": null,
+                                            "fields": null,
+                                            "inputFields": {
+                                                "id": {
+                                                    "defaultValue": null,
+                                                    "description": "Authored input ID, scoped to the selected use case.",
+                                                    "id_str": "applyUseCase___input___inputValues___id",
+                                                    "name": "id",
+                                                    "path": "applyUseCase.input.inputValues.id",
+                                                    "requestStr": "$id:ID! ",
+                                                    "required": true,
+                                                    "responseStr": "id:$id ",
+                                                    "type": {
+                                                        "kind": [
+                                                            "NON_NULL",
+                                                            "SCALAR"
+                                                        ],
+                                                        "name": "ID",
+                                                        "non_null": false
+                                                    },
+                                                    "varName": "id"
+                                                },
+                                                "values": {
+                                                    "defaultValue": null,
+                                                    "description": "One value for a scalar input; multiple offered values for a multi-select input.",
+                                                    "id_str": "applyUseCase___input___inputValues___values",
+                                                    "name": "values",
+                                                    "path": "applyUseCase.input.inputValues.values",
+                                                    "requestStr": "$values:[String!]! ",
+                                                    "required": true,
+                                                    "responseStr": "values:$values ",
+                                                    "type": {
+                                                        "kind": [
+                                                            "NON_NULL",
+                                                            "LIST",
+                                                            "NON_NULL",
+                                                            "SCALAR"
+                                                        ],
+                                                        "name": "String",
+                                                        "non_null": false
+                                                    },
+                                                    "varName": "values"
+                                                }
+                                            },
+                                            "interfaces": null,
+                                            "kind": "INPUT_OBJECT",
+                                            "name": "PolicyCatalogApplyInputValue",
+                                            "possibleTypes": null
+                                        },
+                                        "indexType": "input_object",
+                                        "kind": [
+                                            "NON_NULL",
+                                            "LIST",
+                                            "NON_NULL",
+                                            "INPUT_OBJECT"
+                                        ],
+                                        "name": "PolicyCatalogApplyInputValue",
+                                        "non_null": false
+                                    },
+                                    "varName": "policyCatalogApplyInputValue"
+                                },
+                                "mode": {
+                                    "defaultValue": null,
+                                    "description": "Explicit execution mode.",
+                                    "id_str": "applyUseCase___input___mode",
+                                    "name": "mode",
+                                    "path": "applyUseCase.input.mode",
+                                    "requestStr": "$mode:PolicyCatalogApplyMode! ",
+                                    "required": true,
+                                    "responseStr": "mode:$mode ",
+                                    "type": {
+                                        "definition": {
+                                            "description": "Modes supported by this Apply endpoint.",
+                                            "enumValues": [
+                                                {
+                                                    "deprecationReason": null,
+                                                    "description": "Create dedicated revisions and publish their rules.",
+                                                    "isDeprecated": false,
+                                                    "name": "PUBLISH"
+                                                },
+                                                {
+                                                    "deprecationReason": null,
+                                                    "description": "Create draft revisions and rules, return references and release the lock without publishing.",
+                                                    "isDeprecated": false,
+                                                    "name": "SAVE_DRAFT_AND_REVIEW"
+                                                }
+                                            ],
+                                            "fields": null,
+                                            "inputFields": null,
+                                            "interfaces": null,
+                                            "kind": "ENUM",
+                                            "name": "PolicyCatalogApplyMode",
+                                            "possibleTypes": null
+                                        },
+                                        "indexType": "enum",
+                                        "kind": [
+                                            "NON_NULL",
+                                            "ENUM"
+                                        ],
+                                        "name": "PolicyCatalogApplyMode",
+                                        "non_null": false
+                                    },
+                                    "varName": "mode"
+                                },
+                                "useCaseId": {
+                                    "defaultValue": null,
+                                    "description": "Stable authored use-case ID.",
+                                    "id_str": "applyUseCase___input___useCaseId",
+                                    "name": "useCaseId",
+                                    "path": "applyUseCase.input.useCaseId",
+                                    "requestStr": "$useCaseId:ID! ",
+                                    "required": true,
+                                    "responseStr": "useCaseId:$useCaseId ",
+                                    "type": {
+                                        "kind": [
+                                            "NON_NULL",
+                                            "SCALAR"
+                                        ],
+                                        "name": "ID",
+                                        "non_null": false
+                                    },
+                                    "varName": "useCaseId"
+                                },
+                                "version": {
+                                    "defaultValue": null,
+                                    "description": "Exact active authored content version.",
+                                    "id_str": "applyUseCase___input___version",
+                                    "name": "version",
+                                    "path": "applyUseCase.input.version",
+                                    "requestStr": "$version:String! ",
+                                    "required": true,
+                                    "responseStr": "version:$version ",
+                                    "type": {
+                                        "kind": [
+                                            "NON_NULL",
+                                            "SCALAR"
+                                        ],
+                                        "name": "String",
+                                        "non_null": false
+                                    },
+                                    "varName": "version"
+                                }
+                            },
+                            "interfaces": null,
+                            "kind": "INPUT_OBJECT",
+                            "name": "PolicyCatalogApplyUseCaseInput",
+                            "possibleTypes": null
+                        },
+                        "indexType": "input_object",
+                        "kind": [
+                            "NON_NULL",
+                            "INPUT_OBJECT"
+                        ],
+                        "name": "PolicyCatalogApplyUseCaseInput",
+                        "non_null": false
+                    },
+                    "varName": "policyCatalogApplyUseCaseInput"
+                }
+            },
+            "deprecationReason": null,
+            "description": "Apply the exact active content version in a new execution attempt. Never retries an earlier attempt.",
+            "isDeprecated": false,
+            "name": "applyUseCase",
+            "type": {
+                "kind": "OBJECT",
+                "name": "PolicyCatalogApplyUseCasePayload",
+                "ofType": null
+            }
+        }
+    },
+    "deprecationReason": null,
+    "description": "Policy Catalog commands for the requested authenticated account.",
+    "fieldTypes": {},
+    "isDeprecated": false,
+    "name": "policyCatalog",
+    "operationArgs": {
+        "accountId": {
+            "defaultValue": null,
+            "description": null,
+            "id_str": "accountId",
+            "name": "accountId",
+            "path": "accountId",
+            "requestStr": "$accountId:ID! ",
+            "required": true,
+            "responseStr": "accountId:$accountId ",
+            "type": {
+                "kind": [
+                    "NON_NULL",
+                    "SCALAR"
+                ],
+                "name": "ID",
+                "non_null": false
+            },
+            "varName": "accountId"
+        },
+        "policyCatalogApplyUseCaseInput": {
+            "defaultValue": null,
+            "description": null,
+            "id_str": "applyUseCase___input",
+            "name": "input",
+            "path": "applyUseCase.input",
+            "requestStr": "$policyCatalogApplyUseCaseInput:PolicyCatalogApplyUseCaseInput! ",
+            "required": true,
+            "responseStr": "input:$policyCatalogApplyUseCaseInput ",
+            "type": {
+                "definition": {
+                    "description": "A new execution request. Authority and account identity come from the authenticated request.",
+                    "enumValues": null,
+                    "fields": null,
+                    "inputFields": {
+                        "inputValues": {
+                            "defaultValue": "[]",
+                            "description": "Submitted input values, with each authored input ID appearing at most once.",
+                            "id_str": "applyUseCase___input___inputValues",
+                            "name": "inputValues",
+                            "path": "applyUseCase.input.inputValues",
+                            "requestStr": "$policyCatalogApplyInputValue:[PolicyCatalogApplyInputValue!]! ",
+                            "required": true,
+                            "responseStr": "inputValues:$policyCatalogApplyInputValue ",
+                            "type": {
+                                "definition": {
+                                    "description": "Submitted values remain string lists until catalog-defined binding.",
+                                    "enumValues": null,
+                                    "fields": null,
+                                    "inputFields": {
+                                        "id": {
+                                            "defaultValue": null,
+                                            "description": "Authored input ID, scoped to the selected use case.",
+                                            "id_str": "applyUseCase___input___inputValues___id",
+                                            "name": "id",
+                                            "path": "applyUseCase.input.inputValues.id",
+                                            "requestStr": "$id:ID! ",
+                                            "required": true,
+                                            "responseStr": "id:$id ",
+                                            "type": {
+                                                "kind": [
+                                                    "NON_NULL",
+                                                    "SCALAR"
+                                                ],
+                                                "name": "ID",
+                                                "non_null": false
+                                            },
+                                            "varName": "id"
+                                        },
+                                        "values": {
+                                            "defaultValue": null,
+                                            "description": "One value for a scalar input; multiple offered values for a multi-select input.",
+                                            "id_str": "applyUseCase___input___inputValues___values",
+                                            "name": "values",
+                                            "path": "applyUseCase.input.inputValues.values",
+                                            "requestStr": "$values:[String!]! ",
+                                            "required": true,
+                                            "responseStr": "values:$values ",
+                                            "type": {
+                                                "kind": [
+                                                    "NON_NULL",
+                                                    "LIST",
+                                                    "NON_NULL",
+                                                    "SCALAR"
+                                                ],
+                                                "name": "String",
+                                                "non_null": false
+                                            },
+                                            "varName": "values"
+                                        }
+                                    },
+                                    "interfaces": null,
+                                    "kind": "INPUT_OBJECT",
+                                    "name": "PolicyCatalogApplyInputValue",
+                                    "possibleTypes": null
+                                },
+                                "indexType": "input_object",
+                                "kind": [
+                                    "NON_NULL",
+                                    "LIST",
+                                    "NON_NULL",
+                                    "INPUT_OBJECT"
+                                ],
+                                "name": "PolicyCatalogApplyInputValue",
+                                "non_null": false
+                            },
+                            "varName": "policyCatalogApplyInputValue"
+                        },
+                        "mode": {
+                            "defaultValue": null,
+                            "description": "Explicit execution mode.",
+                            "id_str": "applyUseCase___input___mode",
+                            "name": "mode",
+                            "path": "applyUseCase.input.mode",
+                            "requestStr": "$mode:PolicyCatalogApplyMode! ",
+                            "required": true,
+                            "responseStr": "mode:$mode ",
+                            "type": {
+                                "definition": {
+                                    "description": "Modes supported by this Apply endpoint.",
+                                    "enumValues": [
+                                        {
+                                            "deprecationReason": null,
+                                            "description": "Create dedicated revisions and publish their rules.",
+                                            "isDeprecated": false,
+                                            "name": "PUBLISH"
+                                        },
+                                        {
+                                            "deprecationReason": null,
+                                            "description": "Create draft revisions and rules, return references and release the lock without publishing.",
+                                            "isDeprecated": false,
+                                            "name": "SAVE_DRAFT_AND_REVIEW"
+                                        }
+                                    ],
+                                    "fields": null,
+                                    "inputFields": null,
+                                    "interfaces": null,
+                                    "kind": "ENUM",
+                                    "name": "PolicyCatalogApplyMode",
+                                    "possibleTypes": null
+                                },
+                                "indexType": "enum",
+                                "kind": [
+                                    "NON_NULL",
+                                    "ENUM"
+                                ],
+                                "name": "PolicyCatalogApplyMode",
+                                "non_null": false
+                            },
+                            "varName": "mode"
+                        },
+                        "useCaseId": {
+                            "defaultValue": null,
+                            "description": "Stable authored use-case ID.",
+                            "id_str": "applyUseCase___input___useCaseId",
+                            "name": "useCaseId",
+                            "path": "applyUseCase.input.useCaseId",
+                            "requestStr": "$useCaseId:ID! ",
+                            "required": true,
+                            "responseStr": "useCaseId:$useCaseId ",
+                            "type": {
+                                "kind": [
+                                    "NON_NULL",
+                                    "SCALAR"
+                                ],
+                                "name": "ID",
+                                "non_null": false
+                            },
+                            "varName": "useCaseId"
+                        },
+                        "version": {
+                            "defaultValue": null,
+                            "description": "Exact active authored content version.",
+                            "id_str": "applyUseCase___input___version",
+                            "name": "version",
+                            "path": "applyUseCase.input.version",
+                            "requestStr": "$version:String! ",
+                            "required": true,
+                            "responseStr": "version:$version ",
+                            "type": {
+                                "kind": [
+                                    "NON_NULL",
+                                    "SCALAR"
+                                ],
+                                "name": "String",
+                                "non_null": false
+                            },
+                            "varName": "version"
+                        }
+                    },
+                    "interfaces": null,
+                    "kind": "INPUT_OBJECT",
+                    "name": "PolicyCatalogApplyUseCaseInput",
+                    "possibleTypes": null
+                },
+                "indexType": "input_object",
+                "kind": [
+                    "NON_NULL",
+                    "INPUT_OBJECT"
+                ],
+                "name": "PolicyCatalogApplyUseCaseInput",
+                "non_null": false
+            },
+            "varName": "policyCatalogApplyUseCaseInput"
+        }
+    },
+    "path": "mutation.policyCatalog.applyUseCase",
+    "type": {
+        "definition": {
+            "description": "Account-scoped Catalog execution commands.",
+            "enumValues": null,
+            "fields": {
+                "applyUseCase": {
+                    "args": {
+                        "applyUseCase___input": {
+                            "defaultValue": null,
+                            "description": null,
+                            "id_str": "applyUseCase___input",
+                            "name": "input",
+                            "path": "applyUseCase.input",
+                            "requestStr": "$policyCatalogApplyUseCaseInput:PolicyCatalogApplyUseCaseInput! ",
+                            "required": true,
+                            "responseStr": "input:$policyCatalogApplyUseCaseInput ",
+                            "type": {
+                                "definition": {
+                                    "description": "A new execution request. Authority and account identity come from the authenticated request.",
+                                    "enumValues": null,
+                                    "fields": null,
+                                    "inputFields": {
+                                        "inputValues": {
+                                            "defaultValue": "[]",
+                                            "description": "Submitted input values, with each authored input ID appearing at most once.",
+                                            "id_str": "applyUseCase___input___inputValues",
+                                            "name": "inputValues",
+                                            "path": "applyUseCase.input.inputValues",
+                                            "requestStr": "$policyCatalogApplyInputValue:[PolicyCatalogApplyInputValue!]! ",
+                                            "required": true,
+                                            "responseStr": "inputValues:$policyCatalogApplyInputValue ",
+                                            "type": {
+                                                "definition": {
+                                                    "description": "Submitted values remain string lists until catalog-defined binding.",
+                                                    "enumValues": null,
+                                                    "fields": null,
+                                                    "inputFields": {
+                                                        "id": {
+                                                            "defaultValue": null,
+                                                            "description": "Authored input ID, scoped to the selected use case.",
+                                                            "id_str": "applyUseCase___input___inputValues___id",
+                                                            "name": "id",
+                                                            "path": "applyUseCase.input.inputValues.id",
+                                                            "requestStr": "$id:ID! ",
+                                                            "required": true,
+                                                            "responseStr": "id:$id ",
+                                                            "type": {
+                                                                "kind": [
+                                                                    "NON_NULL",
+                                                                    "SCALAR"
+                                                                ],
+                                                                "name": "ID",
+                                                                "non_null": false
+                                                            },
+                                                            "varName": "id"
+                                                        },
+                                                        "values": {
+                                                            "defaultValue": null,
+                                                            "description": "One value for a scalar input; multiple offered values for a multi-select input.",
+                                                            "id_str": "applyUseCase___input___inputValues___values",
+                                                            "name": "values",
+                                                            "path": "applyUseCase.input.inputValues.values",
+                                                            "requestStr": "$values:[String!]! ",
+                                                            "required": true,
+                                                            "responseStr": "values:$values ",
+                                                            "type": {
+                                                                "kind": [
+                                                                    "NON_NULL",
+                                                                    "LIST",
+                                                                    "NON_NULL",
+                                                                    "SCALAR"
+                                                                ],
+                                                                "name": "String",
+                                                                "non_null": false
+                                                            },
+                                                            "varName": "values"
+                                                        }
+                                                    },
+                                                    "interfaces": null,
+                                                    "kind": "INPUT_OBJECT",
+                                                    "name": "PolicyCatalogApplyInputValue",
+                                                    "possibleTypes": null
+                                                },
+                                                "indexType": "input_object",
+                                                "kind": [
+                                                    "NON_NULL",
+                                                    "LIST",
+                                                    "NON_NULL",
+                                                    "INPUT_OBJECT"
+                                                ],
+                                                "name": "PolicyCatalogApplyInputValue",
+                                                "non_null": false
+                                            },
+                                            "varName": "policyCatalogApplyInputValue"
+                                        },
+                                        "mode": {
+                                            "defaultValue": null,
+                                            "description": "Explicit execution mode.",
+                                            "id_str": "applyUseCase___input___mode",
+                                            "name": "mode",
+                                            "path": "applyUseCase.input.mode",
+                                            "requestStr": "$mode:PolicyCatalogApplyMode! ",
+                                            "required": true,
+                                            "responseStr": "mode:$mode ",
+                                            "type": {
+                                                "definition": {
+                                                    "description": "Modes supported by this Apply endpoint.",
+                                                    "enumValues": [
+                                                        {
+                                                            "deprecationReason": null,
+                                                            "description": "Create dedicated revisions and publish their rules.",
+                                                            "isDeprecated": false,
+                                                            "name": "PUBLISH"
+                                                        },
+                                                        {
+                                                            "deprecationReason": null,
+                                                            "description": "Create draft revisions and rules, return references and release the lock without publishing.",
+                                                            "isDeprecated": false,
+                                                            "name": "SAVE_DRAFT_AND_REVIEW"
+                                                        }
+                                                    ],
+                                                    "fields": null,
+                                                    "inputFields": null,
+                                                    "interfaces": null,
+                                                    "kind": "ENUM",
+                                                    "name": "PolicyCatalogApplyMode",
+                                                    "possibleTypes": null
+                                                },
+                                                "indexType": "enum",
+                                                "kind": [
+                                                    "NON_NULL",
+                                                    "ENUM"
+                                                ],
+                                                "name": "PolicyCatalogApplyMode",
+                                                "non_null": false
+                                            },
+                                            "varName": "mode"
+                                        },
+                                        "useCaseId": {
+                                            "defaultValue": null,
+                                            "description": "Stable authored use-case ID.",
+                                            "id_str": "applyUseCase___input___useCaseId",
+                                            "name": "useCaseId",
+                                            "path": "applyUseCase.input.useCaseId",
+                                            "requestStr": "$useCaseId:ID! ",
+                                            "required": true,
+                                            "responseStr": "useCaseId:$useCaseId ",
+                                            "type": {
+                                                "kind": [
+                                                    "NON_NULL",
+                                                    "SCALAR"
+                                                ],
+                                                "name": "ID",
+                                                "non_null": false
+                                            },
+                                            "varName": "useCaseId"
+                                        },
+                                        "version": {
+                                            "defaultValue": null,
+                                            "description": "Exact active authored content version.",
+                                            "id_str": "applyUseCase___input___version",
+                                            "name": "version",
+                                            "path": "applyUseCase.input.version",
+                                            "requestStr": "$version:String! ",
+                                            "required": true,
+                                            "responseStr": "version:$version ",
+                                            "type": {
+                                                "kind": [
+                                                    "NON_NULL",
+                                                    "SCALAR"
+                                                ],
+                                                "name": "String",
+                                                "non_null": false
+                                            },
+                                            "varName": "version"
+                                        }
+                                    },
+                                    "interfaces": null,
+                                    "kind": "INPUT_OBJECT",
+                                    "name": "PolicyCatalogApplyUseCaseInput",
+                                    "possibleTypes": null
+                                },
+                                "indexType": "input_object",
+                                "kind": [
+                                    "NON_NULL",
+                                    "INPUT_OBJECT"
+                                ],
+                                "name": "PolicyCatalogApplyUseCaseInput",
+                                "non_null": false
+                            },
+                            "varName": "policyCatalogApplyUseCaseInput"
+                        }
+                    },
+                    "deprecationReason": null,
+                    "description": "Apply the exact active content version in a new execution attempt. Never retries an earlier attempt.",
+                    "id_str": "applyUseCase",
+                    "isDeprecated": false,
+                    "name": "applyUseCase",
+                    "path": "applyUseCase",
+                    "requestStr": "$policyCatalogApplyUseCasePayload:PolicyCatalogApplyUseCasePayload ",
+                    "required": false,
+                    "responseStr": "applyUseCase:$policyCatalogApplyUseCasePayload ",
+                    "type": {
+                        "definition": {
+                            "description": "Exactly one of execution or error is returned.",
+                            "enumValues": null,
+                            "fields": {
+                                "error": {
+                                    "args": {},
+                                    "deprecationReason": null,
+                                    "description": "Safe failure evidence; a run ID is present only after attempt reservation.",
+                                    "id_str": "applyUseCase___error",
+                                    "isDeprecated": false,
+                                    "name": "error",
+                                    "path": "applyUseCase.error",
+                                    "requestStr": "$policyCatalogApplyError:PolicyCatalogApplyError ",
+                                    "required": false,
+                                    "responseStr": "error:$policyCatalogApplyError ",
+                                    "type": {
+                                        "definition": {
+                                            "description": "A coded failure with a public explanation, without raw provider diagnostics.",
+                                            "enumValues": null,
+                                            "fields": {
+                                                "code": {
+                                                    "args": {},
+                                                    "deprecationReason": null,
+                                                    "description": "Safe failure category.",
+                                                    "id_str": "applyUseCase___error___code",
+                                                    "isDeprecated": false,
+                                                    "name": "code",
+                                                    "path": "applyUseCase.error.code",
+                                                    "requestStr": "$code:PolicyCatalogApplyErrorCode! ",
+                                                    "required": true,
+                                                    "responseStr": "code:$code ",
+                                                    "type": {
+                                                        "definition": {
+                                                            "description": "Stable failure categories for Apply.",
+                                                            "enumValues": [
+                                                                {
+                                                                    "deprecationReason": null,
+                                                                    "description": "Execution is not enabled/configured.",
+                                                                    "isDeprecated": false,
+                                                                    "name": "EXECUTION_DISABLED"
+                                                                },
+                                                                {
+                                                                    "deprecationReason": null,
+                                                                    "description": "Malformed or invalid submitted input.",
+                                                                    "isDeprecated": false,
+                                                                    "name": "INVALID_INPUT"
+                                                                },
+                                                                {
+                                                                    "deprecationReason": null,
+                                                                    "description": "The active content is unavailable.",
+                                                                    "isDeprecated": false,
+                                                                    "name": "CONTENT_UNAVAILABLE"
+                                                                },
+                                                                {
+                                                                    "deprecationReason": null,
+                                                                    "description": "The requested version is stale.",
+                                                                    "isDeprecated": false,
+                                                                    "name": "VERSION_MISMATCH"
+                                                                },
+                                                                {
+                                                                    "deprecationReason": null,
+                                                                    "description": "Content requires unsupported execution capabilities.",
+                                                                    "isDeprecated": false,
+                                                                    "name": "UNSUPPORTED_CONTENT"
+                                                                },
+                                                                {
+                                                                    "deprecationReason": null,
+                                                                    "description": "Another Catalog command holds this account's lock.",
+                                                                    "isDeprecated": false,
+                                                                    "name": "ACCOUNT_CONFLICT"
+                                                                },
+                                                                {
+                                                                    "deprecationReason": null,
+                                                                    "description": "The command deadline or lease expired.",
+                                                                    "isDeprecated": false,
+                                                                    "name": "DEADLINE_EXCEEDED"
+                                                                },
+                                                                {
+                                                                    "deprecationReason": null,
+                                                                    "description": "Trusted execution admission rejected the request.",
+                                                                    "isDeprecated": false,
+                                                                    "name": "ADMISSION_REJECTED"
+                                                                },
+                                                                {
+                                                                    "deprecationReason": null,
+                                                                    "description": "Legacy value retained for compatibility. A disabled destination policy alone does not cause this error.",
+                                                                    "isDeprecated": false,
+                                                                    "name": "POLICY_DISABLED"
+                                                                },
+                                                                {
+                                                                    "deprecationReason": null,
+                                                                    "description": "PPS explicitly rejected the operation.",
+                                                                    "isDeprecated": false,
+                                                                    "name": "PROVIDER_REJECTED"
+                                                                },
+                                                                {
+                                                                    "deprecationReason": null,
+                                                                    "description": "The provider outcome could not be confirmed.",
+                                                                    "isDeprecated": false,
+                                                                    "name": "PROVIDER_UNCONFIRMED"
+                                                                },
+                                                                {
+                                                                    "deprecationReason": null,
+                                                                    "description": "The original live actor/session is unavailable.",
+                                                                    "isDeprecated": false,
+                                                                    "name": "SESSION_REJECTED"
+                                                                },
+                                                                {
+                                                                    "deprecationReason": null,
+                                                                    "description": "Execution evidence could not be persisted.",
+                                                                    "isDeprecated": false,
+                                                                    "name": "PERSISTENCE_FAILED"
+                                                                },
+                                                                {
+                                                                    "deprecationReason": null,
+                                                                    "description": "The review attempt is unavailable in the authorized account.",
+                                                                    "isDeprecated": false,
+                                                                    "name": "ATTEMPT_UNAVAILABLE"
+                                                                },
+                                                                {
+                                                                    "deprecationReason": null,
+                                                                    "description": "The run cannot be claimed for review publication.",
+                                                                    "isDeprecated": false,
+                                                                    "name": "REVIEW_CONFLICT"
+                                                                },
+                                                                {
+                                                                    "deprecationReason": null,
+                                                                    "description": "The run is already rolled back, or a rollback of it cannot be claimed.",
+                                                                    "isDeprecated": false,
+                                                                    "name": "ROLLBACK_CONFLICT"
+                                                                },
+                                                                {
+                                                                    "deprecationReason": null,
+                                                                    "description": "The run is not failed, so it cannot be rolled back; published runs are never rolled back.",
+                                                                    "isDeprecated": false,
+                                                                    "name": "ROLLBACK_UNSUPPORTED"
+                                                                },
+                                                                {
+                                                                    "deprecationReason": null,
+                                                                    "description": "An unexpected internal failure occurred.",
+                                                                    "isDeprecated": false,
+                                                                    "name": "INTERNAL_ERROR"
+                                                                }
+                                                            ],
+                                                            "fields": null,
+                                                            "inputFields": null,
+                                                            "interfaces": null,
+                                                            "kind": "ENUM",
+                                                            "name": "PolicyCatalogApplyErrorCode",
+                                                            "possibleTypes": null
+                                                        },
+                                                        "indexType": "enum",
+                                                        "kind": [
+                                                            "NON_NULL",
+                                                            "ENUM"
+                                                        ],
+                                                        "name": "PolicyCatalogApplyErrorCode",
+                                                        "non_null": false
+                                                    },
+                                                    "varName": "code"
+                                                },
+                                                "message": {
+                                                    "args": {},
+                                                    "deprecationReason": null,
+                                                    "description": "A public explanation, including native policy validation reasons when available.",
+                                                    "id_str": "applyUseCase___error___message",
+                                                    "isDeprecated": false,
+                                                    "name": "message",
+                                                    "path": "applyUseCase.error.message",
+                                                    "requestStr": "$message:String! ",
+                                                    "required": true,
+                                                    "responseStr": "message:$message ",
+                                                    "type": {
+                                                        "kind": [
+                                                            "NON_NULL",
+                                                            "SCALAR"
+                                                        ],
+                                                        "name": "String",
+                                                        "non_null": false
+                                                    },
+                                                    "varName": "message"
+                                                },
+                                                "runId": {
+                                                    "args": {},
+                                                    "deprecationReason": null,
+                                                    "description": "Reserved run ID, when execution had already started.",
+                                                    "id_str": "applyUseCase___error___runId",
+                                                    "isDeprecated": false,
+                                                    "name": "runId",
+                                                    "path": "applyUseCase.error.runId",
+                                                    "requestStr": "$runId:ID ",
+                                                    "required": false,
+                                                    "responseStr": "runId:$runId ",
+                                                    "type": {
+                                                        "kind": [
+                                                            "SCALAR"
+                                                        ],
+                                                        "name": "ID",
+                                                        "non_null": false
+                                                    },
+                                                    "varName": "runId"
+                                                }
+                                            },
+                                            "inputFields": null,
+                                            "interfaces": {},
+                                            "kind": "OBJECT",
+                                            "name": "PolicyCatalogApplyError",
+                                            "possibleTypes": null
+                                        },
+                                        "indexType": "object",
+                                        "kind": [
+                                            "OBJECT"
+                                        ],
+                                        "name": "PolicyCatalogApplyError",
+                                        "non_null": false
+                                    },
+                                    "varName": "policyCatalogApplyError"
+                                },
+                                "execution": {
+                                    "args": {},
+                                    "deprecationReason": null,
+                                    "description": "Confirmed execution evidence after success.",
+                                    "id_str": "applyUseCase___execution",
+                                    "isDeprecated": false,
+                                    "name": "execution",
+                                    "path": "applyUseCase.execution",
+                                    "requestStr": "$policyCatalogExecution:PolicyCatalogExecution ",
+                                    "required": false,
+                                    "responseStr": "execution:$policyCatalogExecution ",
+                                    "type": {
+                                        "definition": {
+                                            "description": "Reference-only evidence; excludes submitted values, actor credentials and rule configuration.",
+                                            "enumValues": null,
+                                            "fields": {
+                                                "displayRunId": {
+                                                    "args": {},
+                                                    "deprecationReason": null,
+                                                    "description": "Short display reference.",
+                                                    "id_str": "applyUseCase___execution___displayRunId",
+                                                    "isDeprecated": false,
+                                                    "name": "displayRunId",
+                                                    "path": "applyUseCase.execution.displayRunId",
+                                                    "requestStr": "$displayRunId:String! ",
+                                                    "required": true,
+                                                    "responseStr": "displayRunId:$displayRunId ",
+                                                    "type": {
+                                                        "kind": [
+                                                            "NON_NULL",
+                                                            "SCALAR"
+                                                        ],
+                                                        "name": "String",
+                                                        "non_null": false
+                                                    },
+                                                    "varName": "displayRunId"
+                                                },
+                                                "id": {
+                                                    "args": {},
+                                                    "deprecationReason": null,
+                                                    "description": "Full unique run ID.",
+                                                    "id_str": "applyUseCase___execution___id",
+                                                    "isDeprecated": false,
+                                                    "name": "id",
+                                                    "path": "applyUseCase.execution.id",
+                                                    "requestStr": "$id:ID! ",
+                                                    "required": true,
+                                                    "responseStr": "id:$id ",
+                                                    "type": {
+                                                        "kind": [
+                                                            "NON_NULL",
+                                                            "SCALAR"
+                                                        ],
+                                                        "name": "ID",
+                                                        "non_null": false
+                                                    },
+                                                    "varName": "id"
+                                                },
+                                                "policy": {
+                                                    "args": {},
+                                                    "deprecationReason": null,
+                                                    "description": "Confirmed references and publication evidence for each target policy.",
+                                                    "id_str": "applyUseCase___execution___policy",
+                                                    "isDeprecated": false,
+                                                    "name": "policy",
+                                                    "path": "applyUseCase.execution.policy",
+                                                    "requestStr": "$policyCatalogExecutionPolicy:[PolicyCatalogExecutionPolicy!]! ",
+                                                    "required": true,
+                                                    "responseStr": "policy:$policyCatalogExecutionPolicy ",
+                                                    "type": {
+                                                        "definition": {
+                                                            "description": "Provider references without native rule bodies.",
+                                                            "enumValues": null,
+                                                            "fields": {
+                                                                "policyType": {
+                                                                    "args": {},
+                                                                    "deprecationReason": null,
+                                                                    "description": "Target policy type.",
+                                                                    "id_str": "applyUseCase___execution___policy___policyType",
+                                                                    "isDeprecated": false,
+                                                                    "name": "policyType",
+                                                                    "path": "applyUseCase.execution.policy.policyType",
+                                                                    "requestStr": "$policyType:String! ",
+                                                                    "required": true,
+                                                                    "responseStr": "policyType:$policyType ",
+                                                                    "type": {
+                                                                        "kind": [
+                                                                            "NON_NULL",
+                                                                            "SCALAR"
+                                                                        ],
+                                                                        "name": "String",
+                                                                        "non_null": false
+                                                                    },
+                                                                    "varName": "policyType"
+                                                                },
+                                                                "publishOutcome": {
+                                                                    "args": {},
+                                                                    "deprecationReason": null,
+                                                                    "description": "Publication acknowledgement state.",
+                                                                    "id_str": "applyUseCase___execution___policy___publishOutcome",
+                                                                    "isDeprecated": false,
+                                                                    "name": "publishOutcome",
+                                                                    "path": "applyUseCase.execution.policy.publishOutcome",
+                                                                    "requestStr": "$publishOutcome:PolicyCatalogPublishOutcome! ",
+                                                                    "required": true,
+                                                                    "responseStr": "publishOutcome:$publishOutcome ",
+                                                                    "type": {
+                                                                        "definition": {
+                                                                            "description": "Publication evidence; uncertainty does not authorize replay.",
+                                                                            "enumValues": [
+                                                                                {
+                                                                                    "deprecationReason": null,
+                                                                                    "description": "Publication has not started.",
+                                                                                    "isDeprecated": false,
+                                                                                    "name": "NOT_STARTED"
+                                                                                },
+                                                                                {
+                                                                                    "deprecationReason": null,
+                                                                                    "description": "Dispatch was recorded but success or rejection was not confirmed.",
+                                                                                    "isDeprecated": false,
+                                                                                    "name": "UNCONFIRMED"
+                                                                                },
+                                                                                {
+                                                                                    "deprecationReason": null,
+                                                                                    "description": "PPS confirmed successful publication.",
+                                                                                    "isDeprecated": false,
+                                                                                    "name": "CONFIRMED_SUCCESS"
+                                                                                },
+                                                                                {
+                                                                                    "deprecationReason": null,
+                                                                                    "description": "PPS explicitly rejected publication.",
+                                                                                    "isDeprecated": false,
+                                                                                    "name": "CONFIRMED_REJECTED"
+                                                                                },
+                                                                                {
+                                                                                    "deprecationReason": null,
+                                                                                    "description": "PPS positively confirmed deletion during review before publication.",
+                                                                                    "isDeprecated": false,
+                                                                                    "name": "DELETED"
+                                                                                }
+                                                                            ],
+                                                                            "fields": null,
+                                                                            "inputFields": null,
+                                                                            "interfaces": null,
+                                                                            "kind": "ENUM",
+                                                                            "name": "PolicyCatalogPublishOutcome",
+                                                                            "possibleTypes": null
+                                                                        },
+                                                                        "indexType": "enum",
+                                                                        "kind": [
+                                                                            "NON_NULL",
+                                                                            "ENUM"
+                                                                        ],
+                                                                        "name": "PolicyCatalogPublishOutcome",
+                                                                        "non_null": false
+                                                                    },
+                                                                    "varName": "publishOutcome"
+                                                                },
+                                                                "revisionId": {
+                                                                    "args": {},
+                                                                    "deprecationReason": null,
+                                                                    "description": "Confirmed revision ID, when available.",
+                                                                    "id_str": "applyUseCase___execution___policy___revisionId",
+                                                                    "isDeprecated": false,
+                                                                    "name": "revisionId",
+                                                                    "path": "applyUseCase.execution.policy.revisionId",
+                                                                    "requestStr": "$revisionId:ID ",
+                                                                    "required": false,
+                                                                    "responseStr": "revisionId:$revisionId ",
+                                                                    "type": {
+                                                                        "kind": [
+                                                                            "SCALAR"
+                                                                        ],
+                                                                        "name": "ID",
+                                                                        "non_null": false
+                                                                    },
+                                                                    "varName": "revisionId"
+                                                                },
+                                                                "ruleId": {
+                                                                    "args": {},
+                                                                    "deprecationReason": null,
+                                                                    "description": "Confirmed rule IDs.",
+                                                                    "id_str": "applyUseCase___execution___policy___ruleId",
+                                                                    "isDeprecated": false,
+                                                                    "name": "ruleId",
+                                                                    "path": "applyUseCase.execution.policy.ruleId",
+                                                                    "requestStr": "$ruleId:[ID!]! ",
+                                                                    "required": true,
+                                                                    "responseStr": "ruleId:$ruleId ",
+                                                                    "type": {
+                                                                        "kind": [
+                                                                            "NON_NULL",
+                                                                            "LIST",
+                                                                            "NON_NULL",
+                                                                            "SCALAR"
+                                                                        ],
+                                                                        "name": "ID",
+                                                                        "non_null": false
+                                                                    },
+                                                                    "varName": "ruleId"
+                                                                }
+                                                            },
+                                                            "inputFields": null,
+                                                            "interfaces": {},
+                                                            "kind": "OBJECT",
+                                                            "name": "PolicyCatalogExecutionPolicy",
+                                                            "possibleTypes": null
+                                                        },
+                                                        "indexType": "object",
+                                                        "kind": [
+                                                            "NON_NULL",
+                                                            "LIST",
+                                                            "NON_NULL",
+                                                            "OBJECT"
+                                                        ],
+                                                        "name": "PolicyCatalogExecutionPolicy",
+                                                        "non_null": false
+                                                    },
+                                                    "varName": "policyCatalogExecutionPolicy"
+                                                },
+                                                "rollback": {
+                                                    "args": {},
+                                                    "deprecationReason": null,
+                                                    "description": "Rollback evidence, when a rollback of this run has started.",
+                                                    "id_str": "applyUseCase___execution___rollback",
+                                                    "isDeprecated": false,
+                                                    "name": "rollback",
+                                                    "path": "applyUseCase.execution.rollback",
+                                                    "requestStr": "$policyCatalogRollback:PolicyCatalogRollback ",
+                                                    "required": false,
+                                                    "responseStr": "rollback:$policyCatalogRollback ",
+                                                    "type": {
+                                                        "definition": {
+                                                            "description": "Evidence of undoing one run in PPS.",
+                                                            "enumValues": null,
+                                                            "fields": {
+                                                                "policy": {
+                                                                    "args": {},
+                                                                    "deprecationReason": null,
+                                                                    "description": "Rollback evidence for each target policy, in the same order as the execution policy; empty until rolled back.",
+                                                                    "id_str": "applyUseCase___execution___rollback___policy",
+                                                                    "isDeprecated": false,
+                                                                    "name": "policy",
+                                                                    "path": "applyUseCase.execution.rollback.policy",
+                                                                    "requestStr": "$policyCatalogRollbackPolicy:[PolicyCatalogRollbackPolicy!]! ",
+                                                                    "required": true,
+                                                                    "responseStr": "policy:$policyCatalogRollbackPolicy ",
+                                                                    "type": {
+                                                                        "definition": {
+                                                                            "description": "Rollback references for one target policy, without native rule bodies.",
+                                                                            "enumValues": null,
+                                                                            "fields": {
+                                                                                "outcome": {
+                                                                                    "args": {},
+                                                                                    "deprecationReason": null,
+                                                                                    "description": "Rollback outcome for this target.",
+                                                                                    "id_str": "applyUseCase___execution___rollback___policy___outcome",
+                                                                                    "isDeprecated": false,
+                                                                                    "name": "outcome",
+                                                                                    "path": "applyUseCase.execution.rollback.policy.outcome",
+                                                                                    "requestStr": "$outcome:PolicyCatalogRollbackOutcome! ",
+                                                                                    "required": true,
+                                                                                    "responseStr": "outcome:$outcome ",
+                                                                                    "type": {
+                                                                                        "definition": {
+                                                                                            "description": "Rollback outcome for one target policy.",
+                                                                                            "enumValues": [
+                                                                                                {
+                                                                                                    "deprecationReason": null,
+                                                                                                    "description": "The run's unpublished revision was discarded.",
+                                                                                                    "isDeprecated": false,
+                                                                                                    "name": "DISCARDED"
+                                                                                                },
+                                                                                                {
+                                                                                                    "deprecationReason": null,
+                                                                                                    "description": "No longer produced: published rules are never removed.",
+                                                                                                    "isDeprecated": false,
+                                                                                                    "name": "ROLLED_BACK"
+                                                                                                },
+                                                                                                {
+                                                                                                    "deprecationReason": null,
+                                                                                                    "description": "No draft was left to discard: it was already gone, or the target is published and was left untouched.",
+                                                                                                    "isDeprecated": false,
+                                                                                                    "name": "ALREADY_GONE"
+                                                                                                }
+                                                                                            ],
+                                                                                            "fields": null,
+                                                                                            "inputFields": null,
+                                                                                            "interfaces": null,
+                                                                                            "kind": "ENUM",
+                                                                                            "name": "PolicyCatalogRollbackOutcome",
+                                                                                            "possibleTypes": null
+                                                                                        },
+                                                                                        "indexType": "enum",
+                                                                                        "kind": [
+                                                                                            "NON_NULL",
+                                                                                            "ENUM"
+                                                                                        ],
+                                                                                        "name": "PolicyCatalogRollbackOutcome",
+                                                                                        "non_null": false
+                                                                                    },
+                                                                                    "varName": "outcome"
+                                                                                },
+                                                                                "policyType": {
+                                                                                    "args": {},
+                                                                                    "deprecationReason": null,
+                                                                                    "description": "Target policy type.",
+                                                                                    "id_str": "applyUseCase___execution___rollback___policy___policyType",
+                                                                                    "isDeprecated": false,
+                                                                                    "name": "policyType",
+                                                                                    "path": "applyUseCase.execution.rollback.policy.policyType",
+                                                                                    "requestStr": "$policyType:String! ",
+                                                                                    "required": true,
+                                                                                    "responseStr": "policyType:$policyType ",
+                                                                                    "type": {
+                                                                                        "kind": [
+                                                                                            "NON_NULL",
+                                                                                            "SCALAR"
+                                                                                        ],
+                                                                                        "name": "String",
+                                                                                        "non_null": false
+                                                                                    },
+                                                                                    "varName": "policyType"
+                                                                                },
+                                                                                "removedRuleId": {
+                                                                                    "args": {},
+                                                                                    "deprecationReason": null,
+                                                                                    "description": "Always empty: published rules are never removed.",
+                                                                                    "id_str": "applyUseCase___execution___rollback___policy___removedRuleId",
+                                                                                    "isDeprecated": false,
+                                                                                    "name": "removedRuleId",
+                                                                                    "path": "applyUseCase.execution.rollback.policy.removedRuleId",
+                                                                                    "requestStr": "$removedRuleId:[ID!]! ",
+                                                                                    "required": true,
+                                                                                    "responseStr": "removedRuleId:$removedRuleId ",
+                                                                                    "type": {
+                                                                                        "kind": [
+                                                                                            "NON_NULL",
+                                                                                            "LIST",
+                                                                                            "NON_NULL",
+                                                                                            "SCALAR"
+                                                                                        ],
+                                                                                        "name": "ID",
+                                                                                        "non_null": false
+                                                                                    },
+                                                                                    "varName": "removedRuleId"
+                                                                                },
+                                                                                "rollbackRevisionId": {
+                                                                                    "args": {},
+                                                                                    "deprecationReason": null,
+                                                                                    "description": "Always null: published rules are never removed, so no rollback revision is created.",
+                                                                                    "id_str": "applyUseCase___execution___rollback___policy___rollbackRevisionId",
+                                                                                    "isDeprecated": false,
+                                                                                    "name": "rollbackRevisionId",
+                                                                                    "path": "applyUseCase.execution.rollback.policy.rollbackRevisionId",
+                                                                                    "requestStr": "$rollbackRevisionId:ID ",
+                                                                                    "required": false,
+                                                                                    "responseStr": "rollbackRevisionId:$rollbackRevisionId ",
+                                                                                    "type": {
+                                                                                        "kind": [
+                                                                                            "SCALAR"
+                                                                                        ],
+                                                                                        "name": "ID",
+                                                                                        "non_null": false
+                                                                                    },
+                                                                                    "varName": "rollbackRevisionId"
+                                                                                }
+                                                                            },
+                                                                            "inputFields": null,
+                                                                            "interfaces": {},
+                                                                            "kind": "OBJECT",
+                                                                            "name": "PolicyCatalogRollbackPolicy",
+                                                                            "possibleTypes": null
+                                                                        },
+                                                                        "indexType": "object",
+                                                                        "kind": [
+                                                                            "NON_NULL",
+                                                                            "LIST",
+                                                                            "NON_NULL",
+                                                                            "OBJECT"
+                                                                        ],
+                                                                        "name": "PolicyCatalogRollbackPolicy",
+                                                                        "non_null": false
+                                                                    },
+                                                                    "varName": "policyCatalogRollbackPolicy"
+                                                                },
+                                                                "status": {
+                                                                    "args": {},
+                                                                    "deprecationReason": null,
+                                                                    "description": "Current rollback state.",
+                                                                    "id_str": "applyUseCase___execution___rollback___status",
+                                                                    "isDeprecated": false,
+                                                                    "name": "status",
+                                                                    "path": "applyUseCase.execution.rollback.status",
+                                                                    "requestStr": "$status:PolicyCatalogRollbackStatus! ",
+                                                                    "required": true,
+                                                                    "responseStr": "status:$status ",
+                                                                    "type": {
+                                                                        "definition": {
+                                                                            "description": "Rollback states.",
+                                                                            "enumValues": [
+                                                                                {
+                                                                                    "deprecationReason": null,
+                                                                                    "description": "The rollback is running, or was interrupted and may be requested again.",
+                                                                                    "isDeprecated": false,
+                                                                                    "name": "ROLLING_BACK"
+                                                                                },
+                                                                                {
+                                                                                    "deprecationReason": null,
+                                                                                    "description": "Nothing the run created is left in PPS.",
+                                                                                    "isDeprecated": false,
+                                                                                    "name": "ROLLED_BACK"
+                                                                                },
+                                                                                {
+                                                                                    "deprecationReason": null,
+                                                                                    "description": "The rollback stopped after a failure and may be requested again; it starts over from what PPS shows.",
+                                                                                    "isDeprecated": false,
+                                                                                    "name": "ROLLBACK_FAILED"
+                                                                                }
+                                                                            ],
+                                                                            "fields": null,
+                                                                            "inputFields": null,
+                                                                            "interfaces": null,
+                                                                            "kind": "ENUM",
+                                                                            "name": "PolicyCatalogRollbackStatus",
+                                                                            "possibleTypes": null
+                                                                        },
+                                                                        "indexType": "enum",
+                                                                        "kind": [
+                                                                            "NON_NULL",
+                                                                            "ENUM"
+                                                                        ],
+                                                                        "name": "PolicyCatalogRollbackStatus",
+                                                                        "non_null": false
+                                                                    },
+                                                                    "varName": "status"
+                                                                }
+                                                            },
+                                                            "inputFields": null,
+                                                            "interfaces": {},
+                                                            "kind": "OBJECT",
+                                                            "name": "PolicyCatalogRollback",
+                                                            "possibleTypes": null
+                                                        },
+                                                        "indexType": "object",
+                                                        "kind": [
+                                                            "OBJECT"
+                                                        ],
+                                                        "name": "PolicyCatalogRollback",
+                                                        "non_null": false
+                                                    },
+                                                    "varName": "policyCatalogRollback"
+                                                },
+                                                "status": {
+                                                    "args": {},
+                                                    "deprecationReason": null,
+                                                    "description": "Current execution state.",
+                                                    "id_str": "applyUseCase___execution___status",
+                                                    "isDeprecated": false,
+                                                    "name": "status",
+                                                    "path": "applyUseCase.execution.status",
+                                                    "requestStr": "$status:PolicyCatalogExecutionStatus! ",
+                                                    "required": true,
+                                                    "responseStr": "status:$status ",
+                                                    "type": {
+                                                        "definition": {
+                                                            "description": "Execution states supported by Catalog commands.",
+                                                            "enumValues": [
+                                                                {
+                                                                    "deprecationReason": null,
+                                                                    "description": "Creating dedicated revisions and rules.",
+                                                                    "isDeprecated": false,
+                                                                    "name": "CREATING"
+                                                                },
+                                                                {
+                                                                    "deprecationReason": null,
+                                                                    "description": "Draft references are saved and available for native PPS review.",
+                                                                    "isDeprecated": false,
+                                                                    "name": "IN_REVIEW"
+                                                                },
+                                                                {
+                                                                    "deprecationReason": null,
+                                                                    "description": "Publishing target revisions.",
+                                                                    "isDeprecated": false,
+                                                                    "name": "PUBLISHING"
+                                                                },
+                                                                {
+                                                                    "deprecationReason": null,
+                                                                    "description": "Every target was confirmed published or positively confirmed deleted during review.",
+                                                                    "isDeprecated": false,
+                                                                    "name": "PUBLISHED"
+                                                                },
+                                                                {
+                                                                    "deprecationReason": null,
+                                                                    "description": "Execution stopped after a failure.",
+                                                                    "isDeprecated": false,
+                                                                    "name": "FAILED"
+                                                                }
+                                                            ],
+                                                            "fields": null,
+                                                            "inputFields": null,
+                                                            "interfaces": null,
+                                                            "kind": "ENUM",
+                                                            "name": "PolicyCatalogExecutionStatus",
+                                                            "possibleTypes": null
+                                                        },
+                                                        "indexType": "enum",
+                                                        "kind": [
+                                                            "NON_NULL",
+                                                            "ENUM"
+                                                        ],
+                                                        "name": "PolicyCatalogExecutionStatus",
+                                                        "non_null": false
+                                                    },
+                                                    "varName": "status"
+                                                },
+                                                "useCaseId": {
+                                                    "args": {},
+                                                    "deprecationReason": null,
+                                                    "description": "Applied authored use-case ID.",
+                                                    "id_str": "applyUseCase___execution___useCaseId",
+                                                    "isDeprecated": false,
+                                                    "name": "useCaseId",
+                                                    "path": "applyUseCase.execution.useCaseId",
+                                                    "requestStr": "$useCaseId:ID! ",
+                                                    "required": true,
+                                                    "responseStr": "useCaseId:$useCaseId ",
+                                                    "type": {
+                                                        "kind": [
+                                                            "NON_NULL",
+                                                            "SCALAR"
+                                                        ],
+                                                        "name": "ID",
+                                                        "non_null": false
+                                                    },
+                                                    "varName": "useCaseId"
+                                                },
+                                                "version": {
+                                                    "args": {},
+                                                    "deprecationReason": null,
+                                                    "description": "Applied authored content version.",
+                                                    "id_str": "applyUseCase___execution___version",
+                                                    "isDeprecated": false,
+                                                    "name": "version",
+                                                    "path": "applyUseCase.execution.version",
+                                                    "requestStr": "$version:String! ",
+                                                    "required": true,
+                                                    "responseStr": "version:$version ",
+                                                    "type": {
+                                                        "kind": [
+                                                            "NON_NULL",
+                                                            "SCALAR"
+                                                        ],
+                                                        "name": "String",
+                                                        "non_null": false
+                                                    },
+                                                    "varName": "version"
+                                                }
+                                            },
+                                            "inputFields": null,
+                                            "interfaces": {},
+                                            "kind": "OBJECT",
+                                            "name": "PolicyCatalogExecution",
+                                            "possibleTypes": null
+                                        },
+                                        "indexType": "object",
+                                        "kind": [
+                                            "OBJECT"
+                                        ],
+                                        "name": "PolicyCatalogExecution",
+                                        "non_null": false
+                                    },
+                                    "varName": "policyCatalogExecution"
+                                }
+                            },
+                            "inputFields": null,
+                            "interfaces": {},
+                            "kind": "OBJECT",
+                            "name": "PolicyCatalogApplyUseCasePayload",
+                            "possibleTypes": null
+                        },
+                        "indexType": "object",
+                        "kind": [
+                            "OBJECT"
+                        ],
+                        "name": "PolicyCatalogApplyUseCasePayload",
+                        "non_null": false
+                    },
+                    "varName": "policyCatalogApplyUseCasePayload"
+                }
+            },
+            "inputFields": null,
+            "interfaces": [],
+            "kind": "OBJECT",
+            "name": "PolicyCatalogMutations",
+            "possibleTypes": null
+        },
+        "indexType": "object",
+        "kind": [
+            "OBJECT"
+        ],
+        "name": "PolicyCatalogMutations",
+        "non_null": false
+    },
+    "variablesPayload": {
+        "policyCatalogApplyUseCaseInput": {
+            "inputValues": [
+                {
+                    "id": "id",
+                    "values": [
+                        "string1",
+                        "string2"
+                    ]
+                }
+            ],
+            "mode": "PUBLISH",
+            "useCaseId": "id",
+            "version": "string"
+        }
+    }
+}

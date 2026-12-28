@@ -1,0 +1,59 @@
+{
+    "operationName": "measures",
+    "query": "query measures ( $accountID:ID! $timeFrame:TimeFrame! $measuresMeasure:[MeasuresMeasure] $measuresDimension:[MeasuresDimension] $measuresFilter:[[MeasuresFilter!]!] $contextTypes:[MeasuresContextType!]! $measuresPostAggFilter:[[MeasuresPostAggFilter!]!] $measuresSort:[MeasuresSort!] $limit:Int $from:Int) {\n\tmeasures ( accountID:$accountID timeFrame:$timeFrame measures:$measuresMeasure dimensions:$measuresDimension advancedFilters:$measuresFilter contextTypes:$contextTypes advancedPostAggFilters:$measuresPostAggFilter sort:$measuresSort ) {\n\t\tid\n\t\tfrom\n\t\tto\n\t\ttotal\n\t\ttotalCount\n\t\ttotals\n\t\trecords ( limit:$limit  from:$from  )  {\n\t\t\tfieldsUnitTypes\n\t\t\tfieldsMap\n\t\t\ttrends\n\t\t\tprevTimeFrame\n\t\t}\n\t}\t\n}",
+    "variables": {
+        "contextTypes": [
+            "CLIENT_STATS"
+        ],
+        "from": 1,
+        "limit": 1,
+        "measuresDimension": [
+            {
+                "fieldName": "account_id"
+            }
+        ],
+        "measuresFilter": [
+            [
+                {
+                    "fieldName": "account_id",
+                    "operator": "is",
+                    "values": [
+                        "string1",
+                        "string2"
+                    ]
+                }
+            ]
+        ],
+        "measuresMeasure": [
+            {
+                "aggType": "sum",
+                "alias": "string",
+                "fieldName": "account_id",
+                "trend": true
+            }
+        ],
+        "measuresPostAggFilter": [
+            [
+                {
+                    "aggType": "sum",
+                    "filter": {
+                        "fieldName": "account_id",
+                        "operator": "is",
+                        "values": [
+                            "string1",
+                            "string2"
+                        ]
+                    }
+                }
+            ]
+        ],
+        "measuresSort": [
+            {
+                "alias": "string",
+                "fieldName": "account_id",
+                "order": "asc"
+            }
+        ],
+        "timeFrame": "last.P1D"
+    }
+}

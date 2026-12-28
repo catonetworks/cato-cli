@@ -29,4 +29,4 @@ catocli mutation site replaceSiteBwLicense '{
 #### Operation Arguments for mutation.site.replaceSiteBwLicense ####
 
 `accountId` [ID] - (required) N/A
-`replaceSiteBwLicenseInput` [ReplaceSiteBwLicenseInput] - (required) N/A
+`replaceSiteBwLicenseInput` [ReplaceSiteBwLicenseInput] - (required) Input values to replace the license of a site.

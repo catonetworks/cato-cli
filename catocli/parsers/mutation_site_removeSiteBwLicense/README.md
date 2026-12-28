@@ -27,4 +27,4 @@ catocli mutation site removeSiteBwLicense '{
 #### Operation Arguments for mutation.site.removeSiteBwLicense ####
 
 `accountId` [ID] - (required) N/A
-`removeSiteBwLicenseInput` [RemoveSiteBwLicenseInput] - (required) N/A
+`removeSiteBwLicenseInput` [RemoveSiteBwLicenseInput] - (required) Input values to remove a license from a site.

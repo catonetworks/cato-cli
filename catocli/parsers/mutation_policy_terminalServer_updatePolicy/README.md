@@ -29,4 +29,4 @@ catocli mutation policy terminalServer updatePolicy '{
 
 `accountId` [ID] - (required) Identifier of the account whose policy configuration is changed.
 `terminalServerPolicyMutationInput` [TerminalServerPolicyMutationInput] - (required) Parameters for this policy operation.
-`terminalServerPolicyUpdateInput` [TerminalServerPolicyUpdateInput] - (required) Parameters for this policy operation.
+`terminalServerPolicyUpdateInput` [TerminalServerPolicyUpdateInput] - (required) The input that supplies the requested policy change or query options.

@@ -1,0 +1,117 @@
+query policyCatalog ( $accountId:ID! $policyCatalogGroupListInput:PolicyCatalogGroupListInput! $policyCatalogUseCaseListInput:PolicyCatalogUseCaseListInput! $id:ID!) {
+	policyCatalog ( accountId:$accountId ) {
+		metadata {
+			domain {
+				id
+				displayName
+				description
+			}
+			compliance {
+				id
+				displayName
+				description
+			}
+			criticality {
+				id
+				displayName
+				description
+			}
+		}
+		groupList ( input:$policyCatalogGroupListInput  )  {
+			items {
+				id
+				type
+				useCaseCount
+				appliedUseCaseCount
+			}
+			paging {
+				total
+			}
+		}
+		useCaseList ( input:$policyCatalogUseCaseListInput  )  {
+			items {
+				id
+				version
+				latestRun {
+					status
+					version
+					publishedPolicyCount
+					date
+				}
+				title
+				description
+				criticality
+				domain
+				compliance
+				userInput {
+					id
+					displayName
+					uiRepresentation
+					dataType
+					userInputRequired
+					defaultValue
+					help
+					placeholder
+					option {
+						displayName
+						value
+					}
+				}
+				knownLimitation
+				policy {
+					policyType
+					hasMissingLicenses
+					hasMissingPermissions
+					hasDisabledPolicy
+					rule {
+						name
+						description
+					}
+				}
+			}
+			paging {
+				total
+			}
+		}
+		useCase ( id:$id  )  {
+			id
+			version
+			latestRun {
+				status
+				version
+				publishedPolicyCount
+				date
+			}
+			title
+			description
+			criticality
+			domain
+			compliance
+			userInput {
+				id
+				displayName
+				uiRepresentation
+				dataType
+				userInputRequired
+				defaultValue
+				help
+				placeholder
+				option {
+					displayName
+					value
+				}
+			}
+			knownLimitation
+			policy {
+				policyType
+				hasMissingLicenses
+				hasMissingPermissions
+				hasDisabledPolicy
+				rule {
+					name
+					description
+				}
+			}
+		}
+	}	
+}

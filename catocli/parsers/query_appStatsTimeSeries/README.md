@@ -11,7 +11,7 @@ catocli query appStatsTimeSeries <json>
 
 catocli query appStatsTimeSeries --json-file query.appStatsTimeSeries.json
 
-catocli query appStatsTimeSeries '{"appStatsFilter":[[{"fieldName":"account_id","operator":"is","values":["string1","string2"]}]],"buckets":1,"dimension":[{"fieldName":"account_id"}],"includeEmptyDimension":true,"measure":[{"aggType":"sum","alias":"string","fieldName":"account_id","trend":true}],"perSecond":true,"timeFrame":"last.P1D","useDefaultSizeBucket":true,"withMissingData":true}'
+catocli query appStatsTimeSeries '{"appStatsFilter":[[{"fieldName":"account_id","operator":"is","values":["string1","string2"]}]],"buckets":1,"cursor":"string","dimension":[{"fieldName":"account_id"}],"includeEmptyDimension":true,"measure":[{"aggType":"sum","alias":"string","fieldName":"account_id","trend":true}],"paginated":true,"perSecond":true,"timeFrame":"last.P1D","useDefaultSizeBucket":true,"withMissingData":true}'
 
 catocli query appStatsTimeSeries '{
     "appStatsFilter": [
@@ -27,6 +27,7 @@ catocli query appStatsTimeSeries '{
         ]
     ],
     "buckets": 1,
+    "cursor": "string",
     "dimension": [
         {
             "fieldName": "account_id"
@@ -41,6 +42,7 @@ catocli query appStatsTimeSeries '{
             "trend": true
         }
     ],
+    "paginated": true,
     "perSecond": true,
     "timeFrame": "last.P1D",
     "useDefaultSizeBucket": true,
@@ -404,9 +406,11 @@ Format: `"utc.YYYY-MM-{DD/HH:MM:SS--DD/HH:MM:SS}"`
 `accountID` [ID] - (required) Account ID
 `appStatsFilter` [AppStatsFilter[]] - (required) Defines groups of conditions. A row matches if it meets every condition in at least one group. Note: Use instead of legacy filters field.
 `buckets` [Int] - (required) N/A
+`cursor` [String] - (required) nextCursor of the previous page, sent with the same arguments; omit it for the first page.
 `dimension` [Dimension[]] - (required) N/A
 `includeEmptyDimension` [Boolean] - (required) When true, rows with empty/null values for a grouped dimension (e.g., country, device type) are returned as an empty group rather than excluded. This ensures consistent totals in API queries and surfaces previously hidden data in CMA dashboards and reports. Defaults to false.
 `measure` [Measure[]] - (required) N/A
+`paginated` [Boolean] - (required) Returns the result in pages, keeping all the buckets of each dimension value on the same page.
 `perSecond` [Boolean] - (required) whether to normalize the data into per second (i.e. divide by granularity)
 `timeFrame` [TimeFrame] - (required) N/A
 `useDefaultSizeBucket` [Boolean] - (required) In case we want to have the default size bucket (from properties)

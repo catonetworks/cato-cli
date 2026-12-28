@@ -11,10 +11,11 @@ catocli query eventsTimeSeries <json>
 
 catocli query eventsTimeSeries --json-file query.eventsTimeSeries.json
 
-catocli query eventsTimeSeries '{"buckets":1,"eventsDimension":[{"fieldName":"access_method"}],"eventsFilter":[[{"fieldName":"access_method","operator":"is","values":["string1","string2"]}]],"eventsMeasure":[{"aggType":"sum","alias":"string","fieldName":"access_method","trend":true}],"includeEmptyDimension":true,"perSecond":true,"timeFrame":"last.P1D","useDefaultSizeBucket":true,"withMissingData":true}'
+catocli query eventsTimeSeries '{"buckets":1,"cursor":"string","eventsDimension":[{"fieldName":"access_method"}],"eventsFilter":[[{"fieldName":"access_method","operator":"is","values":["string1","string2"]}]],"eventsMeasure":[{"aggType":"sum","alias":"string","fieldName":"access_method","trend":true}],"includeEmptyDimension":true,"paginated":true,"perSecond":true,"timeFrame":"last.P1D","useDefaultSizeBucket":true,"withMissingData":true}'
 
 catocli query eventsTimeSeries '{
     "buckets": 1,
+    "cursor": "string",
     "eventsDimension": [
         {
             "fieldName": "access_method"
@@ -41,6 +42,7 @@ catocli query eventsTimeSeries '{
         }
     ],
     "includeEmptyDimension": true,
+    "paginated": true,
     "perSecond": true,
     "timeFrame": "last.P1D",
     "useDefaultSizeBucket": true,
@@ -332,12 +334,14 @@ Format: `"utc.YYYY-MM-{DD/HH:MM:SS--DD/HH:MM:SS}"`
 #### Operation Arguments for query.eventsTimeSeries ####
 
 `accountID` [ID] - (required) Account ID
-`buckets` [Int] - (required) N/A
-`eventsDimension` [EventsDimension[]] - (required) N/A
+`buckets` [Int] - (required) Number of time buckets to return.
+`cursor` [String] - (required) nextCursor of the previous page, sent with the same arguments; omit it for the first page.
+`eventsDimension` [EventsDimension[]] - (required) Fields used to group the result.
 `eventsFilter` [EventsFilter[]] - (required) Defines groups of conditions. A row matches if it meets every condition in at least one group. Note: Use instead of legacy filters field.
-`eventsMeasure` [EventsMeasure[]] - (required) N/A
+`eventsMeasure` [EventsMeasure[]] - (required) Calculations to include in the result.
 `includeEmptyDimension` [Boolean] - (required) When true, rows with empty/null values for a grouped dimension (e.g., country, device type) are returned as an empty group rather than excluded. This ensures consistent totals in API queries and surfaces previously hidden data in CMA dashboards and reports. Defaults to false.
+`paginated` [Boolean] - (required) Returns the result in pages, keeping all the buckets of each dimension value on the same page.
 `perSecond` [Boolean] - (required) whether to normalize the data into per second (i.e. divide by granularity)
-`timeFrame` [TimeFrame] - (required) N/A
+`timeFrame` [TimeFrame] - (required) Time range covered by the requested data.
 `useDefaultSizeBucket` [Boolean] - (required) In case we want to have the default size bucket (from properties)
 `withMissingData` [Boolean] - (required) If false, the data field will be set to '0' for buckets with no reported data. Otherwise it will be set to -1

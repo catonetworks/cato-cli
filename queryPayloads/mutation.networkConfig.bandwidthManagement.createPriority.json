@@ -1,0 +1,24 @@
+{
+    "operationName": "networkConfigBandwidthManagementCreatePriority",
+    "query": "mutation networkConfigBandwidthManagementCreatePriority ( $accountId:ID! $networkConfigBandwidthManagementCreatePriorityInput:NetworkConfigBandwidthManagementCreatePriorityInput!) {\n\tnetworkConfig ( accountId:$accountId ) {\n\t\tbandwidthManagement {\n\t\t\tcreatePriority ( input:$networkConfigBandwidthManagementCreatePriorityInput   ) {\n\t\t\t\tpriority {\n\t\t\t\t\tid\n\t\t\t\t\tpriority\n\t\t\t\t\treadOnly\n\t\t\t\t\tlimitType\n\t\t\t\t\tupload {\n\t\t\t\t\t\tscale\n\t\t\t\t\t\tvalue\n\t\t\t\t\t}\n\t\t\t\t\tdownload {\n\t\t\t\t\t\tscale\n\t\t\t\t\t\tvalue\n\t\t\t\t\t}\n\t\t\t\t\tdscpRemarking\n\t\t\t\t\tdscpRemarkingOuterHeader\n\t\t\t\t\tclassOfTraffic\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t}\t\n}",
+    "variables": {
+        "networkConfigBandwidthManagementCreatePriorityInput": {
+            "priority": [
+                {
+                    "download": {
+                        "scale": "ABSOLUTE",
+                        "value": 1
+                    },
+                    "dscpRemarking": 1,
+                    "dscpRemarkingOuterHeader": true,
+                    "limitType": "NO_LIMIT",
+                    "priority": 1,
+                    "upload": {
+                        "scale": "ABSOLUTE",
+                        "value": 1
+                    }
+                }
+            ]
+        }
+    }
+}
